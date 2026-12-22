@@ -35,7 +35,7 @@ Studiemateriaal uit mijn opleiding Elektronica-ICT aan VIVES: samenvattingen, ch
 
 | Vak                                                            | Inhoud          |
 | :------------------------------------------------------------- | :-------------- |
-| [AI operations](3de-jaar/ai-operations/)                       | Werken met AI-agents: harness, context, skills, deployen en testen |
+| [AI operations](3de-jaar/ai-operations/AI-Operations-samenvatting.md)                     | Werken met AI-agents: harness, context, skills, deployen en testen |
 
 ## Structuur
 
