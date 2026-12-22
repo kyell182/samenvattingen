@@ -35,7 +35,7 @@ Studiemateriaal uit mijn opleiding Elektronica-ICT aan VIVES: samenvattingen, ch
 
 | Vak                                                            | Inhoud          |
 | :------------------------------------------------------------- | :-------------- |
-| [AI operations](3de-jaar/AI%20Operations/)                     | working with ai |
+| [AI operations](3de-jaar/ai-operations/)                       | Werken met AI-agents: harness, context, skills, deployen en testen |
 
 ## Structuur
 
@@ -43,7 +43,7 @@ Studiemateriaal uit mijn opleiding Elektronica-ICT aan VIVES: samenvattingen, ch
 samenvattingen/
   1ste-jaar/<vak>/     samenvattingen, cursusmateriaal, labo's en opdrachten
   2de-jaar/<vak>/
-  3de-jaar/
+  3de-jaar/<vak>/
   index.md             startpagina van de website
   _config.yml          Jekyll-instellingen
   .github/workflows/   automatische publicatie naar GitHub Pages
