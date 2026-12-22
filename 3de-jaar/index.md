@@ -8,4 +8,4 @@ layout: default
 
 | Vak | Inhoud |
 | :-- | :-- |
-| [AI operations](./ai-operations/AI-Operations-samenvatting.md) | working with ai  |
+| [AI operations](./ai-operations/)                     | working with ai |

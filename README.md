@@ -35,7 +35,7 @@ Studiemateriaal uit mijn opleiding Elektronica-ICT aan VIVES: samenvattingen, ch
 
 | Vak                                                            | Inhoud          |
 | :------------------------------------------------------------- | :-------------- |
-| [AI operations](./ai-operations/AI-Operations-samenvatting.md) | working with ai |
+| [AI operations](3de-jaar/AI%20Operations/)                     | working with ai |
 
 ## Structuur
 
