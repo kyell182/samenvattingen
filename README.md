@@ -6,38 +6,40 @@ Studiemateriaal uit mijn opleiding Elektronica-ICT aan VIVES: samenvattingen, ch
 
 ### 1ste jaar
 
-| Vak | Inhoud |
-| :-- | :-- |
-| [Digital technologie](1ste-jaar/digital%20technologie/) | Digitaal rekenen, logische poorten, tellers en flip-flops |
-| [Electronica STEM](1ste-jaar/electronica%20stem/) | Weerstanden, dioden, versterkers en oscilloscoop |
-| [Electronics](1ste-jaar/electronics/) | Theorie, LTspice-labo en examenvoorbereiding |
-| [Introduction to gaming](1ste-jaar/introduction%20to%20gaming/) | Hardwareanalyse van de PlayStation 4 Pro |
-| [Microsoft management](1ste-jaar/microsoft%20management/) | Netwerkbeheer met Windows Server 2022 |
-| [PCB design](1ste-jaar/pcb%20design/) | Schema's en printplaten (LM555, IO-expander) |
-| [Prototyping](1ste-jaar/prototyping/) | 3D-printen, lasersnijden en Arduino |
-| [Web essentials](1ste-jaar/web%20essentials/) | HTML, CSS, Bootstrap, JavaScript en Web API's |
+| Vak                                                             | Inhoud                                                    |
+| :-------------------------------------------------------------- | :-------------------------------------------------------- |
+| [Digital technologie](1ste-jaar/digital%20technologie/)         | Digitaal rekenen, logische poorten, tellers en flip-flops |
+| [Electronica STEM](1ste-jaar/electronica%20stem/)               | Weerstanden, dioden, versterkers en oscilloscoop          |
+| [Electronics](1ste-jaar/electronics/)                           | Theorie, LTspice-labo en examenvoorbereiding              |
+| [Introduction to gaming](1ste-jaar/introduction%20to%20gaming/) | Hardwareanalyse van de PlayStation 4 Pro                  |
+| [Microsoft management](1ste-jaar/microsoft%20management/)       | Netwerkbeheer met Windows Server 2022                     |
+| [PCB design](1ste-jaar/pcb%20design/)                           | Schema's en printplaten (LM555, IO-expander)              |
+| [Prototyping](1ste-jaar/prototyping/)                           | 3D-printen, lasersnijden en Arduino                       |
+| [Web essentials](1ste-jaar/web%20essentials/)                   | HTML, CSS, Bootstrap, JavaScript en Web API's             |
 
 ### 2de jaar
 
-| Vak | Inhoud |
-| :-- | :-- |
-| [AI Fundamentals](2de-jaar/AI%20Fundamentals/) | Machine learning, neurale netwerken en zoekalgoritmen |
-| [AI Programming](2de-jaar/AI%20Programming/) | Python, NumPy, pandas en PyTorch |
-| [AI math](2de-jaar/ai%20math/) | Vectoren, matrices en de wiskunde achter AI |
-| [Applied Math](2de-jaar/Applied%20Math/) | Lettervormen, vergelijkingen, afgeleiden en integralen |
-| [Computer architectuur](2de-jaar/computer%20architectuur/) | Processoren, geheugen en prestatieverbetering |
-| [Cybersecurity](2de-jaar/cybersecurity/) | Nmap, OSINT, Hashcat en picoCTF-challenges |
-| [Databases](2de-jaar/Databases/) | Databankontwerp, SQL en security |
-| [IoT devices](2de-jaar/IoT%20devices/) | I2C, SPI, WiFi en RTOS op microcontrollers |
-| [Linux](2de-jaar/Linux/) | Systeembeheer, rechten, netwerk en containers |
+| Vak                                                        | Inhoud                                                 |
+| :--------------------------------------------------------- | :----------------------------------------------------- |
+| [AI Fundamentals](2de-jaar/AI%20Fundamentals/)             | Machine learning, neurale netwerken en zoekalgoritmen  |
+| [AI Programming](2de-jaar/AI%20Programming/)               | Python, NumPy, pandas en PyTorch                       |
+| [AI math](2de-jaar/ai%20math/)                             | Vectoren, matrices en de wiskunde achter AI            |
+| [Applied Math](2de-jaar/Applied%20Math/)                   | Lettervormen, vergelijkingen, afgeleiden en integralen |
+| [Computer architectuur](2de-jaar/computer%20architectuur/) | Processoren, geheugen en prestatieverbetering          |
+| [Cybersecurity](2de-jaar/cybersecurity/)                   | Nmap, OSINT, Hashcat en picoCTF-challenges             |
+| [Databases](2de-jaar/Databases/)                           | Databankontwerp, SQL en security                       |
+| [IoT devices](2de-jaar/IoT%20devices/)                     | I2C, SPI, WiFi en RTOS op microcontrollers             |
+| [Linux](2de-jaar/Linux/)                                   | Systeembeheer, rechten, netwerk en containers          |
 
 ### 3de jaar
 
-Nog niet gestart.
+| Vak                                                            | Inhoud          |
+| :------------------------------------------------------------- | :-------------- |
+| [AI operations](./ai-operations/AI-Operations-samenvatting.md) | working with ai |
 
 ## Structuur
 
-```
+```text
 samenvattingen/
   1ste-jaar/<vak>/     samenvattingen, cursusmateriaal, labo's en opdrachten
   2de-jaar/<vak>/
