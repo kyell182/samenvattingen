@@ -6,4 +6,6 @@ layout: default
 
 # 3de jaar
 
-Hier komt het materiaal van het 3de jaar zodra het academiejaar start.
+| Vak | Inhoud |
+| :-- | :-- |
+| [AI operations](./ai-operations/AI-Operations-samenvatting.md) | working with ai  |
