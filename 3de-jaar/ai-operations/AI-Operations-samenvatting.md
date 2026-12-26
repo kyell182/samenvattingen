@@ -897,6 +897,123 @@ sequenceDiagram
     S->>R: Speelt de nieuwe versie
 ```
 
+**Dezelfde weg, met de bestanden erbij** (geel = het bestand dat die stap gebruikt):
+
+```mermaid
+flowchart TD
+    F1[/"deploy.yml"/] -.- G
+    D["Development"] -->|"git push naar main"| G["GitHub Actions<br/>zet job klaar"]
+    G <-->|"runner vraagt zelf om werk,<br/>krijgt de deploy-job"| R["Runner<br/>op productie LXC"]
+    R --> C["1. Checkout<br/>code ophalen"]
+    C --> B["2. Images<br/>bouwen"]
+    F2[/"Dockerfile"/] -.- B
+    F3[/"compose.yaml"/] -.- B
+    B --> P["3. Game draait<br/>via Compose"]
+    F4[/"compose.yaml"/] -.- P
+    S["Speler"] -->|"HTTPS via<br/>school proxy"| P
+    classDef jij fill:#1f6feb,stroke:#0d419d,color:#ffffff
+    classDef dev fill:#1a7f37,stroke:#0f5323,color:#ffffff
+    classDef gh fill:#bc4c00,stroke:#762c00,color:#ffffff
+    classDef prod fill:#cf222e,stroke:#82071e,color:#ffffff
+    classDef data fill:#d4a72c,stroke:#7d4e00,color:#1f2328
+    class S jij
+    class D dev
+    class G gh
+    class R,C,B,P prod
+    class F1,F2,F3,F4 data
+```
+
+| Bestand | Rol | Wat het zegt |
+| --- | --- | --- |
+| `.github/workflows/deploy.yml` | De bestelbon | Wanneer er gedeployd wordt en welke stappen de runner doet |
+| `Dockerfile` | Het recept | Hoe je van de code een image maakt |
+| `compose.yaml` | De tafelschikking | Welke services er draaien, met welke poorten en opslag |
+
+**De bestanden zelf** (klik om te openen, ingekort tot wat je moet kunnen uitleggen):
+
+<details>
+<summary>🟨 <code>.github/workflows/deploy.yml</code>: de bestelbon</summary>
+
+```yaml
+name: Deploy game
+
+on:                             # WANNEER? bij een push naar main
+  push:
+    branches: [main]
+  workflow_dispatch:            # of zelf op de knop drukken
+
+concurrency:                    # nooit twee deploys tegelijk
+  group: production-deployment
+  cancel-in-progress: false
+
+permissions:
+  contents: read                # code lezen, niets wijzigen
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: self-hosted        # WAAR? de runner op productie
+    steps:
+      - uses: actions/checkout@v6              # stap 1: code ophalen
+        with:
+          persist-credentials: false           # token niet laten staan
+      - env:
+          VIVES_LLM_API_KEY: ${{ secrets.VIVES_LLM_API_KEY }}
+        run: docker compose up -d --build --wait   # stap 2 en 3: bouwen en starten
+```
+
+Dit is de versie van opdracht 13. Vanaf opdracht 15 komt er een test-job voor (zie [CI en CD](#ci-en-cd)).
+
+</details>
+
+<details>
+<summary>🟨 <code>Dockerfile</code>: het recept</summary>
+
+```dockerfile
+# basis: Linux met Python
+FROM python:3.13-slim
+WORKDIR /app
+
+# eerst de dependencies, zo kan Docker die laag hergebruiken
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# dan pas de code
+COPY . .
+
+# wat start er in de container
+CMD ["python", "server.py"]
+```
+
+Een voorbeeld voor een Python-backend. De cursus geeft geen vaste Dockerfile: die hangt af van de technologie van je game.
+
+</details>
+
+<details>
+<summary>🟨 <code>compose.yaml</code>: de tafelschikking</summary>
+
+```yaml
+name: amazingbrowsergame        # vaste projectnaam
+
+services:
+  game:
+    build: .                    # bouw met de Dockerfile hiernaast
+    restart: always             # start opnieuw na een reboot
+    ports:
+      - "8080:8080"             # server:container
+    environment:                # key komt uit .env of Actions secrets
+      VIVES_LLM_API_KEY: ${VIVES_LLM_API_KEY:?ontbreekt}
+    volumes:
+      - gamedata:/app/data      # blijft bestaan bij een nieuwe container
+
+volumes:
+  gamedata:
+```
+
+Ook een voorbeeld. Het volume heb je alleen nodig als je game iets bewaart.
+
+</details>
+
 - De **self-hosted runner** draait op je productie-LXC en legt zelf de verbinding naar GitHub. Er is geen extra publieke SSH-poort nodig.
 - De werkmap van de runner is **tijdelijk**. Bewaar er geen `.env` of data.
 - Houd de **Compose-projectnaam** vast met `name:` in `compose.yaml`, zodat dezelfde containers en volumes gebruikt worden.
