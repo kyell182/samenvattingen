@@ -36,6 +36,7 @@ Studiemateriaal uit mijn opleiding Elektronica-ICT aan VIVES: samenvattingen, ch
 | Vak                                                            | Inhoud          |
 | :------------------------------------------------------------- | :-------------- |
 | [AI operations](3de-jaar/ai-operations/AI-Operations-samenvatting.md)                     | Werken met AI-agents: harness, context, skills, deployen en testen |
+| [IoT Systems](3de-jaar/iot-systems/)                            | USB, Bluetooth, LoRaWAN, sockets en HTTP |
 
 ## Structuur
 
@@ -44,23 +45,9 @@ samenvattingen/
   1ste-jaar/<vak>/     samenvattingen, cursusmateriaal, labo's en opdrachten
   2de-jaar/<vak>/
   3de-jaar/<vak>/
-  index.md             startpagina van de website
-  _config.yml          Jekyll-instellingen
-  .github/workflows/   automatische publicatie naar GitHub Pages
 ```
 
-Elk vak heeft een `index.md` met een overzicht van de beschikbare bestanden. Samenvattingen zijn geschreven in markdown, bijbehorende bronbestanden zijn PDF, Word of Excel.
-
-## Website lokaal bekijken
-
-De repo wordt met Jekyll gepubliceerd op GitHub Pages. Om de site lokaal te testen heb je Ruby en Bundler nodig:
-
-```bash
-gem install jekyll bundler
-jekyll serve
-```
-
-De site is daarna bereikbaar op `http://localhost:4000`.
+Elk vak heeft een `README.md` met een overzicht van de beschikbare bestanden. Samenvattingen zijn geschreven in markdown, bijbehorende bronbestanden zijn PDF, Word of Excel.
 
 ## Gebruik
 

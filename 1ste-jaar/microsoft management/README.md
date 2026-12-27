@@ -1,8 +1,3 @@
----
-layout: default
-title: Microsoft management
----
-
 # Microsoft management
 
 Netwerkbeheer met Windows Server 2022.

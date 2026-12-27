@@ -1,8 +1,3 @@
----
-layout: default
-title: AI math
----
-
 # AI math
 
 De wiskunde achter AI: vectoren, matrices en formules.

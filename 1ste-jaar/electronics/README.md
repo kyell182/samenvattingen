@@ -1,8 +1,3 @@
----
-layout: default
-title: Electronics
----
-
 # Electronics
 
 Theorie over atomen en materialen, het LTspice-labo en examenvoorbereiding.

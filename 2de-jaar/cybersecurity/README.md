@@ -1,8 +1,3 @@
----
-layout: default
-title: Cybersecurity
----
-
 # Cybersecurity
 
 Netwerkscans, OSINT, wachtwoorden kraken, endpoint security en picoCTF-challenges.

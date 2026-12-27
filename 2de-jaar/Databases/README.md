@@ -1,8 +1,3 @@
----
-layout: default
-title: Databases
----
-
 # Databases
 
 Databankontwerp, SQL en databasebeveiliging.

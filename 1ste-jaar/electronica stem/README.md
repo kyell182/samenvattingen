@@ -1,8 +1,3 @@
----
-layout: default
-title: Electronica STEM
----
-
 # Electronica STEM
 
 Acht opdrachten rond weerstanden, spanningsdelers, dioden, versterkers en de oscilloscoop.

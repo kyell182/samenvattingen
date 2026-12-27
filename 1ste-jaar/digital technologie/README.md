@@ -1,8 +1,3 @@
----
-layout: default
-title: Digital technologie
----
-
 # Digital technologie
 
 Digitaal rekenen, combinatorische schakelingen, tellers en flip-flops.

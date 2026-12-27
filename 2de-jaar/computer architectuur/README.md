@@ -1,8 +1,3 @@
----
-layout: default
-title: Computer architectuur
----
-
 # Computer architectuur
 
 Processorelementen, geheugenhierarchie, pipelining en gespecialiseerde processoren.

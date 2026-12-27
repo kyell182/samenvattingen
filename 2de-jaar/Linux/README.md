@@ -1,8 +1,3 @@
----
-layout: default
-title: Linux
----
-
 # Linux
 
 Linux Essentials en systeembeheer: rechten, gebruikers, netwerk, opslag en containers.

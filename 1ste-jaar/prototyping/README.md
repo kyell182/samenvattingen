@@ -1,8 +1,3 @@
----
-layout: default
-title: Prototyping
----
-
 # Prototyping
 
 3D-printen, lasersnijden en prototypes met Arduino en Raspberry Pi.

@@ -1,8 +1,3 @@
----
-layout: default
-title: IoT devices
----
-
 # IoT devices
 
 Microcontrollerprogrammering met HAL: I/O, I2C, SPI, WiFi en RTOS.

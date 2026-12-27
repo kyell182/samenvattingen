@@ -1,8 +1,3 @@
----
-layout: default
-title: PCB design
----
-
 # PCB design
 
 Van elektrisch schema tot printplaat, met Gerber-bestanden voor productie.

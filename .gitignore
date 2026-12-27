@@ -29,11 +29,6 @@ Thumbs.db
 .env
 .env.*
 
-# Jekyll
-_site/
-.jekyll-cache/
-.sass-cache/
-Gemfile.lock
 
 #ai
 claude.md

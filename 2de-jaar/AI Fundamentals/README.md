@@ -1,8 +1,3 @@
----
-layout: default
-title: AI Fundamentals
----
-
 # AI Fundamentals
 
 Inleiding in AI: machine learning, neurale netwerken en zoekalgoritmen.

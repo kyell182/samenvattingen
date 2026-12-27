@@ -1,8 +1,3 @@
----
-layout: default
-title: 1ste jaar
----
-
 # 1ste jaar
 
 | Vak | Inhoud |

@@ -1,8 +1,3 @@
----
-layout: default
-title: 2de jaar
----
-
 # 2de jaar
 
 | Vak | Inhoud |

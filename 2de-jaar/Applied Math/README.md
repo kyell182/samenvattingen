@@ -1,8 +1,3 @@
----
-layout: default
-title: Applied Math
----
-
 # Applied Math
 
 Rekenen met lettervormen, vergelijkingen, afgeleiden en integralen.

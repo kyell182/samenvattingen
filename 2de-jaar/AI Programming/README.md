@@ -1,8 +1,3 @@
----
-layout: default
-title: AI Programming
----
-
 # AI Programming
 
 Python voor AI: NumPy, pandas, matplotlib en PyTorch.
