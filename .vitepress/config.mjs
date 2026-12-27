@@ -1,0 +1,49 @@
+import { fileURLToPath } from 'node:url';
+import { withMermaid } from 'vitepress-plugin-mermaid';
+import { basisPad, repoUrl, jaren, uitgeslotenPaginas } from './instellingen.mjs';
+import { maakZijbalk } from './navigatie/zijbalk.mjs';
+import { studieMarkdown } from './markdown/plugin.mjs';
+import { zoekOpties } from './zoeken.mjs';
+
+const wortel = fileURLToPath(new URL('..', import.meta.url));
+
+export default withMermaid({
+  lang: 'nl-BE',
+  title: 'Samenvattingen',
+  description: 'Samenvattingen ICT en Elektronica',
+  base: basisPad,
+  cleanUrls: true,
+  lastUpdated: true,
+  srcExclude: uitgeslotenPaginas,
+  ignoreDeadLinks: 'localhostLinks',
+  rewrites: paginaPad,
+  // Zonder dit laadt de ontwikkelserver de afhankelijkheden van Mermaid niet.
+  vite: { optimizeDeps: { include: ['mermaid', 'fastdom'] } },
+  markdown: {
+    html: true,
+    math: true,
+    lineNumbers: true,
+    config: (md) => studieMarkdown(md, wortel),
+  },
+  themeConfig: {
+    nav: [
+      ...jaren.map((jaar) => ({ text: jaar.titel, link: `/${jaar.map}/`, activeMatch: `/${jaar.map}/` })),
+      { text: 'Oefenen', link: '/oefenen' },
+    ],
+    sidebar: maakZijbalk(wortel),
+    search: zoekOpties,
+    socialLinks: [{ icon: 'github', link: repoUrl }],
+    outline: { level: [2, 3], label: 'Op deze pagina' },
+    docFooter: { prev: 'Vorige', next: 'Volgende' },
+    lastUpdated: { text: 'Laatst bijgewerkt' },
+    sidebarMenuLabel: 'Menu',
+    returnToTopLabel: 'Naar boven',
+    darkModeSwitchLabel: 'Weergave',
+  },
+});
+
+function paginaPad(pad) {
+  if (pad === 'site/start.md') return 'index.md';
+  if (pad === 'site/oefenen.md') return 'oefenen.md';
+  return pad.replace(/README\.md$/, 'index.md');
+}

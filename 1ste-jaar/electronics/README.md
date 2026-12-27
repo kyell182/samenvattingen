@@ -11,4 +11,3 @@ Theorie over atomen en materialen, het LTspice-labo en examenvoorbereiding.
 ## Labo
 
 - [Labo LTspice](./Labo_LTspice_De_Windt_Kyell.pdf)
-- [Opdracht LTspice](./opdracht%20lt%20spice/)

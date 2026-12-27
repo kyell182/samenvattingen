@@ -1,0 +1,43 @@
+.vak-rooster { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.vak-kaart {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+  padding: 20px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 18px;
+  text-decoration: none !important;
+  background: var(--vp-c-bg-soft);
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s, opacity 0.25s;
+}
+.vak-kaart::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(220px circle at var(--x, 50%) var(--y, 0), rgba(99, 102, 241, 0.2), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+.vak-kaart:hover::after, .vak-kaart:focus-visible::after { opacity: 1; }
+.vak-kaart:hover { transform: translateY(-4px); border-color: var(--vp-c-brand-2); box-shadow: 0 16px 32px rgba(79, 70, 229, 0.2); }
+.vak-icoon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  color: #fff;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.vak-kaart strong { color: var(--vp-c-text-1); }
+.vak-tekst { flex: 1; color: var(--vp-c-text-2); font-size: 0.9rem; line-height: 1.5; }
+.vak-voortgang { font-size: 0.75rem; color: var(--vp-c-text-3); }
+.vak-balk { display: block; height: 4px; margin-bottom: 6px; border-radius: 4px; background: var(--vp-c-divider); }
+.vak-balk span { display: block; height: 100%; border-radius: 4px; background: #10b981; }
+.kaart-enter-from, .kaart-leave-to { opacity: 0; transform: scale(0.95); }
+.kaart-leave-active { display: none; }

@@ -32,3 +32,9 @@ Thumbs.db
 
 #ai
 claude.md
+node_modules
+
+# Website (VitePress)
+node_modules/
+.vitepress/cache/
+.vitepress/dist/
