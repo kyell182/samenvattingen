@@ -3,10 +3,11 @@ import { toonMathBlokkenAlsFormule } from './formuleBlokken.mjs';
 import { toonOntbrekendeAfbeeldingAlsTekst } from './afbeeldingen.mjs';
 import { ontsnapOnbekendeTags, ontsnapAccolades } from './veiligeHtml.mjs';
 import { herstelSamenvattingen } from './samenvattingBlok.mjs';
+import { vervangQuizBlokken } from '../simulaties/quiz/quizBlok.mjs';
 
 export function studieMarkdown(md, wortel) {
   md.core.ruler.after('normalize', 'studie-summary', (state) => {
-    state.src = herstelSamenvattingen(state.src);
+    state.src = herstelSamenvattingen(vervangQuizBlokken(state.src));
   });
   md.core.ruler.push('studie-links', (state) => herschrijfLinks(state, wortel));
   toonOntbrekendeAfbeeldingAlsTekst(md, wortel);
