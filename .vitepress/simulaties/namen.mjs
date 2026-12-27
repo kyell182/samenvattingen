@@ -1,2 +1,4 @@
 // Onderdelen die in markdown gebruikt mogen worden.
-export const SIMULATIE_NAMEN = ['NrziSimulatie', 'LoraSimulatie'];
+export const SIMULATIE_NAMEN = [
+  'NrziSimulatie', 'LoraSimulatie', 'QuizVraag', 'KlassenSimulatie', 'BerichtOntleden', 'JoinStappen', 'StappenSpeler',
+];

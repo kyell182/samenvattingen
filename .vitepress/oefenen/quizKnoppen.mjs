@@ -5,9 +5,13 @@ import { maakVoortgang, GEKEND, NIET_GEKEND } from './voortgang.mjs';
 // Zet onder elk openklapbaar antwoord twee knoppen en toont bovenaan de voortgang.
 export function voegQuizKnoppenToe(inhoud, paginaLink) {
   const vragen = [...inhoud.querySelectorAll('details:not([data-quiz])')];
-  if (vragen.length === 0) return;
+  const meerkeuze = [...inhoud.querySelectorAll('.quiz')];
+  if (vragen.length + meerkeuze.length === 0) return;
   const voortgang = maakVoortgang(window.localStorage);
-  const sleutels = vragen.map((vraag) => vraagSleutel(paginaLink, vraagTekst(vraag)));
+  const sleutels = [
+    ...vragen.map((vraag) => vraagSleutel(paginaLink, vraagTekst(vraag))),
+    ...meerkeuze.map((quiz) => quiz.dataset.sleutel),
+  ];
   const balk = maakElement('div', 'quiz-voortgang');
   const werkBij = () => {
     const gekend = voortgang.aantalGekend(sleutels);
@@ -15,6 +19,7 @@ export function voegQuizKnoppenToe(inhoud, paginaLink) {
     balk.style.setProperty('--deel', `${(gekend / sleutels.length) * 100}%`);
   };
   vragen.forEach((vraag, index) => maakKnoppen(vraag, sleutels[index], voortgang, werkBij));
+  inhoud.addEventListener('voortgang-gewijzigd', werkBij);
   inhoud.prepend(balk);
   werkBij();
 }
