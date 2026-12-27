@@ -3,18 +3,15 @@ import path from 'node:path';
 import { createMarkdownRenderer } from 'vitepress';
 import { jaren } from '../instellingen.mjs';
 import { vakTitel } from '../navigatie/vakTabel.mjs';
-import { toonMathBlokkenAlsFormule } from '../markdown/formuleBlokken.mjs';
 import { haalVragenUit } from './vraagExtractor.mjs';
 import { vereenvoudigVoorKaart } from './kaartTekst.mjs';
 
 export default {
   watch: jaren.map((jaar) => `../../${jaar.map}/**/*.md`),
   async load(bestanden) {
-    const md = await createMarkdownRenderer(process.cwd(), {
-      html: true,
-      math: true,
-      config: toonMathBlokkenAlsFormule,
-    });
+    // VitePress hergebruikt de eerst gemaakte renderer voor alle pagina's: geef dus dezelfde instellingen mee.
+    const { srcDir, markdown, site } = globalThis.VITEPRESS_CONFIG;
+    const md = await createMarkdownRenderer(srcDir, markdown, site.base);
     return bestanden
       // De volledige samenvatting herhaalt de vragen van de hoofdstukken.
       .filter((bestand) => !bestand.includes('volledige samenvatting'))
