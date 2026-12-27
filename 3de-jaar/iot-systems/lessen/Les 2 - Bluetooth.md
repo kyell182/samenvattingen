@@ -520,17 +520,60 @@ flowchart TB
     classDef neu fill:#f1f5f9,stroke:#64748b,color:#111
 ```
 
-| Pin | Functie | Pin | Functie |
-| --- | --- | --- | --- |
-| PA0 | interrupt van de BLE-chip | PI3 | RST |
-| PI1 | SPI2_SCK | PF10 | CSN |
-| PB14 | SPI2_MISO | PA9 en PB7 | USART1 |
-| PB15 | SPI2_MOSI | PI11 | blauwe knop |
+### Aansluitschema
 
-Twee hindernissen:
+De X-NUCLEO past op de Arduino-connectoren. Zo komen de signalen op de Discovery terecht:
 
-- SPI2_SCK kan niet op PB4: leg een **jumperkabel van PB4 naar PI1**.
-- De ethernetplug zit in de weg: plaats eerst een Nucleo Extension Shield.
+```mermaid
+flowchart LR
+    subgraph F["STM32F746G Discovery"]
+        f1["A0: PA0"]:::dev
+        f2["A1: PF10"]:::dev
+        f3["D7: PI3"]:::dev
+        f4["D8: PI2"]:::dev
+        f5["D11: PB15"]:::dev
+        f6["D12: PB14"]:::dev
+        f7["D13: PI1"]:::dev
+    end
+    subgraph X["X-NUCLEO-IDB05A1"]
+        x1["A0: IRQ"]:::rad
+        x2["A1: CSN"]:::rad
+        x3["D7: RST"]:::rad
+        x4["D8: NS"]:::rad
+        x5["D11: MOSI"]:::rad
+        x6["D12: MISO"]:::rad
+        x7["D3: CLK"]:::bad
+    end
+    f1 --- x1
+    f2 --- x2
+    f3 --- x3
+    f4 --- x4
+    f5 --- x5
+    f6 --- x6
+    f7 ===|"jumperkabel"| x7
+    classDef dev fill:#dbeafe,stroke:#2563eb,color:#111
+    classDef rad fill:#ffedd5,stroke:#ea580c,color:#111
+    classDef srv fill:#dcfce7,stroke:#16a34a,color:#111
+    classDef neu fill:#f1f5f9,stroke:#64748b,color:#111
+    classDef bad fill:#fee2e2,stroke:#dc2626,color:#111
+```
+
+| Discovery | Instelling in CubeMX | Signaal |
+| --- | --- | --- |
+| PA0 | GPIO_EXTI0 | IRQ: de BLE-chip meldt dat er iets is |
+| PF10 | GPIO-uitgang | CSN: de chip selecteren |
+| PI3 | GPIO-uitgang | RST |
+| PI2 | GPIO-uitgang | NS |
+| PB15 | SPI2_MOSI | data van STM32 naar BLE-chip |
+| PB14 | SPI2_MISO | data van BLE-chip naar STM32 |
+| PI1 | SPI2_SCK | klok |
+| PA9 en PB7 | USART1 TX en RX | naar de PC, 115200 baud |
+| PI11 | GPIO_EXTI11 | blauwe knop |
+
+> [!WARNING]
+> **Twee hindernissen.** De klok komt van de X-NUCLEO binnen op **D3** (PB4), maar op PB4 kan geen SPI2_SCK: leg een **jumperkabel van PB4 naar PI1** (D13). En de ethernetplug zit in de weg: plaats eerst een Nucleo Extension Shield.
+
+De schema's van ST gebruiken de pinnamen van een **Nucleo**-bord (PB3, PA8, ...). Die komen niet overeen met de Discovery: kijk dus naar de plaats op de Arduino-connector (A0, D3, ...).
 
 Stappen in CubeMX:
 
