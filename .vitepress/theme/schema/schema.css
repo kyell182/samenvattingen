@@ -1,0 +1,29 @@
+.vp-doc .mermaid { cursor: zoom-in; border-radius: 12px; transition: background 0.2s; }
+.vp-doc .mermaid:hover { background: var(--vp-c-bg-soft); }
+
+.schema-venster {
+  width: 96vw;
+  height: 92vh;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 16px;
+  background: var(--vp-c-bg);
+  overflow: hidden;
+}
+.schema-venster::backdrop { background: rgba(0, 0, 0, 0.7); }
+.schema-vlak { width: 100%; height: 100%; overflow: hidden; cursor: grab; touch-action: none; }
+.schema-vlak:active { cursor: grabbing; }
+.schema-doek { width: 100%; height: 100%; padding: 56px 24px 24px; user-select: none; }
+.schema-knoppen { position: absolute; top: 12px; right: 12px; z-index: 1; display: flex; gap: 8px; }
+.schema-knoppen button {
+  min-width: 36px;
+  padding: 6px 14px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+  background: var(--vp-c-bg-soft);
+  font-weight: 600;
+}
+.schema-knoppen button:hover { border-color: var(--vp-c-brand-2); }

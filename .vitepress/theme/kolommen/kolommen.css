@@ -1,0 +1,31 @@
+.kolom-knoppen { display: none; }
+
+@media (min-width: 960px) {
+  .kolom-knoppen { display: flex; gap: 8px; margin: 0 16px; }
+  .kolom-knoppen button {
+    padding: 0 12px;
+    line-height: 30px;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .kolom-knoppen button:hover { border-color: var(--vp-c-brand-2); }
+
+  .zijbalk-dicht .VPSidebar { display: none; }
+  .zijbalk-dicht .VPContent.has-sidebar { padding-left: 0 !important; margin: 0 !important; }
+  .zijbalk-dicht .VPNavBar.has-sidebar .title { position: static !important; width: auto !important; padding: 0 !important; }
+  .zijbalk-dicht .VPNavBar.has-sidebar .content { padding-left: 0 !important; padding-right: 32px !important; }
+  .zijbalk-dicht .VPNavBar.has-sidebar .wrapper { padding: 0 32px !important; }
+  .zijbalk-dicht .VPNavBar.has-sidebar .divider { padding-left: 0 !important; }
+
+  .inhoudstafel-dicht .VPDoc .aside { display: none; }
+
+  /* Vrijgekomen ruimte gaat naar de leerstof: het thema centreert anders op een vaste maximumbreedte. */
+  :is(.zijbalk-dicht, .inhoudstafel-dicht) { --vp-layout-max-width: 100vw; }
+  :is(.zijbalk-dicht, .inhoudstafel-dicht) .VPContent.has-sidebar { padding-right: 0 !important; }
+  :is(.zijbalk-dicht, .inhoudstafel-dicht) .VPDoc .container { max-width: 100% !important; }
+  :is(.zijbalk-dicht, .inhoudstafel-dicht) .VPDoc .content { max-width: 100% !important; padding: 0 !important; }
+  :is(.zijbalk-dicht, .inhoudstafel-dicht) .VPDoc .content-container { max-width: none !important; }
+}

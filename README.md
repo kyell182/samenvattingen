@@ -49,6 +49,15 @@ samenvattingen/
 
 Elk vak heeft een `README.md` met een overzicht van de beschikbare bestanden. Samenvattingen zijn geschreven in markdown, bijbehorende bronbestanden zijn PDF, Word of Excel.
 
+## Website
+
+De samenvattingen zijn ook een website met zoeken en een oefenmodus. Lokaal bekijken (Node.js nodig):
+
+```bash
+npm install
+npm run dev
+```
+
 ## Gebruik
 
 Het materiaal is bedoeld als persoonlijke studiehulp en kan fouten bevatten. Controleer belangrijke zaken altijd in de officiële cursus.

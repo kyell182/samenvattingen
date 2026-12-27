@@ -1126,6 +1126,8 @@ flowchart TD
     F -- Nee --> G["Einde: resultaat met activiteit + lidnr"]
 ```
 
+</details>
+
 ### Hoofdstuk 7: Subqueries
 
 **7.1. Wat zijn subqueries?**
