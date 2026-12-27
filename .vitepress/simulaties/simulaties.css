@@ -26,9 +26,16 @@
 .signaal { overflow-x: auto; margin-top: 16px; }
 .signaal svg { display: block; max-width: none; }
 .signaal text { fill: var(--vp-c-text-1); font-size: 13px; text-anchor: middle; }
-.signaal path { fill: none; stroke: var(--vp-c-brand-1); stroke-width: 3; }
-.signaal .grens { stroke: var(--vp-c-divider); stroke-dasharray: 3 3; }
-.signaal .stuffbit { fill: rgba(245, 158, 11, 0.25); }
+.signaal path { fill: none; stroke-width: 3; pointer-events: none; }
+.signaal path.dplus { stroke: #16a34a; }
+.signaal path.dmin { stroke: #3b82f6; }
+.signaal text.dplus { fill: #16a34a; font-weight: 700; }
+.signaal text.dmin { fill: #3b82f6; font-weight: 700; }
+.signaal circle { fill: #eab308; }
+.signaal .vak { cursor: pointer; }
+.signaal .vak rect { fill: transparent; stroke: var(--vp-c-divider); stroke-dasharray: 3 3; }
+.signaal .stuffbit rect { fill: rgba(249, 115, 22, 0.25); }
+.signaal .actief rect { stroke: var(--vp-c-brand-1); stroke-width: 2; stroke-dasharray: none; }
 .vp-doc .simulatie-uitkomst { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
 .simulatie-uitkomst dt { font-size: 0.8rem; color: var(--vp-c-text-2); }
 .simulatie-uitkomst dd { margin: 0; font-size: 1.5rem; font-weight: 800; color: var(--vp-c-brand-1); }

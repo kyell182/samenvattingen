@@ -47,3 +47,49 @@
 @keyframes speler-heen { from { transform: translateX(-60px); opacity: 0; } }
 @keyframes speler-terug { from { transform: translateX(60px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .speler-bericht span { animation: none; } }
+
+.schakeling-kader { overflow-x: auto; margin: 8px 0 14px; }
+.schakeling { display: block; width: 100%; min-width: 440px; max-width: 700px; margin: 0 auto; }
+.schakeling text { fill: var(--vp-c-text-1); font-size: 14px; text-anchor: middle; }
+.schakeling .waarde { text-anchor: start; font-weight: 700; }
+.schakeling path { fill: none; stroke: var(--vp-c-text-1); stroke-width: 2; }
+.schakeling circle { fill: var(--vp-c-text-1); }
+.schakeling .blok { fill: var(--vp-c-bg); stroke: var(--vp-c-text-1); stroke-width: 2; }
+.schakeling .blok.host { fill: rgba(59, 130, 246, 0.2); }
+.schakeling .blok.apparaat { fill: rgba(34, 197, 94, 0.2); }
+.schakeling .dplus .draad, .schakeling .dplus .naam { stroke: #16a34a; }
+.schakeling .dmin .draad, .schakeling .dmin .naam { stroke: #3b82f6; }
+.schakeling .naam { stroke-width: 0.5; }
+.schakeling .dplus .naam { fill: #16a34a; }
+.schakeling .dmin .naam { fill: #3b82f6; }
+.schakeling .hoog .draad { stroke-width: 6; }
+.schakeling .pullup .zigzag { stroke: #ef4444; stroke-width: 3; }
+.schakeling .pulldown .zigzag { stroke: #a855f7; stroke-width: 3; }
+.schakeling .terminatie .zigzag { stroke: #06b6d4; stroke-width: 3; }
+.schakeling .pullup .waarde { fill: #ef4444; }
+.schakeling .pulldown .waarde { fill: #a855f7; }
+.schakeling .terminatie .waarde { fill: #06b6d4; }
+.schakeling .stroom { stroke: #eab308; stroke-width: 4; stroke-dasharray: 8 8; animation: stroom-loopt 0.8s linear infinite; }
+.schakeling .bron { fill: #eab308; }
+.schakeling .bron-teken { fill: #111; font-weight: 700; }
+@keyframes stroom-loopt { to { stroke-dashoffset: -16; } }
+@media (prefers-reduced-motion: reduce) { .schakeling .stroom { animation: none; } }
+.vp-doc .usb-besluit { font-weight: 700; color: var(--vp-c-brand-1); text-align: center; }
+.vp-doc .usb-flow { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
+.usb-flow li { margin: 0 !important; }
+.usb-flow button { padding: 4px 10px; border: 1px solid var(--vp-c-divider); border-radius: 999px; background: var(--vp-c-bg); font-size: 0.75rem; }
+.usb-flow button.actief { border-color: var(--vp-c-brand-1); background: var(--vp-c-brand-soft); font-weight: 700; }
+.usb-vakken { flex-direction: column; margin: 12px 0; }
+.usb-beeld { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.usb-beeld > * { flex: 1 1 440px; min-width: 0; }
+.signaaldiagram { display: block; width: 100%; min-width: 440px; max-width: 700px; margin: 0 auto; }
+.signaaldiagram text { fill: var(--vp-c-text-1); font-size: 13px; text-anchor: middle; }
+.signaaldiagram .toestand { font-size: 16px; font-weight: 700; }
+.signaaldiagram .vak { cursor: pointer; }
+.signaaldiagram .vak rect { fill: transparent; stroke: var(--vp-c-divider); }
+.signaaldiagram .vak.actief rect { fill: rgba(234, 179, 8, 0.18); stroke: #eab308; }
+.signaaldiagram path { fill: none; stroke-width: 3; pointer-events: none; }
+.signaaldiagram .dplus path { stroke: #16a34a; }
+.signaaldiagram .dmin path { stroke: #3b82f6; }
+.signaaldiagram .dplus .naam { fill: #16a34a; font-weight: 700; }
+.signaaldiagram .dmin .naam { fill: #3b82f6; font-weight: 700; }

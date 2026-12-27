@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 320" width="750" height="320" font-family="sans-serif">
+<rect width="750" height="320" fill="#fff"/>
+<rect x="60" y="10" width="110" height="270" fill="#dbeafe" stroke="#94a3b8"/>
+<text x="115.0" y="32" fill="#111" font-size="16" text-anchor="middle" font-weight="700">J</text>
+<text x="115.0" y="300" fill="#111" font-size="14" text-anchor="middle">rust (Full Speed)</text>
+<rect x="170" y="10" width="100" height="270" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="220.0" y="32" fill="#111" font-size="16" text-anchor="middle" font-weight="700">SE0</text>
+<text x="220.0" y="300" fill="#111" font-size="14" text-anchor="middle">reset</text>
+<rect x="270" y="10" width="110" height="270" fill="#ffedd5" stroke="#94a3b8"/>
+<text x="325.0" y="32" fill="#111" font-size="16" text-anchor="middle" font-weight="700">K</text>
+<text x="325.0" y="300" fill="#111" font-size="14" text-anchor="middle">chirp apparaat</text>
+<rect x="380" y="10" width="240" height="270" fill="#dcfce7" stroke="#94a3b8"/>
+<text x="500.0" y="32" fill="#111" font-size="16" text-anchor="middle" font-weight="700">K J K J K J</text>
+<text x="500.0" y="300" fill="#111" font-size="14" text-anchor="middle">antwoord van de hub</text>
+<rect x="620" y="10" width="120" height="270" fill="#fef3c7" stroke="#94a3b8"/>
+<text x="680.0" y="32" fill="#111" font-size="16" text-anchor="middle" font-weight="700">data</text>
+<text x="680.0" y="300" fill="#111" font-size="14" text-anchor="middle">High Speed</text>
+<path d="M60 66.0H170V150H270V150H380V150H420V127.6H460V150H500V127.6H540V150H580V127.6H620V138.8H650V150H680V138.8H710V150H740" fill="none" stroke="#16a34a" stroke-width="3"/>
+<text x="32" y="150" fill="#16a34a" font-size="16" text-anchor="middle" font-weight="700">D+</text>
+<path d="M60 260H170V260H270V237.6H380V237.6H420V260H460V237.6H500V260H540V237.6H580V260H620V260H650V248.8H680V260H710V248.8H740" fill="none" stroke="#2563eb" stroke-width="3"/>
+<text x="32" y="260" fill="#2563eb" font-size="16" text-anchor="middle" font-weight="700">D-</text>
+<text x="115" y="58" fill="#16a34a" font-size="14" text-anchor="middle">D+ = 3,0 V</text>
+<text x="325" y="228" fill="#2563eb" font-size="14" text-anchor="middle">D- = 0,8 V</text>
+<text x="680" y="228" fill="#111" font-size="14" text-anchor="middle">0,4 V</text>
+</svg>

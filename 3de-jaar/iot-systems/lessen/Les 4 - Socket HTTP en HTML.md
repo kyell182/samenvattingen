@@ -183,15 +183,7 @@ flowchart TB
 
 ### Aansluitschema: de LED-server
 
-```mermaid
-flowchart LR
-    L["Laptop<br/>192.168.0.1"]:::dev ---|"ethernetkabel<br/>poort 1001"| F["STM32F746G<br/>192.168.0.100"]:::srv
-    classDef dev fill:#dbeafe,stroke:#2563eb,color:#111
-    classDef rad fill:#ffedd5,stroke:#ea580c,color:#111
-    classDef srv fill:#dcfce7,stroke:#16a34a,color:#111
-    classDef neu fill:#f1f5f9,stroke:#64748b,color:#111
-    classDef bad fill:#fee2e2,stroke:#dc2626,color:#111
-```
+![Laptop en bord met een ethernetkabel](assets/netwerk-ledserver.svg)
 
 Testen: de laptop krijgt vast IP `192.168.0.1`, het bord `192.168.0.100`, poort `1001`. Het bericht is 2 bytes: `01` (commando) en `01` (welke leds).
 
@@ -373,16 +365,7 @@ Verbinden: deel de wifi van je laptop met de ethernetpoort. Het bord krijgt een 
 
 ### Aansluitschema: de webserver
 
-```mermaid
-flowchart LR
-    R["Wifi-router"]:::neu -.->|"wifi"| L["Laptop<br/>deelt de verbinding"]:::dev
-    L ---|"ethernetkabel"| F["STM32F746G<br/>192.168.137.x"]:::srv
-    classDef dev fill:#dbeafe,stroke:#2563eb,color:#111
-    classDef rad fill:#ffedd5,stroke:#ea580c,color:#111
-    classDef srv fill:#dcfce7,stroke:#16a34a,color:#111
-    classDef neu fill:#f1f5f9,stroke:#64748b,color:#111
-    classDef bad fill:#fee2e2,stroke:#dc2626,color:#111
-```
+![Laptop deelt de wifi met het bord](assets/netwerk-webserver.svg)
 
 ### CGI: de server vult de pagina in
 

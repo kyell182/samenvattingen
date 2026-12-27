@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 360" width="660" height="360" font-family="sans-serif" font-size="14">
+<defs><marker id="pijl-111" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="pijl-dc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="pijl-2563eb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="pijl-16a34a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker><marker id="pijl-d97706" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker></defs>
+<rect width="660" height="360" fill="#fff"/>
+<path d="M70 50L160 110L70 170Z" fill="#dbeafe" stroke="#111" stroke-width="2"/><text x="102" y="115" text-anchor="middle" fill="#111">zender</text>
+<path d="M500 50L590 110L500 170Z" fill="#dcfce7" stroke="#111" stroke-width="2"/><text x="532" y="115" text-anchor="middle" fill="#111">verschil</text>
+<path d="M10 110H70" fill="none" stroke="#111" stroke-width="2" marker-end="url(#pijl-111)"/>
+<text x="36" y="100" text-anchor="middle" fill="#111">data</text>
+<path d="M590 110H650" fill="none" stroke="#111" stroke-width="2" marker-end="url(#pijl-111)"/>
+<text x="620" y="100" text-anchor="middle" fill="#111">data</text>
+<path d="M115 80H500" fill="none" stroke="#16a34a" stroke-width="3"/>
+<path d="M121 140H500" fill="none" stroke="#2563eb" stroke-width="3"/>
+<circle cx="121" cy="140" r="6" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="190" y="70" text-anchor="middle" fill="#16a34a" font-weight="700">D+</text>
+<text x="190" y="162" text-anchor="middle" fill="#2563eb" font-weight="700">D-</text>
+<path d="M300 20l-14 26h16l-14 30" fill="none" stroke="#dc2626" stroke-width="3" marker-end="url(#pijl-dc2626)"/>
+<path d="M300 20l26 40h-16l8 76" fill="none" stroke="#dc2626" stroke-width="3" marker-end="url(#pijl-dc2626)"/>
+<text x="345" y="26" text-anchor="middle" fill="#dc2626" font-weight="700">storing</text>
+<text x="190" y="200" text-anchor="middle" fill="#111" font-weight="700">verzonden</text>
+<path d="M130 220H150V220H170V250H190V220H210V250H230V250H250" fill="none" stroke="#16a34a" stroke-width="2"/>
+<path d="M130 305H150V305H170V275H190V305H210V275H230V275H250" fill="none" stroke="#2563eb" stroke-width="2"/>
+<text x="460" y="200" text-anchor="middle" fill="#111" font-weight="700">na storing</text>
+<path d="M400 220H420V220H440V236H460V220H480V250H500V250H520" fill="none" stroke="#16a34a" stroke-width="2"/>
+<path d="M400 305H420V305H440V261H460V305H480V275H500V275H520" fill="none" stroke="#2563eb" stroke-width="2"/>
+<text x="320" y="345" text-anchor="middle" fill="#111">de storing schuift D+ en D- evenveel op: het verschil D+ min D- blijft hetzelfde</text>
+</svg>

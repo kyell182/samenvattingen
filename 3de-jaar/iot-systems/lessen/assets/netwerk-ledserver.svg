@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 150" width="640" height="150" font-family="sans-serif" font-size="14">
+<defs><marker id="pijl-111" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="pijl-dc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="pijl-2563eb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="pijl-16a34a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker><marker id="pijl-d97706" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker></defs>
+<rect width="640" height="150" fill="#fff"/>
+<rect x="10" y="30" width="180" height="90" rx="8" fill="#dbeafe" stroke="#111" stroke-width="2"/><text x="100.0" y="70.0" text-anchor="middle" fill="#111">Laptop</text><text x="100.0" y="90.0" text-anchor="middle" fill="#111">192.168.0.1</text>
+<rect x="450" y="30" width="180" height="90" rx="8" fill="#dcfce7" stroke="#111" stroke-width="2"/><text x="540.0" y="70.0" text-anchor="middle" fill="#111">STM32F746G</text><text x="540.0" y="90.0" text-anchor="middle" fill="#111">192.168.0.100</text>
+<path d="M190 75H450" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#pijl-2563eb)"/>
+<text x="320" y="62" text-anchor="middle" fill="#111">ethernetkabel</text>
+<text x="320" y="98" text-anchor="middle" fill="#2563eb" font-weight="700">UDP of TCP, poort 1001</text>
+</svg>

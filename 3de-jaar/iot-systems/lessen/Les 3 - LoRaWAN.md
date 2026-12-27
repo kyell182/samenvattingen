@@ -755,32 +755,7 @@ flowchart TB
 
 De shield past op de Arduino-connectoren. De STM32 geeft door wat de PC typt, en omgekeerd:
 
-```mermaid
-flowchart LR
-    subgraph P["PC via ST-LINK"]
-        pr["ontvangt"]:::neu
-        pt["verzendt"]:::neu
-    end
-    subgraph F["STM32F746G Discovery"]
-        a9["PA9: USART1 TX"]:::dev
-        b7["PB7: USART1 RX"]:::dev
-        c6["D1: PC6, USART6 TX"]:::dev
-        c7["D0: PC7, USART6 RX"]:::dev
-    end
-    subgraph L["I-NUCLEO-LRWAN1"]
-        lr["D1: RX van de module"]:::rad
-        lt["D0: TX van de module"]:::rad
-    end
-    pr ---|"USB"| a9
-    pt ---|"USB"| b7
-    c6 ---|"commando's"| lr
-    c7 ---|"antwoorden"| lt
-    classDef dev fill:#dbeafe,stroke:#2563eb,color:#111
-    classDef rad fill:#ffedd5,stroke:#ea580c,color:#111
-    classDef srv fill:#dcfce7,stroke:#16a34a,color:#111
-    classDef neu fill:#f1f5f9,stroke:#64748b,color:#111
-    classDef bad fill:#fee2e2,stroke:#dc2626,color:#111
-```
+![Seriele verbindingen tussen PC, STM32F746G en I-NUCLEO-LRWAN1](assets/lora-aansluiting.svg)
 
 > [!TIP]
 > **TX gaat altijd naar RX**: wat de ene kant verzendt, ontvangt de andere. Voeding en massa komen mee via de Arduino-connectoren.
