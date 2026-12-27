@@ -1,0 +1,40 @@
+.simulatie {
+  margin: 24px 0;
+  padding: 20px 24px;
+  border: 1px solid var(--vp-c-brand-2);
+  border-radius: 18px;
+  background: var(--vp-c-bg-soft);
+}
+.vp-doc .simulatie-titel { margin: 0 0 12px; font-weight: 700; }
+.simulatie-veld { display: block; margin: 12px 0; font-size: 0.9rem; }
+.simulatie-veld input { display: block; width: 100%; margin-top: 4px; accent-color: var(--vp-c-brand-3); }
+.simulatie-veld input[type='text'] {
+  padding: 8px 14px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-bg);
+  font-family: var(--vp-font-family-mono);
+}
+.simulatie-keuzes { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.85rem; }
+.simulatie-keuzes button, .simulatie-keuzes select {
+  padding: 5px 14px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+  background: var(--vp-c-bg);
+}
+.simulatie-keuzes select { appearance: auto; margin-left: 6px; }
+.signaal { overflow-x: auto; margin-top: 16px; }
+.signaal svg { display: block; max-width: none; }
+.signaal text { fill: var(--vp-c-text-1); font-size: 13px; text-anchor: middle; }
+.signaal path { fill: none; stroke: var(--vp-c-brand-1); stroke-width: 3; }
+.signaal .grens { stroke: var(--vp-c-divider); stroke-dasharray: 3 3; }
+.signaal .stuffbit { fill: rgba(245, 158, 11, 0.25); }
+.vp-doc .simulatie-uitkomst { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.simulatie-uitkomst dt { font-size: 0.8rem; color: var(--vp-c-text-2); }
+.simulatie-uitkomst dd { margin: 0; font-size: 1.5rem; font-weight: 800; color: var(--vp-c-brand-1); }
+.vp-doc .simulatie-balken { padding: 0; list-style: none; font-size: 0.8rem; }
+.simulatie-balken li { display: grid; grid-template-columns: 40px 1fr 70px; gap: 10px; align-items: center; }
+.simulatie-balken .balk span { display: block; height: 8px; border-radius: 8px; background: var(--vp-c-divider); }
+.simulatie-balken li.actief { font-weight: 700; }
+.simulatie-balken li.actief .balk span { background: linear-gradient(90deg, #4f46e5, #06b6d4); }
+.vp-doc .simulatie-uitleg { margin: 12px 0 0; font-size: 0.85rem; color: var(--vp-c-text-2); }

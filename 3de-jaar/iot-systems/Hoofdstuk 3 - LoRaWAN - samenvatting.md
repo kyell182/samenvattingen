@@ -133,6 +133,8 @@ flowchart LR
 
 > 💡 Vergelijk met praten: dichtbij kan je snel praten (SF7). Ver weg moet je traag en duidelijk roepen (SF12).
 
+<LoraSimulatie />
+
 ## 5. Architectuur
 
 ```mermaid

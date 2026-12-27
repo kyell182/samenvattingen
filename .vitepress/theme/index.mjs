@@ -6,6 +6,7 @@ import KolomKnoppen from './kolommen/KolomKnoppen.vue';
 import SchemaZoom from './schema/SchemaZoom.vue';
 import Oefenmodus from '../oefenen/Oefenmodus.vue';
 import { voegQuizKnoppenToe } from '../oefenen/quizKnoppen.mjs';
+import { registreerSimulaties } from '../simulaties/index.mjs';
 import './stijl.css';
 
 export default {
@@ -17,6 +18,7 @@ export default {
   enhanceApp({ app }) {
     app.component('VakOverzicht', VakOverzicht);
     app.component('Oefenmodus', Oefenmodus);
+    registreerSimulaties(app);
   },
   setup() {
     const route = useRoute();

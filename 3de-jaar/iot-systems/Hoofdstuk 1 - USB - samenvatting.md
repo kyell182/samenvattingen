@@ -215,6 +215,8 @@ flowchart LR
     classDef rad fill:#ffedd5,stroke:#ea580c,color:#111
 ```
 
+<NrziSimulatie />
+
 **Elk pakket op de lijn:** `SYNC` → data → `EOP`
 
 | | Low/FullSpeed | HighSpeed |

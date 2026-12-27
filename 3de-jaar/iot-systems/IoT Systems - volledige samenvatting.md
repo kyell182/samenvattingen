@@ -226,6 +226,8 @@ flowchart LR
     classDef rad fill:#ffedd5,stroke:#ea580c,color:#111
 ```
 
+<NrziSimulatie />
+
 **Elk pakket op de lijn:** `SYNC` → data → `EOP`
 
 | | Low/FullSpeed | HighSpeed |
@@ -1290,6 +1292,8 @@ flowchart LR
 - **ADR (Adaptive Data Rate)** kiest automatisch: dicht bij de gateway → lage SF, ver weg → hoge SF.
 
 > 💡 Vergelijk met praten: dichtbij kan je snel praten (SF7). Ver weg moet je traag en duidelijk roepen (SF12).
+
+<LoraSimulatie />
 
 ### 5. Architectuur
 
