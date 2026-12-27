@@ -313,13 +313,13 @@ In 1 frame zitten pakketten van verschillende apparaten. Een limiet per apparaat
 sequenceDiagram
     participant H as Host
     participant D as Device
-    rect rgb(219,234,254)
+    rect rgba(59,130,246,0.18)
     Note over H,D: IN-transactie: device geeft data
     H->>D: Token IN
     D->>H: Data
     H->>D: Handshake ACK
     end
-    rect rgb(220,252,231)
+    rect rgba(34,197,94,0.18)
     Note over H,D: OUT-transactie: host geeft data
     H->>D: Token OUT
     H->>D: Data
@@ -365,13 +365,13 @@ Voorbeeld: device descriptor (18 bytes) opvragen, met pakketten van 8 bytes:
 sequenceDiagram
     participant H as Host
     participant D as Device
-    rect rgb(255,237,213)
+    rect rgba(249,115,22,0.18)
     Note over H,D: 1. SETUP
     H->>D: Token SETUP
     H->>D: DATA0: GET_DESCRIPTOR (8 bytes)
     D->>H: ACK
     end
-    rect rgb(219,234,254)
+    rect rgba(59,130,246,0.18)
     Note over H,D: 2. DATA (3 IN-transacties)
     H->>D: Token IN
     D->>H: DATA1: byte 1 tot 8
@@ -383,7 +383,7 @@ sequenceDiagram
     D->>H: DATA1: laatste 2 bytes
     H->>D: ACK
     end
-    rect rgb(220,252,231)
+    rect rgba(34,197,94,0.18)
     Note over H,D: 3. STATUS (omgekeerde richting)
     H->>D: Token OUT
     H->>D: DATA1: 0 bytes
@@ -528,7 +528,7 @@ sequenceDiagram
     participant D as Apparaat
     participant U as Hub
     participant H as Host
-    rect rgb(255,237,213)
+    rect rgba(249,115,22,0.18)
     Note over D,H: A. DETECTEREN
     D->>U: 1. Ingestoken (max. 100 mA)
     Note over U: 2. Ziet D+ of D-<br/>hoog worden
@@ -536,7 +536,7 @@ sequenceDiagram
     H->>U: Get Port Status
     U->>H: 4. LowSpeed of FullSpeed
     end
-    rect rgb(254,226,226)
+    rect rgba(239,68,68,0.18)
     Note over D,H: B. RESETTEN
     H->>U: 5. Set Port Feature: reset
     U->>D: D+ en D- laag, min. 10 ms
@@ -552,7 +552,7 @@ sequenceDiagram
 sequenceDiagram
     participant D as Apparaat
     participant H as Host
-    rect rgb(219,234,254)
+    rect rgba(59,130,246,0.18)
     Note over D,H: C. LEREN KENNEN
     H->>D: 8. Get Descriptor: eerste 8 bytes
     D->>H: Max. pakketgrootte van EP0
@@ -560,7 +560,7 @@ sequenceDiagram
     H->>D: 10. Get Descriptor: alles
     D->>H: Device, configuration, interface, ...
     end
-    rect rgb(220,252,231)
+    rect rgba(34,197,94,0.18)
     Note over D,H: D. GEBRUIKEN
     Note over H: 11. Driver zoeken (klasse of VID/PID)
     H->>D: 12. Set Configuration
@@ -882,12 +882,12 @@ stateDiagram-v2
 sequenceDiagram
     participant A as Advertiser
     participant S as Scanner
-    rect rgb(241,245,249)
+    rect rgba(100,116,139,0.18)
     Note over A,S: Passive: advertiser weet niet of iemand luistert
     A->>S: Advertising data (31 bytes)
     A->>S: Advertising data (31 bytes)
     end
-    rect rgb(219,234,254)
+    rect rgba(59,130,246,0.18)
     Note over A,S: Active: extra info opvragen
     A->>S: Advertising data (31 bytes)
     S->>A: Scan Request
@@ -929,13 +929,13 @@ flowchart TB
 sequenceDiagram
     participant M as Master
     participant S as Slave
-    rect rgb(255,237,213)
+    rect rgba(249,115,22,0.18)
     Note over M,S: Connection event 1
     M->>S: data
     S->>M: data
     end
     Note over M,S: Radio idle
-    rect rgb(255,237,213)
+    rect rgba(249,115,22,0.18)
     Note over M,S: Event 2: meer data
     M->>S: data
     S->>M: data
@@ -1004,7 +1004,7 @@ sequenceDiagram
 sequenceDiagram
     participant M as Master
     participant S as Slave
-    rect rgb(243,232,255)
+    rect rgba(168,85,247,0.18)
     Note over M,S: PAIRING
     S-->>M: Security Request (optioneel)
     M->>S: Fase 1: features uitwisselen (bonding? IO?)
@@ -1012,7 +1012,7 @@ sequenceDiagram
     Note over M,S: Fase 2: STK genereren
     M->>S: Versleutelde link met STK
     end
-    rect rgb(220,252,231)
+    rect rgba(34,197,94,0.18)
     Note over M,S: BONDING = pairing + fase 3
     M->>S: Fase 3: permanente sleutels verdelen
     S->>M: Fase 3: permanente sleutels verdelen

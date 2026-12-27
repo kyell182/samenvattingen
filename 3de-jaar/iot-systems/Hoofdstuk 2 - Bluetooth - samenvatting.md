@@ -280,12 +280,12 @@ stateDiagram-v2
 sequenceDiagram
     participant A as Advertiser
     participant S as Scanner
-    rect rgb(241,245,249)
+    rect rgba(100,116,139,0.18)
     Note over A,S: Passive: advertiser weet niet of iemand luistert
     A->>S: Advertising data (31 bytes)
     A->>S: Advertising data (31 bytes)
     end
-    rect rgb(219,234,254)
+    rect rgba(59,130,246,0.18)
     Note over A,S: Active: extra info opvragen
     A->>S: Advertising data (31 bytes)
     S->>A: Scan Request
@@ -327,13 +327,13 @@ flowchart TB
 sequenceDiagram
     participant M as Master
     participant S as Slave
-    rect rgb(255,237,213)
+    rect rgba(249,115,22,0.18)
     Note over M,S: Connection event 1
     M->>S: data
     S->>M: data
     end
     Note over M,S: Radio idle
-    rect rgb(255,237,213)
+    rect rgba(249,115,22,0.18)
     Note over M,S: Event 2: meer data
     M->>S: data
     S->>M: data
@@ -402,7 +402,7 @@ sequenceDiagram
 sequenceDiagram
     participant M as Master
     participant S as Slave
-    rect rgb(243,232,255)
+    rect rgba(168,85,247,0.18)
     Note over M,S: PAIRING
     S-->>M: Security Request (optioneel)
     M->>S: Fase 1: features uitwisselen (bonding? IO?)
@@ -410,7 +410,7 @@ sequenceDiagram
     Note over M,S: Fase 2: STK genereren
     M->>S: Versleutelde link met STK
     end
-    rect rgb(220,252,231)
+    rect rgba(34,197,94,0.18)
     Note over M,S: BONDING = pairing + fase 3
     M->>S: Fase 3: permanente sleutels verdelen
     S->>M: Fase 3: permanente sleutels verdelen
