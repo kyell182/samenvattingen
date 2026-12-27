@@ -34,6 +34,7 @@ meestal worden vrije vectoren gebruikt.
 </details>
 
 details>
+<details>
 <summary><strong>1.2. speciale vectoren</strong></summary>
 
 - **Plaatsvector**

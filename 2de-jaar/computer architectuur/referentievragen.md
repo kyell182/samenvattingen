@@ -11,7 +11,7 @@
 Licht enkele technologische problemen toe die Charles Babbage ervoer bij het ontwerp van zijn Analytical Engine.
 </strong></summary>
 
-![analytical_engine](./assets/charles%20babbage's%20analytical%20engine.png)
+![analytical_engine](./assets/charles%20babbages%20analytical%20engine.png)
 ![analytical_engine_diagram](./assets/technical%20diagram%20analytical%20engine.png)
 
 - **mechanische precisie**
