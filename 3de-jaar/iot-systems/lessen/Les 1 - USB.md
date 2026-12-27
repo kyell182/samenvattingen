@@ -148,6 +148,35 @@ Een apparaat zendt nooit uit zichzelf. De host is de enige master.
 | 3 | D+ | data |
 | 4 | GND | massa (bij mini en micro: de **ID**-pin, en GND wordt pin 5) |
 
+Bij mini en micro zegt de **ID**-pin wie de host is (*On-The-Go*): aan de A-stekker hangt ze aan GND, aan de B-stekker is ze niet aangesloten.
+
+### Aansluitschema
+
+```mermaid
+flowchart LR
+    subgraph H["Host of hub"]
+        h1["1: VBUS"]:::bad
+        h2["2: D-"]:::rad
+        h3["3: D+"]:::srv
+        h4["4: GND"]:::neu
+    end
+    subgraph D["Apparaat"]
+        d1["1: VBUS"]:::bad
+        d2["2: D-"]:::rad
+        d3["3: D+"]:::srv
+        d4["4: GND"]:::neu
+    end
+    h1 ---|"+5 V"| d1
+    h2 ---|"getwist paar"| d2
+    h3 ---|"getwist paar"| d3
+    h4 ---|"massa"| d4
+    classDef dev fill:#dbeafe,stroke:#2563eb,color:#111
+    classDef rad fill:#ffedd5,stroke:#ea580c,color:#111
+    classDef srv fill:#dcfce7,stroke:#16a34a,color:#111
+    classDef neu fill:#f1f5f9,stroke:#64748b,color:#111
+    classDef bad fill:#fee2e2,stroke:#dc2626,color:#111
+```
+
 D+ en D- zijn **getwist**: ze draaien om elkaar heen. De ontvanger kijkt naar het **verschil** tussen beide. Storing raakt beide draden even hard en valt zo weg.
 
 ```mermaid
@@ -160,6 +189,9 @@ flowchart LR
 
 **USB 3.0** voegt twee afgeschermde paren toe (**TX** en **RX**) voor SuperSpeed. D+ en D- blijven bestaan voor USB 2.0.
 
+> [!NOTE]
+> **USB-C** heeft 24 pinnen, symmetrisch in twee rijen (A en B) zodat de stekker in beide richtingen past: vier keer VBUS en GND, twee paren SuperSpeed **TX** en twee paren **RX**, D+ en D-, **CC** en **SBU**.
+
 ## 4. Signalen op de lijn
 
 ### Hoe weet de host welke snelheid je hebt?
@@ -167,6 +199,30 @@ flowchart LR
 **Waarom:** de host moet het weten **voor** er ook maar één bit verstuurd is.
 
 Het apparaat trekt met een **pull-up** (ongeveer 1,5 kohm) één datalijn naar 3,3 V. De hub trekt beide lijnen met een zwakkere **pull-down** (ongeveer 15 kohm) naar massa. De pull-up wint, dus die lijn is hoog.
+
+Zo is een **FullSpeed**-apparaat aangesloten:
+
+```mermaid
+flowchart LR
+    V["3,3 V"]:::bad ---|"pull-up 1,5 kohm"| P
+    subgraph H["Host of hub"]
+        hp["D+"]:::dev
+        hm["D-"]:::dev
+    end
+    hp ---|"kabel"| P(("D+")):::srv
+    hm ---|"kabel"| M(("D-")):::rad
+    P --- dp["D+ van het apparaat"]:::srv
+    M --- dm["D- van het apparaat"]:::rad
+    hp ---|"pull-down 15 kohm"| G1["GND"]:::neu
+    hm ---|"pull-down 15 kohm"| G2["GND"]:::neu
+    classDef dev fill:#dbeafe,stroke:#2563eb,color:#111
+    classDef rad fill:#ffedd5,stroke:#ea580c,color:#111
+    classDef srv fill:#dcfce7,stroke:#16a34a,color:#111
+    classDef neu fill:#f1f5f9,stroke:#64748b,color:#111
+    classDef bad fill:#fee2e2,stroke:#dc2626,color:#111
+```
+
+Bij **LowSpeed** hangt de pull-up van 1,5 kohm aan **D-** in plaats van aan D+. Na de overschakeling naar **HighSpeed** werkt de lijn anders: beide lijnen krijgen dan aan beide kanten een afsluitweerstand van **45 ohm** naar GND, en hoog is nog maar ongeveer 400 mV.
 
 ```mermaid
 flowchart TB
@@ -218,6 +274,22 @@ sequenceDiagram
 Antwoordt de hub niet, dan blijft het apparaat FullSpeed.
 
 ### Voeding
+
+Drie manieren om een apparaat te voeden (*unit load*: de eenheid waarin USB stroom uitdeelt):
+
+```mermaid
+flowchart LR
+    V["VBUS van de host"]:::bad
+    V -->|"max. 1 unit load"| L["Low-power,<br/>bus-powered"]:::dev
+    V -->|"max. 5 unit loads"| H["High-power,<br/>bus-powered"]:::rad
+    V -.->|"max. 1 unit load"| S["Self-powered"]:::srv
+    E["Eigen voeding"]:::neu --> S
+    classDef dev fill:#dbeafe,stroke:#2563eb,color:#111
+    classDef rad fill:#ffedd5,stroke:#ea580c,color:#111
+    classDef srv fill:#dcfce7,stroke:#16a34a,color:#111
+    classDef neu fill:#f1f5f9,stroke:#64748b,color:#111
+    classDef bad fill:#fee2e2,stroke:#dc2626,color:#111
+```
 
 Eén **unit load** is 100 mA bij USB 2.0.
 
