@@ -302,13 +302,13 @@ In 1 frame zitten pakketten van verschillende apparaten. Een limiet per apparaat
 sequenceDiagram
     participant H as Host
     participant D as Device
-    rect rgb(219,234,254)
+    rect rgba(59,130,246,0.18)
     Note over H,D: IN-transactie: device geeft data
     H->>D: Token IN
     D->>H: Data
     H->>D: Handshake ACK
     end
-    rect rgb(220,252,231)
+    rect rgba(34,197,94,0.18)
     Note over H,D: OUT-transactie: host geeft data
     H->>D: Token OUT
     H->>D: Data
@@ -354,13 +354,13 @@ Voorbeeld: device descriptor (18 bytes) opvragen, met pakketten van 8 bytes:
 sequenceDiagram
     participant H as Host
     participant D as Device
-    rect rgb(255,237,213)
+    rect rgba(249,115,22,0.18)
     Note over H,D: 1. SETUP
     H->>D: Token SETUP
     H->>D: DATA0: GET_DESCRIPTOR (8 bytes)
     D->>H: ACK
     end
-    rect rgb(219,234,254)
+    rect rgba(59,130,246,0.18)
     Note over H,D: 2. DATA (3 IN-transacties)
     H->>D: Token IN
     D->>H: DATA1: byte 1 tot 8
@@ -372,7 +372,7 @@ sequenceDiagram
     D->>H: DATA1: laatste 2 bytes
     H->>D: ACK
     end
-    rect rgb(220,252,231)
+    rect rgba(34,197,94,0.18)
     Note over H,D: 3. STATUS (omgekeerde richting)
     H->>D: Token OUT
     H->>D: DATA1: 0 bytes
@@ -517,7 +517,7 @@ sequenceDiagram
     participant D as Apparaat
     participant U as Hub
     participant H as Host
-    rect rgb(255,237,213)
+    rect rgba(249,115,22,0.18)
     Note over D,H: A. DETECTEREN
     D->>U: 1. Ingestoken (max. 100 mA)
     Note over U: 2. Ziet D+ of D-<br/>hoog worden
@@ -525,7 +525,7 @@ sequenceDiagram
     H->>U: Get Port Status
     U->>H: 4. LowSpeed of FullSpeed
     end
-    rect rgb(254,226,226)
+    rect rgba(239,68,68,0.18)
     Note over D,H: B. RESETTEN
     H->>U: 5. Set Port Feature: reset
     U->>D: D+ en D- laag, min. 10 ms
@@ -541,7 +541,7 @@ sequenceDiagram
 sequenceDiagram
     participant D as Apparaat
     participant H as Host
-    rect rgb(219,234,254)
+    rect rgba(59,130,246,0.18)
     Note over D,H: C. LEREN KENNEN
     H->>D: 8. Get Descriptor: eerste 8 bytes
     D->>H: Max. pakketgrootte van EP0
@@ -549,7 +549,7 @@ sequenceDiagram
     H->>D: 10. Get Descriptor: alles
     D->>H: Device, configuration, interface, ...
     end
-    rect rgb(220,252,231)
+    rect rgba(34,197,94,0.18)
     Note over D,H: D. GEBRUIKEN
     Note over H: 11. Driver zoeken (klasse of VID/PID)
     H->>D: 12. Set Configuration

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 628 215" width="628" height="215" font-family="sans-serif" font-size="14" text-anchor="middle">
+<rect width="628" height="215" fill="#fff"/>
+<text x="42" y="30" fill="#111">bit</text>
+<text x="42" y="58" fill="#111">lijn</text>
+<text x="42" y="116" fill="#16a34a" font-weight="700">D+</text>
+<text x="42" y="176" fill="#2563eb" font-weight="700">D-</text>
+<text x="112" y="30" fill="#111">idle</text>
+<text x="112" y="58" fill="#111" font-weight="700">J</text>
+<path d="M134 10V205" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+<text x="156" y="30" fill="#111">0</text>
+<text x="156" y="58" fill="#111" font-weight="700">K</text>
+<circle cx="134" cy="76" r="5" fill="#d97706"/>
+<path d="M178 10V205" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+<text x="200" y="30" fill="#111">1</text>
+<text x="200" y="58" fill="#111" font-weight="700">K</text>
+<path d="M222 10V205" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+<text x="244" y="30" fill="#111">1</text>
+<text x="244" y="58" fill="#111" font-weight="700">K</text>
+<path d="M266 10V205" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+<text x="288" y="30" fill="#111">1</text>
+<text x="288" y="58" fill="#111" font-weight="700">K</text>
+<path d="M310 10V205" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+<text x="332" y="30" fill="#111">1</text>
+<text x="332" y="58" fill="#111" font-weight="700">K</text>
+<path d="M354 10V205" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+<text x="376" y="30" fill="#111">1</text>
+<text x="376" y="58" fill="#111" font-weight="700">K</text>
+<path d="M398 10V205" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+<text x="420" y="30" fill="#111">1</text>
+<text x="420" y="58" fill="#111" font-weight="700">K</text>
+<rect x="442" y="8" width="44" height="198" fill="#ffedd5"/>
+<path d="M442 10V205" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+<text x="464" y="30" fill="#ea580c" font-weight="700">0</text>
+<text x="464" y="58" fill="#111" font-weight="700">J</text>
+<circle cx="442" cy="76" r="5" fill="#d97706"/>
+<path d="M486 10V205" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+<text x="508" y="30" fill="#111">1</text>
+<text x="508" y="58" fill="#111" font-weight="700">J</text>
+<path d="M530 10V205" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+<text x="552" y="30" fill="#111">1</text>
+<text x="552" y="58" fill="#111" font-weight="700">J</text>
+<path d="M574 10V205" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+<text x="596" y="30" fill="#111">0</text>
+<text x="596" y="58" fill="#111" font-weight="700">K</text>
+<circle cx="574" cy="76" r="5" fill="#d97706"/>
+<path d="M90 92h44V132h44V132h44V132h44V132h44V132h44V132h44V132h44V92h44V92h44V92h44V132h44" fill="none" stroke="#16a34a" stroke-width="3"/>
+<path d="M90 192h44V152h44V152h44V152h44V152h44V152h44V152h44V152h44V192h44V192h44V192h44V152h44" fill="none" stroke="#2563eb" stroke-width="3"/>
+</svg>

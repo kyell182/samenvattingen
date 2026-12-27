@@ -1,0 +1,26 @@
+/* Dezelfde look als de vaste tekeningen. Kleuren die een schema zelf kiest, blijven voorgaan. */
+.mermaid svg.flowchart .node :is(rect, polygon, circle, path),
+.mermaid rect.actor,
+.mermaid g.classGroup rect,
+.mermaid .er.entityBox,
+.mermaid g.stateGroup rect {
+  fill: rgba(59, 130, 246, 0.16) !important;
+  stroke: #3b82f6 !important;
+  stroke-width: 2px !important;
+}
+.mermaid svg.flowchart .node rect, .mermaid rect.actor { rx: 8px; ry: 8px; }
+.mermaid svg.flowchart .node polygon { fill: rgba(245, 158, 11, 0.18) !important; stroke: #d97706 !important; }
+.mermaid .cluster rect {
+  fill: rgba(100, 116, 139, 0.12) !important;
+  stroke: #64748b !important;
+  rx: 8px;
+  ry: 8px;
+}
+.mermaid rect.note {
+  fill: rgba(34, 197, 94, 0.16) !important;
+  stroke: #16a34a !important;
+  rx: 8px;
+  ry: 8px;
+}
+.mermaid :is(.messageLine0, .messageLine1) { stroke: #3b82f6 !important; }
+.mermaid .messageLine1 { stroke: #16a34a !important; }

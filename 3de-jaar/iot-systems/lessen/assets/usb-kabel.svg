@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" width="640" height="270" font-family="sans-serif" font-size="14">
+<defs><marker id="pijl-111" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="pijl-dc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="pijl-2563eb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="pijl-16a34a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker><marker id="pijl-d97706" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker></defs>
+<rect width="640" height="270" fill="#fff"/>
+<rect x="10" y="40" width="120" height="220" rx="8" fill="#dbeafe" stroke="#111" stroke-width="2"/><text x="70.0" y="145.0" text-anchor="middle" fill="#111">USB host</text><text x="70.0" y="165.0" text-anchor="middle" fill="#111">of hub</text>
+<rect x="510" y="40" width="120" height="220" rx="8" fill="#dcfce7" stroke="#111" stroke-width="2"/><text x="570.0" y="145.0" text-anchor="middle" fill="#111">USB</text><text x="570.0" y="165.0" text-anchor="middle" fill="#111">device</text>
+<path d="M130 75H510" fill="none" stroke="#dc2626" stroke-width="3" marker-end="url(#pijl-dc2626)"/>
+<text x="220" y="67" text-anchor="middle" fill="#dc2626" font-weight="700">1: VBUS, +5 V</text>
+<path d="M130 125H510" fill="none" stroke="#2563eb" stroke-width="3"/>
+<text x="220" y="117" text-anchor="middle" fill="#2563eb" font-weight="700">2: D-</text>
+<path d="M130 175H510" fill="none" stroke="#16a34a" stroke-width="3"/>
+<text x="220" y="167" text-anchor="middle" fill="#16a34a" font-weight="700">3: D+</text>
+<path d="M130 225H510" fill="none" stroke="#111" stroke-width="3"/>
+<text x="220" y="217" text-anchor="middle" fill="#111" font-weight="700">4: GND</text>
+<path d="M350 125 c20 0 20 50 40 50 s20 -50 40 -50" fill="none" stroke="#2563eb" stroke-width="2"/>
+<path d="M350 175 c20 0 20 -50 40 -50 s20 50 40 50" fill="none" stroke="#16a34a" stroke-width="2"/>
+<text x="390" y="205" text-anchor="middle" fill="#111">getwist paar</text>
+</svg>

@@ -524,39 +524,7 @@ flowchart TB
 
 De X-NUCLEO past op de Arduino-connectoren. Zo komen de signalen op de Discovery terecht:
 
-```mermaid
-flowchart LR
-    subgraph F["STM32F746G Discovery"]
-        f1["A0: PA0"]:::dev
-        f2["A1: PF10"]:::dev
-        f3["D7: PI3"]:::dev
-        f4["D8: PI2"]:::dev
-        f5["D11: PB15"]:::dev
-        f6["D12: PB14"]:::dev
-        f7["D13: PI1"]:::dev
-    end
-    subgraph X["X-NUCLEO-IDB05A1"]
-        x1["A0: IRQ"]:::rad
-        x2["A1: CSN"]:::rad
-        x3["D7: RST"]:::rad
-        x4["D8: NS"]:::rad
-        x5["D11: MOSI"]:::rad
-        x6["D12: MISO"]:::rad
-        x7["D3: CLK"]:::bad
-    end
-    f1 --- x1
-    f2 --- x2
-    f3 --- x3
-    f4 --- x4
-    f5 --- x5
-    f6 --- x6
-    f7 ===|"jumperkabel"| x7
-    classDef dev fill:#dbeafe,stroke:#2563eb,color:#111
-    classDef rad fill:#ffedd5,stroke:#ea580c,color:#111
-    classDef srv fill:#dcfce7,stroke:#16a34a,color:#111
-    classDef neu fill:#f1f5f9,stroke:#64748b,color:#111
-    classDef bad fill:#fee2e2,stroke:#dc2626,color:#111
-```
+![Aansluiting tussen STM32F746G Discovery en X-NUCLEO-IDB05A1](assets/ble-aansluiting.svg)
 
 | Discovery | Instelling in CubeMX | Signaal |
 | --- | --- | --- |

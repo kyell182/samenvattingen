@@ -152,40 +152,11 @@ Bij mini en micro zegt de **ID**-pin wie de host is (*On-The-Go*): aan de A-stek
 
 ### Aansluitschema
 
-```mermaid
-flowchart LR
-    subgraph H["Host of hub"]
-        h1["1: VBUS"]:::bad
-        h2["2: D-"]:::rad
-        h3["3: D+"]:::srv
-        h4["4: GND"]:::neu
-    end
-    subgraph D["Apparaat"]
-        d1["1: VBUS"]:::bad
-        d2["2: D-"]:::rad
-        d3["3: D+"]:::srv
-        d4["4: GND"]:::neu
-    end
-    h1 ---|"+5 V"| d1
-    h2 ---|"getwist paar"| d2
-    h3 ---|"getwist paar"| d3
-    h4 ---|"massa"| d4
-    classDef dev fill:#dbeafe,stroke:#2563eb,color:#111
-    classDef rad fill:#ffedd5,stroke:#ea580c,color:#111
-    classDef srv fill:#dcfce7,stroke:#16a34a,color:#111
-    classDef neu fill:#f1f5f9,stroke:#64748b,color:#111
-    classDef bad fill:#fee2e2,stroke:#dc2626,color:#111
-```
+![USB-kabel: VBUS, D-, D+ en GND tussen host en apparaat](assets/usb-kabel.svg)
 
 D+ en D- zijn **getwist**: ze draaien om elkaar heen. De ontvanger kijkt naar het **verschil** tussen beide. Storing raakt beide draden even hard en valt zo weg.
 
-```mermaid
-flowchart LR
-    Z["Zender<br/>D+ en D- tegengesteld"]:::srv --> S["Storing komt<br/>op beide draden"]:::bad --> O["Ontvanger neemt<br/>het verschil:<br/>storing valt weg"]:::dev
-    classDef dev fill:#dbeafe,stroke:#2563eb,color:#111
-    classDef srv fill:#dcfce7,stroke:#16a34a,color:#111
-    classDef bad fill:#fee2e2,stroke:#dc2626,color:#111
-```
+![Differentieel signaal: storing op beide draden valt weg in het verschil](assets/usb-differentieel.svg)
 
 **USB 3.0** voegt twee afgeschermde paren toe (**TX** en **RX**) voor SuperSpeed. D+ en D- blijven bestaan voor USB 2.0.
 
@@ -200,29 +171,46 @@ flowchart LR
 
 Het apparaat trekt met een **pull-up** (ongeveer 1,5 kohm) één datalijn naar 3,3 V. De hub trekt beide lijnen met een zwakkere **pull-down** (ongeveer 15 kohm) naar massa. De pull-up wint, dus die lijn is hoog.
 
-Zo is een **FullSpeed**-apparaat aangesloten:
+Zo teken je een **FullSpeed**-apparaat: de twee pull-downs van 15 kohm zitten **bij de host**, de ene pull-up van 1,5 kohm zit **bij het apparaat** aan **D+**.
 
-```mermaid
-flowchart LR
-    V["3,3 V"]:::bad ---|"pull-up 1,5 kohm"| P
-    subgraph H["Host of hub"]
-        hp["D+"]:::dev
-        hm["D-"]:::dev
-    end
-    hp ---|"kabel"| P(("D+")):::srv
-    hm ---|"kabel"| M(("D-")):::rad
-    P --- dp["D+ van het apparaat"]:::srv
-    M --- dm["D- van het apparaat"]:::rad
-    hp ---|"pull-down 15 kohm"| G1["GND"]:::neu
-    hm ---|"pull-down 15 kohm"| G2["GND"]:::neu
-    classDef dev fill:#dbeafe,stroke:#2563eb,color:#111
-    classDef rad fill:#ffedd5,stroke:#ea580c,color:#111
-    classDef srv fill:#dcfce7,stroke:#16a34a,color:#111
-    classDef neu fill:#f1f5f9,stroke:#64748b,color:#111
-    classDef bad fill:#fee2e2,stroke:#dc2626,color:#111
-```
+![Aansluitschema FullSpeed: pull-up van 1,5 kohm aan D+, pull-downs van 15 kohm bij de host](assets/usb-fullspeed.svg)
 
-Bij **LowSpeed** hangt de pull-up van 1,5 kohm aan **D-** in plaats van aan D+. Na de overschakeling naar **HighSpeed** werkt de lijn anders: beide lijnen krijgen dan aan beide kanten een afsluitweerstand van **45 ohm** naar GND, en hoog is nog maar ongeveer 400 mV.
+Bij **LowSpeed** verhuist alleen de pull-up naar **D-**:
+
+![Aansluitschema LowSpeed: pull-up van 1,5 kohm aan D-, pull-downs van 15 kohm bij de host](assets/usb-lowspeed.svg)
+
+<UsbTekenen />
+
+Na de overschakeling naar **HighSpeed** werkt de lijn anders: beide lijnen krijgen dan aan beide kanten een afsluitweerstand van **45 ohm** naar GND, en hoog is nog maar ongeveer 400 mV.
+
+### Het schema lezen: een spanningsdeler
+
+Kijk naar de lijn met de pull-up. De stroom loopt van 3,3 V door **1,5 kohm** (in het apparaat) naar de datalijn, en dan door **15 kohm** (in de hub) naar GND. Twee weerstanden in serie: een **spanningsdeler**.
+
+$$
+U_{D+} = 3{,}3\ \text{V} \cdot \frac{15\ \text{k}\Omega}{1{,}5\ \text{k}\Omega + 15\ \text{k}\Omega} = 3{,}0\ \text{V}
+$$
+
+3,0 V valt binnen "hoog" (2,8 tot 3,6 V). De andere lijn heeft alleen de pull-down en ligt dus op 0 V.
+
+| Situatie | D+ | D- | Besluit van de hub |
+| --- | --- | --- | --- |
+| niets ingeplugd | 0 V | 0 V | geen apparaat (SE0) |
+| pull-up aan D+ | 3,0 V | 0 V | FullSpeed (misschien HighSpeed) |
+| pull-up aan D- | 0 V | 3,0 V | LowSpeed |
+
+**Waarom 1,5 tegenover 15 kohm:** omdat de pull-up tien keer kleiner is, krijgt de lijn ongeveer 90 % van de 3,3 V. Waren beide even groot, dan bleef er maar 1,65 V over: niet hoog en niet laag.
+
+<details>
+<summary>De pull-up is 1,5 kohm, de pull-down 15 kohm en de voeding 3,3 V. Welke spanning staat op de datalijn?</summary>
+
+- [x] 3,0 V
+- [ ] 3,3 V
+- [ ] 0,3 V
+
+Spanningsdeler: 3,3 x 15 / (1,5 + 15) = 3,0 V.
+
+</details>
 
 ```mermaid
 flowchart TB
@@ -243,13 +231,44 @@ flowchart TB
 
 ### J, K en SE0
 
-| Toestand | D+ (FullSpeed) | D- (FullSpeed) | Betekenis |
-| --- | --- | --- | --- |
-| **J** | hoog | laag | gelijk aan de rusttoestand (*idle*) |
-| **K** | laag | hoog | het omgekeerde van J |
-| **SE0** | laag | laag | niets aangesloten, of 10 ms lang: **reset** |
+D+ en D- zijn bijna altijd elkaars tegengestelde. Er zijn dus maar twee "normale" toestanden op de bus, en die heten **J** en **K**. Het zijn **geen bits**: het zijn namen voor wie van de twee lijnen hoog is.
 
-Bij **LowSpeed** zijn J en K omgekeerd, omdat daar D- hoog is in rust.
+- **J** is de toestand van de bus in rust: de lijn met de pull-up is hoog.
+- **K** is het omgekeerde van J.
+- **SE0** (*single ended zero*) is de uitzondering: **beide** lijnen laag.
+
+| Snelheid | J | K |
+| --- | --- | --- |
+| Full Speed | D+ hoog (3,0 V), D- laag | D+ laag, D- hoog |
+| Low Speed | D- hoog, D+ laag | D- laag, D+ hoog |
+| High Speed | stroom in D+ (0,4 V) | stroom in D- (0,4 V) |
+
+Waarom niet gewoon "D+ hoog"? Omdat de pull-up bij Low Speed op D- zit. Door J en K te gebruiken gelden dezelfde regels voor elke snelheid: **een 0 is een wissel (J naar K of K naar J), een 1 is geen wissel** (zie NRZI).
+
+#### SE0: beide lijnen laag
+
+Normaal is altijd een van de twee lijnen hoog. **Beide laag** kan dus geen data zijn, en daarom gebruikt USB het als apart signaal. Wat het betekent hangt af van **hoe lang** het duurt.
+
+![SE0 als einde van een pakket, als reset en wanneer niets is aangesloten](assets/usb-se0.svg)
+
+| Duur van SE0 | Betekenis | Wie veroorzaakt het |
+| --- | --- | --- |
+| ongeveer 2 bittijden, daarna J | **EOP**: einde van een pakket (Low en Full Speed) | de zender |
+| minstens 10 ms | **reset** | de hub |
+| blijft duren | **niets aangesloten** | niemand: de pull-downs van 15 kohm houden beide lijnen laag |
+
+High Speed gebruikt SE0 niet als einde van een pakket: daar is de rusttoestand al SE0, en een pakket eindigt met een bewuste **fout op de bit stuffing**.
+
+<details>
+<summary>Beide datalijnen zijn 10 ms laag. Wat gebeurt er?</summary>
+
+- [x] De hub reset het apparaat
+- [ ] Een pakket eindigt
+- [ ] Het apparaat stuurt een nul
+
+Een einde van een pakket duurt maar ongeveer 2 bittijden. Data kan het niet zijn, want bij J en K is altijd een lijn hoog.
+
+</details>
 
 | Snelheid | Laag | Hoog |
 | --- | --- | --- |
@@ -258,38 +277,87 @@ Bij **LowSpeed** zijn J en K omgekeerd, omdat daar D- hoog is in rust.
 
 ### HighSpeed afspreken: de chirp
 
-Een HighSpeed-apparaat meldt zich eerst als FullSpeed. Tijdens de reset volgt dit gesprek:
+De pull-up kan maar twee dingen zeggen: D+ of D-. Voor de derde snelheid is er daarom een gesprek nodig. Een HighSpeed-apparaat meldt zich **eerst als FullSpeed** en onderhandelt **tijdens de reset**.
 
 ```mermaid
 sequenceDiagram
     participant D as Apparaat
     participant H as Hub
-    H->>D: reset (SE0)
+    Note over D,H: D+ op 3,0 V door de pull-up
+    H->>D: reset: beide lijnen laag (SE0)
     D->>H: Chirp K: ik kan HighSpeed
-    H->>D: K J K J K J: ik ook
-    Note over D: verwijdert de pull-up
-    Note over D,H: verder op 480 Mbit/s
+    loop om beurten
+        H->>D: K, dan J
+    end
+    Note over D: na 3 K-J paren: pull-up weg,<br/>45 ohm aan
+    Note over D,H: einde reset, verder op 480 Mbit/s
 ```
 
-Antwoordt de hub niet, dan blijft het apparaat FullSpeed.
+| Fase | Wie doet iets | Wat gebeurt er op de lijn |
+| --- | --- | --- |
+| 1. Rust | pull-up van het apparaat | J: D+ 3,0 V, D- 0 V |
+| 2. Reset | hub | SE0: de hub trekt beide lijnen laag, minstens 10 ms |
+| 3. Chirp K | apparaat | stuurt stroom in D-: ongeveer 0,8 V |
+| 4. K-J paren | hub | afwisselend stroom in D- en D+: ongeveer 0,8 V |
+| 5. Terminatie | apparaat | pull-up weg, 45 ohm naar GND: nog ongeveer 0,4 V |
+
+Zo verandert de spanning op de actieve lijn:
+
+```mermaid
+xychart-beta
+    x-axis ["1. rust", "2. reset", "3. chirp K", "4. K-J", "5. 45 ohm"]
+    y-axis "volt" 0 --> 3.5
+    bar [3.0, 0.02, 0.8, 0.8, 0.4]
+```
+
+Antwoordt de hub niet met K-J paren (een oude hub), dan houdt het apparaat zijn pull-up en blijft het **FullSpeed**.
+
+Het hele verloop als signaal (de tijd is niet op schaal):
+
+![Signaal op D+ en D- tijdens de speed negotiation: J, SE0, chirp K, K-J paren en High Speed](assets/usb-jk-signaal.svg)
+
+1. **J:** de pull-up houdt D+ op 3,0 V. De hub ziet een Full Speed-apparaat.
+2. **SE0:** de hub reset de bus: beide lijnen op 0 V.
+3. **Chirp K:** nog tijdens de reset duwt het apparaat stroom in D-. Een oude hub negeert dit.
+4. **K J K J K J:** een High Speed-hub antwoordt door afwisselend D- en D+ aan te sturen. Zes wissels na elkaar kunnen geen toevallige storing zijn.
+5. **data:** het apparaat schakelt de pull-up uit en de terminatie aan. De spanningen halveren naar 0,4 V, en in rust staan nu beide lijnen op 0 V.
+
+Probeer het zelf: kies een apparaat en een hub, en volg de weerstanden en de spanningen.
+
+<UsbSnelheid />
+
+### Waarom 800 mV en daarna 400 mV?
+
+HighSpeed stuurt geen spanning maar een vaste **stroom** in de lijn. De spanning volgt uit de wet van Ohm en hangt dus af van de weerstand die de stroom ziet.
+
+![HighSpeed: 45 ohm naar massa aan beide kanten](assets/usb-terminatie.svg)
+
+| Moment | Weerstand die de stroom ziet | Spanning |
+| --- | --- | --- |
+| tijdens de chirp: maar een kant afgesloten | 45 ohm | 17,8 mA x 45 ohm = **800 mV** |
+| daarna: beide kanten afgesloten | 45 // 45 = 22,5 ohm | 17,8 mA x 22,5 ohm = **400 mV** |
+
+De 45 ohm aan beide kanten is de **terminatie**: ze past bij de kabel (90 ohm differentieel) en voorkomt dat het signaal aan het einde terugkaatst. Bij 480 Mbit/s zou zo een reflectie de volgende bits verstoren.
+
+> [!NOTE]
+> **Extra (niet uit de slides):** de stroom van 17,8 mA, de kabelimpedantie van 90 ohm en de timing (chirp K minstens 1 ms, elke K of J van de hub 40 tot 60 microseconden) komen uit de USB 2.0-specificatie.
+
+<details>
+<summary>Waarom halveert de spanning van 800 mV naar 400 mV zodra het apparaat overschakelt?</summary>
+
+- [x] Er komt een tweede weerstand van 45 ohm parallel, dus dezelfde stroom ziet 22,5 ohm
+- [ ] De stroombron levert maar half zoveel stroom
+- [ ] De voedingsspanning daalt tijdens de reset
+
+De stroom blijft gelijk, de weerstand halveert, dus volgens U = I x R halveert ook de spanning.
+
+</details>
 
 ### Voeding
 
 Drie manieren om een apparaat te voeden (*unit load*: de eenheid waarin USB stroom uitdeelt):
 
-```mermaid
-flowchart LR
-    V["VBUS van de host"]:::bad
-    V -->|"max. 1 unit load"| L["Low-power,<br/>bus-powered"]:::dev
-    V -->|"max. 5 unit loads"| H["High-power,<br/>bus-powered"]:::rad
-    V -.->|"max. 1 unit load"| S["Self-powered"]:::srv
-    E["Eigen voeding"]:::neu --> S
-    classDef dev fill:#dbeafe,stroke:#2563eb,color:#111
-    classDef rad fill:#ffedd5,stroke:#ea580c,color:#111
-    classDef srv fill:#dcfce7,stroke:#16a34a,color:#111
-    classDef neu fill:#f1f5f9,stroke:#64748b,color:#111
-    classDef bad fill:#fee2e2,stroke:#dc2626,color:#111
-```
+![Voeding: low-power, high-power en self-powered](assets/usb-voeding.svg)
 
 Eén **unit load** is 100 mA bij USB 2.0.
 
@@ -315,34 +383,58 @@ De plaats van de pull-up geeft de snelheid aan: D- is LowSpeed, D+ is FullSpeed 
 
 ## 5. NRZI en bit stuffing
 
-**Waarom:** er is **geen aparte kloklijn**. De ontvanger moet uit de data zelf afleiden waar elke bit begint. Daarvoor heeft hij regelmatig een **flank** nodig.
+### Het probleem: er is geen klok
 
-De regel van **NRZI** zoals USB die gebruikt:
+USB stuurt **geen kloksignaal** mee. De ontvanger heeft zijn eigen klok en leest op het midden van elke bit. Die klok loopt nooit precies gelijk met die van de zender. Elke **flank** op de lijn is een kans om weer gelijk te zetten. Zonder flanken schuift de ontvanger langzaam op, tot hij een bit te veel of te weinig telt.
+
+### De regel van NRZI
+
+**NRZI** (*Non Return to Zero Inverted*) codeert een bit niet als hoog of laag, maar als **wel of niet wisselen**:
 
 | Databit | Op de lijn |
 | --- | --- |
-| 0 | signaal **omkeren** (flank) |
-| 1 | signaal **niet** veranderen |
+| 0 | **wisselen**: J wordt K, of K wordt J (flank) |
+| 1 | **niet** wisselen |
 
-Een lange reeks enen geeft dus geen enkele flank. Daarom is er **bit stuffing**: na **zes enen** na elkaar voegt de zender een extra 0 in. De ontvanger haalt die weer weg.
+### Stap voor stap: 0110 1010
 
-**Voorbeeld:** de data is `11111111` (acht enen).
+De lijn start in rust op J.
 
-1. Na de zesde 1 voegt de zender een 0 in.
-2. Op de lijn: `111111 0 11`, dus negen bits.
-3. De ontvanger ziet zes enen, weet dat de volgende 0 opvulling is en gooit hem weg.
+| Bit | 0 | 1 | 1 | 0 | 1 | 0 | 1 | 0 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Wisselen? | ja | nee | nee | ja | nee | ja | nee | ja |
+| Lijn | K | K | K | J | J | K | K | J |
 
-```mermaid
-flowchart LR
-    A["Data<br/>11111111"]:::dev -->|zender| B["Op de lijn<br/>111111 0 11"]:::rad -->|ontvanger| C["Data<br/>11111111"]:::srv
-    classDef dev fill:#dbeafe,stroke:#2563eb,color:#111
-    classDef srv fill:#dcfce7,stroke:#16a34a,color:#111
-    classDef rad fill:#ffedd5,stroke:#ea580c,color:#111
-```
+**Terugrekenen** doet de ontvanger door elke toestand met de vorige te vergelijken: **anders is 0, gelijk is 1**. Het maakt dus niet uit of D+ en D- verwisseld zouden zijn: enkel de wissels tellen.
 
-Typ zelf bits in en kijk wat er op de lijn verschijnt:
+### Bit stuffing
+
+Nullen geven altijd een flank, maar een lange reeks **enen** geeft er geen enkele. Daarom voegt de zender na **zes enen** na elkaar een extra **0** in. Zo zitten er hoogstens zeven bittijden tussen twee flanken. De ontvanger telt mee en gooit de 0 na zes enen weer weg, ook als de volgende databit toevallig al een 0 was.
+
+![NRZI met een stuffbit na zes enen: bits, J en K, en de signalen op D+ en D-](assets/usb-nrzi.svg)
+
+De data is hier `0111 1111 10`. De oranje kolom is de stuffbit: op de lijn staan elf bits voor tien databits. Ziet de ontvanger na zes enen **geen** wissel, dan is het een **stuffingfout**.
+
+### SYNC is gewoon NRZI
+
+Elk pakket begint met **SYNC**: de data `0000 0001`. Zeven nullen geven zeven wissels, dus een regelmatige blokgolf om de klok op gelijk te zetten. De laatste 1 wisselt niet, en die dubbele K zegt: "hierna begint de inhoud".
+
+![SYNC: de data 0000 0001 wordt op de lijn KJKJKJKK](assets/usb-sync.svg)
+
+Typ zelf bits in, klik op een kolom en lees wat er gebeurt:
 
 <NrziSimulatie />
+
+<details>
+<summary>De lijn staat op J. Daarna zie je K, K, J, K. Welke data is verstuurd?</summary>
+
+- [x] 0100
+- [ ] 1011
+- [ ] 0010
+
+Vergelijk telkens met de vorige toestand. J naar K is anders (0), K naar K gelijk (1), K naar J anders (0), J naar K anders (0).
+
+</details>
 
 ### Begin en einde van een pakket
 

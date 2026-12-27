@@ -28,3 +28,12 @@ export function codeerNrzi(bits) {
 export function leesBits(tekst) {
   return [...tekst].filter((teken) => teken === '0' || teken === '1').map(Number);
 }
+
+export const toestand = (stap) => (stap.isHoog ? 'J' : 'K');
+
+export function verklaar(stap) {
+  const na = toestand(stap);
+  if (stap.isStuffbit) return `Stuffbit: na zes enen voegt de zender een 0 in. De lijn keert om naar ${na}. De ontvanger gooit deze bit weg.`;
+  if (stap.heeftFlank) return `Databit 0: de lijn keert om. Nu ${na}.`;
+  return `Databit 1: de lijn verandert niet en blijft ${na}.`;
+}

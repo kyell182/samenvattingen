@@ -18,7 +18,10 @@
 
 .vp-doc mjx-container[display='true'] { overflow-x: auto; overflow-y: hidden; }
 .vp-doc h2 { letter-spacing: -0.02em; }
-.vp-doc table { display: table; width: 100%; border-radius: 10px; overflow: hidden; }
+/* Enkel op brede schermen: op een gsm moeten brede tabellen kunnen schuiven. */
+@media (min-width: 768px) {
+  .vp-doc table { display: table; width: 100%; border-radius: 10px; overflow: hidden; }
+}
 .vp-doc img { border-radius: 10px; }
 .vp-doc details {
   border: 1px solid var(--vp-c-divider);
