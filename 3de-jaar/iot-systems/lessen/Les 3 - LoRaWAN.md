@@ -91,6 +91,107 @@ Groot bereik, extreem laag verbruik en geen abonnement. De metingen zijn klein, 
 
 </details>
 
+### Test jezelf
+
+<details>
+<summary>Welke vier eisen stelt een sensor in een vuilnisbak aan het netwerk?</summary>
+
+- [ ] Hoge snelheid, klein bereik, netstroom en video
+- [x] Weinig verbruik, weinig data, groot bereik en lage kost
+- [ ] Spraak, lage vertraging, abonnement en hoge bandbreedte
+
+Alles wordt vermenigvuldigd met het aantal toestellen.
+
+</details>
+
+<details>
+<summary>Wat is een end device?</summary>
+
+- [x] Een toestel met sensor dat op het netwerk zit
+- [ ] De antenne op een dak
+- [ ] De server die de data toont
+
+Het heet ook end node.
+
+</details>
+
+<details>
+<summary>Waarom valt wifi af voor een sensor op batterij?</summary>
+
+- [ ] Het is te traag
+- [ ] Het vraagt een abonnement per toestel
+- [x] Het verbruikt veel en het bereik is klein
+
+De batterij is snel leeg.
+
+</details>
+
+<details>
+<summary>Waarom valt BLE af voor de vuilnisbakken?</summary>
+
+- [ ] Het verbruikt te veel
+- [ ] Het is te duur
+- [x] Het bereik is veel te klein
+
+Zuinig is het wel.
+
+</details>
+
+<details>
+<summary>Wat is het nadeel van 4G of 5G hier?</summary>
+
+- [ ] Te weinig snelheid
+- [x] Hoog verbruik en een abonnement per toestel
+- [ ] Te klein bereik
+
+Ver genoeg raakt het wel.
+
+</details>
+
+<details>
+<summary>Wat is het voornaamste verschil tussen NB-IoT en LoRaWAN in de vergelijking?</summary>
+
+- [ ] NB-IoT verbruikt veel meer
+- [ ] Het bereik van NB-IoT is veel kleiner
+- [x] De kost: NB-IoT vraagt een abonnement
+
+Bereik en verbruik zijn vergelijkbaar.
+
+</details>
+
+<details>
+<summary>Welke prijs betaalt LoRaWAN voor zijn bereik en zuinigheid?</summary>
+
+- [ ] Een hoog abonnement
+- [x] Een lage snelheid
+- [ ] Een groot verbruik
+
+Video of spraak versturen kan niet.
+
+</details>
+
+<details>
+<summary>Kan je met LoRaWAN een videostream versturen?</summary>
+
+- [ ] Ja, met klasse C
+- [ ] Ja, met een hoge spreidingsfactor
+- [x] Nee, daarvoor is het veel te traag
+
+Het is gemaakt voor enkele bytes.
+
+</details>
+
+<details>
+<summary>Welke toepassing past bij LoRaWAN?</summary>
+
+- [ ] Een draadloze hoofdtelefoon
+- [x] Melden of een parkeerplaats vrij is
+- [ ] Een videobewaking streamen
+
+Enkele bytes, sporadisch, ver weg.
+
+</details>
+
 ## 2. LoRa is niet hetzelfde als LoRaWAN
 
 **Waarom het onderscheid telt:** de twee namen lijken op elkaar, maar beschrijven iets anders. Dit is een klassieke examenvraag.
@@ -122,6 +223,107 @@ LoRa zendt in een **ISM-band**: een stuk van het frequentiespectrum dat iedereen
 - [x] Enkel LoRa
 
 LoRa is de fysieke laag. LoRaWAN is het netwerkprotocol met gateways, sleutels en klassen.
+
+</details>
+
+### Test jezelf
+
+<details>
+<summary>Wat is LoRa?</summary>
+
+- [x] De radiotechniek, de fysieke laag
+- [ ] Het netwerkprotocol met de beveiliging
+- [ ] De server van het netwerk
+
+LoRa staat voor Long Range.
+
+</details>
+
+<details>
+<summary>Wat is LoRaWAN?</summary>
+
+- [x] Het netwerkprotocol boven op LoRa
+- [ ] Een soort antenne
+- [ ] Een ander woord voor LoRa
+
+Het regelt wie zendt, de opbouw en de beveiliging.
+
+</details>
+
+<details>
+<summary>Welke laag van het netwerk is LoRaWAN?</summary>
+
+- [ ] De fysieke laag
+- [x] De MAC-laag
+- [ ] De applicatielaag van de browser
+
+MAC is Medium Access Control.
+
+</details>
+
+<details>
+<summary>Waarvoor staat WAN in LoRaWAN?</summary>
+
+- [x] Wide Area Network
+- [ ] Wireless Access Node
+- [ ] Wifi Alternative Network
+
+Een netwerk over een groot gebied.
+
+</details>
+
+<details>
+<summary>Waarvoor staat MAC?</summary>
+
+- [ ] Message Authentication Center
+- [x] Medium Access Control
+- [ ] Maximum Air Capacity
+
+Het regelt de toegang tot het medium.
+
+</details>
+
+<details>
+<summary>Wat regelt de MAC-laag onder andere?</summary>
+
+- [ ] Welke batterij in het toestel zit
+- [x] Wie wanneer mag zenden en hoe een bericht is opgebouwd
+- [ ] Hoe een bit als radiosignaal klinkt
+
+Het eerste is LoRaWAN, het radiosignaal is LoRa.
+
+</details>
+
+<details>
+<summary>In welk soort frequentieband zendt LoRa?</summary>
+
+- [ ] De band van satelliettelevisie
+- [x] Een ISM-band
+- [ ] Een betaalde operatorband
+
+Iedereen mag die zonder licentie gebruiken.
+
+</details>
+
+<details>
+<summary>Waarom maakt de ISM-band een eigen netwerk goedkoop?</summary>
+
+- [x] Je hebt geen licentie nodig
+- [ ] De band is exclusief voor jou
+- [ ] Je mag er onbeperkt zenden
+
+Er gelden wel regels omdat iedereen hem deelt.
+
+</details>
+
+<details>
+<summary>Wat hoort in de vergelijking met de post bij LoRa?</summary>
+
+- [ ] De brievenbus
+- [x] De vrachtwagen die iets vervoert
+- [ ] De afspraken over adressen
+
+LoRaWAN zijn de afspraken.
 
 </details>
 
@@ -232,6 +434,107 @@ Elke stap omhoog halveert de datarate ongeveer. Het toestel zendt langer, niet h
 
 </details>
 
+### Test jezelf
+
+<details>
+<summary>Wat is een chirp?</summary>
+
+- [ ] Een korte piek in spanning
+- [x] Een signaal waarvan de frequentie gelijkmatig verandert
+- [ ] Een pakket zonder data
+
+Daarop is CSS gebaseerd.
+
+</details>
+
+<details>
+<summary>Waarvoor staat CSS in LoRa?</summary>
+
+- [ ] Channel Signal Strength
+- [x] Chirp Spread Spectrum
+- [ ] Cascading Style Sheets
+
+De modulatie van LoRa.
+
+</details>
+
+<details>
+<summary>In welke richting gaat de frequentie bij een up-chirp?</summary>
+
+- [ ] Ze blijft constant
+- [ ] Van hoog naar laag
+- [x] Van laag naar hoog
+
+Een down-chirp doet het omgekeerde.
+
+</details>
+
+<details>
+<summary>Welke bandbreedte is in Europa gebruikelijk voor LoRa?</summary>
+
+- [ ] 20 MHz
+- [ ] 1 Hz
+- [x] 125 kHz
+
+De chirp doorloopt die hele bandbreedte.
+
+</details>
+
+<details>
+<summary>Wat bepaalt de spreidingsfactor?</summary>
+
+- [x] Hoe lang een chirp duurt
+- [ ] Op welke band je zendt
+- [ ] Hoeveel sleutels er zijn
+
+SF loopt van 7 tot 12.
+
+</details>
+
+<details>
+<summary>Welke spreidingsfactor is het traagst?</summary>
+
+- [ ] SF10
+- [ ] SF7
+- [x] SF12
+
+Traag, maar ver.
+
+</details>
+
+<details>
+<summary>Wat gebeurt er ongeveer met de datasnelheid bij een stap SF omhoog?</summary>
+
+- [ ] Ze blijft gelijk
+- [ ] Ze verdubbelt
+- [x] Ze halveert bijna
+
+Bij gelijke bandbreedte en coding rate.
+
+</details>
+
+<details>
+<summary>Wat past ADR aan?</summary>
+
+- [ ] De sleutels aan het netwerk
+- [ ] De klasse aan de batterij
+- [x] De snelheid aan de verbinding
+
+Dichtbij een lage SF, ver weg een hoge.
+
+</details>
+
+<details>
+<summary>Waarom verbruikt een bericht op een hoge SF meer?</summary>
+
+- [x] De zender staat langer aan
+- [ ] Er worden meer sleutels berekend
+- [ ] Het zendvermogen stijgt
+
+Verbruik volgt uit de zendtijd.
+
+</details>
+
 ## 4. De architectuur: de weg van een bericht
 
 **Waarom:** een sensor op batterij kan geen internetverbinding onderhouden. Daarom doet het toestel zo weinig mogelijk en neemt de infrastructuur de rest over.
@@ -291,6 +594,107 @@ sequenceDiagram
 - [x] Beide sturen door en de netwerkserver verwerkt het één keer
 
 Een toestel is niet aan één gateway gekoppeld. Twee ontvangers verhogen de kans dat het bericht aankomt.
+
+</details>
+
+### Test jezelf
+
+<details>
+<summary>Wat doet de gateway?</summary>
+
+- [ ] De data ontsleutelen
+- [ ] De sensor uitlezen
+- [x] Radioberichten opvangen en over IP doorsturen
+
+Hij vertaalt tussen RF en IP.
+
+</details>
+
+<details>
+<summary>Welke server controleert of een bericht echt is?</summary>
+
+- [ ] De gateway
+- [ ] De applicatieserver
+- [x] De netwerkserver
+
+Daarna gaat het naar de juiste applicatie.
+
+</details>
+
+<details>
+<summary>Welke server ontsleutelt de data?</summary>
+
+- [x] De applicatieserver
+- [ ] De netwerkserver
+- [ ] De gateway
+
+Die toont, bewaart of meldt iets.
+
+</details>
+
+<details>
+<summary>Over welke verbindingen kan een gateway berichten doorsturen?</summary>
+
+- [x] Ethernet, wifi of 4G
+- [ ] Enkel USB
+- [ ] Enkel LoRa
+
+Aan de andere kant is het gewoon IP.
+
+</details>
+
+<details>
+<summary>Is een end device aan een bepaalde gateway gekoppeld?</summary>
+
+- [ ] Ja, aan de dichtstbijzijnde
+- [ ] Ja, bij de activatie wordt er een gekozen
+- [x] Nee, elke gateway die het hoort stuurt het door
+
+Daarom kan een bericht dubbel aankomen.
+
+</details>
+
+<details>
+<summary>Wie gooit dubbele exemplaren van een bericht weg?</summary>
+
+- [ ] Het end device
+- [x] De netwerkserver
+- [ ] De gateway
+
+De gateway geeft enkel door.
+
+</details>
+
+<details>
+<summary>Kijkt de gateway in de inhoud van een bericht?</summary>
+
+- [x] Nee, hij geeft het enkel door
+- [ ] Ja, hij controleert de MIC
+- [ ] Ja, hij ontsleutelt de data
+
+Controle en ontsleuteling zitten in de servers.
+
+</details>
+
+<details>
+<summary>Kan een gateway op meerdere spreidingsfactoren tegelijk luisteren?</summary>
+
+- [ ] Alleen na een join
+- [ ] Nee, maar op een SF
+- [x] Ja, en ook op meerdere kanalen
+
+Dat is een van zijn drie taken.
+
+</details>
+
+<details>
+<summary>Wat doet een end device als het niet meet of zendt?</summary>
+
+- [x] Slapen
+- [ ] Luisteren naar alle buren
+- [ ] Berichten doorsturen
+
+Zo spaart het de batterij.
 
 </details>
 
@@ -371,6 +775,107 @@ Een **data rate (DR)** is een vaste combinatie van spreidingsfactor en bandbreed
 
 </details>
 
+### Test jezelf
+
+<details>
+<summary>Wat is de duty cycle?</summary>
+
+- [ ] Het zendvermogen in dBm
+- [x] Het percentage van de tijd dat een toestel mag zenden
+- [ ] De maximale lengte van een bericht in bytes
+
+In EU868 doorgaans minder dan 1 %.
+
+</details>
+
+<details>
+<summary>Hoeveel seconden per dag mag je zenden bij 1 %?</summary>
+
+- [x] 864
+- [ ] 8640
+- [ ] 86
+
+86 400 x 0,01.
+
+</details>
+
+<details>
+<summary>Hoeveel berichten van 2 s passen er per dag bij 1 %?</summary>
+
+- [x] 432
+- [ ] 864
+- [ ] 43
+
+864 / 2.
+
+</details>
+
+<details>
+<summary>Hoe lang moet je bij 1 % zwijgen na een bericht van duur t?</summary>
+
+- [ ] t
+- [x] 99 x t
+- [ ] 10 x t
+
+Zo blijft het aandeel 1 %.
+
+</details>
+
+<details>
+<summary>Wat beperkt de dwell time?</summary>
+
+- [ ] Het aantal berichten per jaar
+- [ ] De grootte van de antenne
+- [x] Hoe lang je na elkaar op een kanaal mag zenden
+
+In de VS maximaal 400 ms.
+
+</details>
+
+<details>
+<summary>Heeft Europa een dwell time?</summary>
+
+- [ ] Ja, van 400 ms
+- [ ] Ja, van 1 s
+- [x] Nee, wel een duty cycle
+
+Dwell time is vooral de VS.
+
+</details>
+
+<details>
+<summary>Welke frequentieband gebruikt LoRaWAN in Europa?</summary>
+
+- [x] 863 tot 870 MHz
+- [ ] 2400 tot 2483 MHz
+- [ ] 902 tot 928 MHz
+
+Vandaar EU868.
+
+</details>
+
+<details>
+<summary>Wat is een data rate (DR)?</summary>
+
+- [ ] Het aantal berichten per dag
+- [ ] De snelheid van de netwerkserver
+- [x] Een vaste combinatie van spreidingsfactor en bandbreedte
+
+DR0 tot DR5 zijn verplicht.
+
+</details>
+
+<details>
+<summary>Welke spreidingsfactor hoort bij DR5 in EU868?</summary>
+
+- [ ] SF5
+- [x] SF7
+- [ ] SF12
+
+Een hoger DR-nummer is een lagere SF.
+
+</details>
+
 ## 6. Berichten: richting en opbouw
 
 ### Uplink en downlink
@@ -438,6 +943,107 @@ pie showData
 - [ ] Vier berichten gebruiken vier gateways
 
 Elk bericht heeft minstens 13 bytes LoRaWAN-velden, dus vier berichten betalen die vier keer.
+
+</details>
+
+### Test jezelf
+
+<details>
+<summary>Van waar naar waar gaat een uplink?</summary>
+
+- [x] Van end device naar netwerkserver
+- [ ] Van gateway naar end device
+- [ ] Van netwerkserver naar end device
+
+Het omgekeerde is een downlink.
+
+</details>
+
+<details>
+<summary>Via hoeveel gateways gaat een downlink?</summary>
+
+- [ ] Geen
+- [x] Een
+- [ ] Alle die het toestel horen
+
+Een uplink kan via meerdere.
+
+</details>
+
+<details>
+<summary>Welke richting is in LoRaWAN de normale en ruimste?</summary>
+
+- [x] Uplink
+- [ ] Downlink
+- [ ] Ze zijn exact gelijk
+
+De verdeling is asynchroon.
+
+</details>
+
+<details>
+<summary>Wat zegt de MHDR van een bericht?</summary>
+
+- [x] Welk soort bericht het is
+- [ ] Van welk toestel het komt
+- [ ] Hoeveel batterij er over is
+
+Het is de header van het bericht.
+
+</details>
+
+<details>
+<summary>Welk veld bevat het adres van het toestel?</summary>
+
+- [ ] MIC
+- [ ] FPort
+- [x] DevAddr
+
+4 bytes in het netwerk.
+
+</details>
+
+<details>
+<summary>Welk veld telt de berichten?</summary>
+
+- [ ] FPort
+- [ ] MHDR
+- [x] FCnt
+
+Het beschermt ook tegen replay.
+
+</details>
+
+<details>
+<summary>Waarvoor dient FPort?</summary>
+
+- [ ] Om de sleutel te bewaren
+- [x] Om te zeggen voor welk deel van de applicatie de data is
+- [ ] Om de frequentie te kiezen
+
+Het is een poortnummer.
+
+</details>
+
+<details>
+<summary>Waarvoor dient de MIC?</summary>
+
+- [ ] De snelheid aanpassen
+- [x] Controleren dat er niets gewijzigd is
+- [ ] De data versleutelen
+
+Message Integrity Code.
+
+</details>
+
+<details>
+<summary>Hoeveel bytes overhead telt een databericht zonder FOpts?</summary>
+
+- [ ] 4
+- [x] 13
+- [ ] 51
+
+Bij 10 bytes data verstuur je 23 bytes.
 
 </details>
 
@@ -552,6 +1158,107 @@ Klasse C luistert altijd. Het hoge verbruik is geen probleem op netstroom.
 
 </details>
 
+### Test jezelf
+
+<details>
+<summary>Welke klasse moet elk toestel kunnen?</summary>
+
+- [ ] C
+- [x] A
+- [ ] B
+
+B en C breiden A uit.
+
+</details>
+
+<details>
+<summary>Wanneer luistert een klasse A-toestel?</summary>
+
+- [ ] Altijd
+- [x] Alleen in twee vensters na zijn eigen uplink
+- [ ] Om de 128 seconden
+
+RX1 en RX2.
+
+</details>
+
+<details>
+<summary>Hoe lang moet de server wachten om een klasse A-toestel iets te sturen?</summary>
+
+- [ ] Hij kan op elk moment zenden
+- [ ] Hooguit 1 seconde
+- [x] Tot het toestel zelf iets zendt
+
+Daarbuiten slaapt de radio.
+
+</details>
+
+<details>
+<summary>Wat voegt klasse B toe?</summary>
+
+- [ ] Een tweede sleutel
+- [ ] Een continu open ontvanger
+- [x] Geplande ontvangstvensters, de ping slots
+
+Ze doet ook alles van A.
+
+</details>
+
+<details>
+<summary>Waarvoor dient de beacon in klasse B?</summary>
+
+- [ ] Om het toestel te laten joinen
+- [ ] Om de data te versleutelen
+- [x] Om de klok van het toestel gelijk te zetten
+
+Zo weten beide kanten wanneer een ping slot opent.
+
+</details>
+
+<details>
+<summary>Wanneer luistert een klasse C-toestel niet?</summary>
+
+- [x] Alleen als het zelf zendt
+- [ ] Tussen twee beacons
+- [ ] 's Nachts
+
+RX2 blijft open tot de volgende uplink.
+
+</details>
+
+<details>
+<summary>Welke klasse verbruikt het minst?</summary>
+
+- [ ] C
+- [x] A
+- [ ] B
+
+Ze luistert het minst.
+
+</details>
+
+<details>
+<summary>Welke klasse heeft de kortste wachttijd voor een downlink?</summary>
+
+- [ ] B
+- [ ] A
+- [x] C
+
+Ze staat bijna altijd open.
+
+</details>
+
+<details>
+<summary>Welke klasse past bij een bodemsensor op batterij?</summary>
+
+- [ ] C
+- [ ] Geen enkele
+- [x] A
+
+Zo slaapt hij het langst.
+
+</details>
+
 ## 8. Beveiliging: twee sessiesleutels
 
 **Waarom:** iedereen met een ontvanger kan radiosignalen opvangen. Je wil dat een buitenstaander de data niet kan lezen en geen berichten kan vervalsen.
@@ -601,6 +1308,107 @@ Door de taken te scheiden, kan het netwerk een bericht controleren en doorsturen
 - [ ] De teller FPort
 
 De Message Integrity Code klopt niet meer.
+
+</details>
+
+### Test jezelf
+
+<details>
+<summary>Hoe lang zijn de sleutels in LoRaWAN?</summary>
+
+- [ ] 32 bit
+- [x] 128 bit
+- [ ] 64 bit
+
+Het is AES.
+
+</details>
+
+<details>
+<summary>Welke sleutel dient voor de integriteit van een bericht?</summary>
+
+- [ ] AppSKey
+- [ ] DevEUI
+- [x] NwkSKey
+
+Via de MIC.
+
+</details>
+
+<details>
+<summary>Welke sleutel versleutelt de data?</summary>
+
+- [x] AppSKey
+- [ ] AppEUI
+- [ ] NwkSKey
+
+Tussen toestel en applicatieserver.
+
+</details>
+
+<details>
+<summary>Uit welke vaste sleutel worden bij OTAA de sessiesleutels afgeleid?</summary>
+
+- [ ] DevAddr
+- [x] AppKey
+- [ ] MIC
+
+Application Key.
+
+</details>
+
+<details>
+<summary>Met wie deelt het toestel de NwkSKey?</summary>
+
+- [x] Met de netwerkserver
+- [ ] Met de gateway
+- [ ] Met de applicatieserver
+
+AppSKey deelt het met de applicatieserver.
+
+</details>
+
+<details>
+<summary>Kan de netwerkserver de inhoud van je data lezen als de taken gescheiden zijn?</summary>
+
+- [ ] Ja, met de NwkSKey
+- [x] Nee, hij controleert en stuurt door
+- [ ] Ja, met de MIC
+
+Dat heet end-to-end beveiliging.
+
+</details>
+
+<details>
+<summary>Hoe uniek zijn sessiesleutels?</summary>
+
+- [x] Uniek per toestel en per sessie
+- [ ] Gelijk voor alle toestellen van een gateway
+- [ ] Gelijk voor alle toestellen van een applicatie
+
+Een lek raakt zo maar een sessie.
+
+</details>
+
+<details>
+<summary>Waarvoor staat NwkSKey?</summary>
+
+- [ ] New Wake Key
+- [ ] Node Wireless Key
+- [x] Network Session Key
+
+De sessiesleutel van het netwerk.
+
+</details>
+
+<details>
+<summary>Wat betekent end-to-end beveiliging hier?</summary>
+
+- [ ] De gateway versleutelt alles opnieuw
+- [ ] Enkel de eerste en laatste byte zijn versleuteld
+- [x] De inhoud is enkel voor toestel en applicatieserver leesbaar
+
+Tussenschakels zien de inhoud niet.
 
 </details>
 
@@ -676,6 +1484,107 @@ Toestel en server kennen allebei de AppKey en leiden daar dezelfde sleutels uit 
 
 </details>
 
+### Test jezelf
+
+<details>
+<summary>Waarom moet je een toestel activeren?</summary>
+
+- [ ] De gateway moet het toestel fysiek zien
+- [ ] De batterij moet gekalibreerd worden
+- [x] Beide kanten hebben dezelfde sessiesleutels nodig
+
+Zonder sleutels geen berichten.
+
+</details>
+
+<details>
+<summary>Wat doe je bij ABP?</summary>
+
+- [x] De sessiesleutels vooraf vast in het toestel zetten
+- [ ] Bij elke verbinding een join uitvoeren
+- [ ] Geen sleutels gebruiken
+
+Activation By Personalization.
+
+</details>
+
+<details>
+<summary>Waarvoor staat OTAA?</summary>
+
+- [ ] Open Transfer And Acknowledge
+- [ ] Only Twice Allowed Access
+- [x] Over-The-Air Activation
+
+Het toestel voert een join uit.
+
+</details>
+
+<details>
+<summary>Wanneer ontstaan bij OTAA nieuwe sessiesleutels?</summary>
+
+- [ ] Bij elke uplink
+- [ ] Een keer in de fabriek
+- [x] Bij elke nieuwe join
+
+Daarom is het veiliger.
+
+</details>
+
+<details>
+<summary>Waarom is ABP minder veilig?</summary>
+
+- [x] Een gelekte sleutel blijft bruikbaar tot je het toestel aanpast
+- [ ] Er is geen MIC
+- [ ] De AppKey wordt uitgezonden
+
+De sleutels veranderen nooit.
+
+</details>
+
+<details>
+<summary>Welke codes zitten in de join-request?</summary>
+
+- [x] AppEUI en DevEUI
+- [ ] AppKey en AppSKey
+- [ ] NwkSKey en DevAddr
+
+Geen enkele sleutel gaat over de lucht.
+
+</details>
+
+<details>
+<summary>Hoe lang is de DevEUI?</summary>
+
+- [x] 64 bit
+- [ ] 128 bit
+- [ ] 16 bit
+
+Een unieke code van het toestel.
+
+</details>
+
+<details>
+<summary>Hoe heet de AppEUI in TTN?</summary>
+
+- [ ] DevAddr
+- [x] JoinEUI
+- [ ] FPort
+
+Het is de code van de applicatie.
+
+</details>
+
+<details>
+<summary>Wat moeten toestel en server vooraf allebei kennen bij OTAA?</summary>
+
+- [ ] De FCnt
+- [ ] De sessiesleutels
+- [x] De AppKey
+
+Ze rekenen er de sessiesleutels mee uit.
+
+</details>
+
 ## 10. Voordelen, beperkingen en netwerken
 
 ### Voordelen
@@ -727,6 +1636,107 @@ Andere voorbeelden zijn Datacake en LORIOT.
 - [ ] Een parkeersensor
 
 De datarate is veel te laag voor video en de payload en zendtijd zijn beperkt.
+
+</details>
+
+### Test jezelf
+
+<details>
+<summary>Hoe lang kan een toestel op een knoopcel werken in het beste geval?</summary>
+
+- [ ] 1 week
+- [ ] Precies 1 jaar
+- [x] Tot 10 jaar
+
+Met weinig en korte berichten.
+
+</details>
+
+<details>
+<summary>Wat is het typische bereik in een stad?</summary>
+
+- [x] Ongeveer 3 km
+- [ ] Ongeveer 300 km
+- [ ] Ongeveer 30 m
+
+Op het platteland ruim 10 km.
+
+</details>
+
+<details>
+<summary>Hoeveel gateways zijn nodig voor geolocatie zonder gps?</summary>
+
+- [ ] 1
+- [ ] 10
+- [x] 3
+
+Uit drie ontvangsten volgt de positie.
+
+</details>
+
+<details>
+<summary>Waarvan hangt het bereik sterk af?</summary>
+
+- [ ] De kleur van het toestel
+- [ ] Het aantal sleutels
+- [x] Hoogte van de antenne en wat ertussen staat
+
+De cijfers zijn richtwaarden.
+
+</details>
+
+<details>
+<summary>Welk netwerk is publiek en door de community beheerd?</summary>
+
+- [x] The Things Network
+- [ ] The Things Industries
+- [ ] ChirpStack
+
+TTN is gratis.
+
+</details>
+
+<details>
+<summary>Welk netwerk host je volledig zelf?</summary>
+
+- [ ] NB-IoT
+- [x] ChirpStack
+- [ ] The Things Network
+
+Een eigen netwerk.
+
+</details>
+
+<details>
+<summary>Voor wie is The Things Industries bedoeld?</summary>
+
+- [ ] Enkel studenten
+- [ ] Iedereen, gratis en publiek
+- [x] Bedrijven, betalend en privaat
+
+TTI is de private variant van TTN.
+
+</details>
+
+<details>
+<summary>Wat is de datasnelheid van LoRaWAN bij 125 kHz?</summary>
+
+- [x] 250 bit/s tot 5 kbit/s
+- [ ] 1 tot 10 Mbit/s
+- [ ] 480 Mbit/s
+
+Bij 250 kHz en SF7 haal je 11 kbit/s.
+
+</details>
+
+<details>
+<summary>Gelden 10 jaar batterij en maximaal bereik tegelijk?</summary>
+
+- [x] Nee, die cijfers gelden niet samen
+- [ ] Ja, altijd
+- [ ] Ja, bij SF12
+
+SF12 reikt ver maar verbruikt meer.
 
 </details>
 
@@ -880,6 +1890,107 @@ Die downlink komt **niet meteen** aan. Het bord is een klasse A-toestel, dus TTN
 - [ ] De payload in hex te zetten
 
 Het bord is klasse A en luistert enkel vlak na een eigen uplink.
+
+</details>
+
+### Test jezelf
+
+<details>
+<summary>Hoe stuurt de STM32 de LoRa-shield aan?</summary>
+
+- [ ] Met SPI-registers van de radio
+- [x] Met AT-commando's over een seriele verbinding
+- [ ] Via ethernet
+
+AT-commando's zijn tekstcommando's.
+
+</details>
+
+<details>
+<summary>Waarmee moet de TX van de ene kant verbonden zijn?</summary>
+
+- [x] Met de RX van de andere
+- [ ] Met de TX van de andere
+- [ ] Met GND
+
+Wat de een zendt, ontvangt de ander.
+
+</details>
+
+<details>
+<summary>Wat is een overrun?</summary>
+
+- [ ] De batterij levert te veel stroom
+- [ ] Het bericht is te lang voor de duty cycle
+- [x] Tekens komen sneller binnen dan ze gelezen worden
+
+Schakel de controle uit in CubeMX.
+
+</details>
+
+<details>
+<summary>Welk AT-commando joint het netwerk?</summary>
+
+- [ ] AT+SEND
+- [ ] AT+EUI
+- [x] AT+JOIN=1
+
+Bij succes verschijnt +JoinAccepted.
+
+</details>
+
+<details>
+<summary>Welke data rate stel je in met AT+DR=3?</summary>
+
+- [x] DR3, dus SF9
+- [ ] SF12
+- [ ] SF3
+
+DR3 is SF9 bij 125 kHz.
+
+</details>
+
+<details>
+<summary>Wat betekent ack 1 bij AT+SEND?</summary>
+
+- [ ] Poort 1
+- [ ] Je verstuurt 1 byte
+- [x] Confirmed: je vraagt een bevestiging
+
+Ack 0 is unconfirmed.
+
+</details>
+
+<details>
+<summary>In welke codering staat frm_payload in MQTT?</summary>
+
+- [x] Base64
+- [ ] Binaire tekst met nullen en enen
+- [ ] Hexadecimaal
+
+AT-commando's gebruiken wel hex.
+
+</details>
+
+<details>
+<summary>Op welke poort verbind je met de MQTT-broker van TTN?</summary>
+
+- [x] 1883
+- [ ] 80
+- [ ] 443
+
+Met een API key als wachtwoord.
+
+</details>
+
+<details>
+<summary>Wat doet AT+DC=0?</summary>
+
+- [ ] De wet op duty cycle afschaffen
+- [ ] Het toestel uitschakelen
+- [x] De duty cycle-controle in de module uitschakelen
+
+De wettelijke limiet blijft gelden.
 
 </details>
 
