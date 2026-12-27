@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { withMermaid } from 'vitepress-plugin-mermaid';
 import { basisPad, repoUrl, jaren, uitgeslotenPaginas } from './instellingen.mjs';
@@ -5,13 +6,15 @@ import { maakZijbalk } from './navigatie/zijbalk.mjs';
 import { studieMarkdown } from './markdown/plugin.mjs';
 import { zoekOpties } from './zoeken.mjs';
 
-const wortel = fileURLToPath(new URL('..', import.meta.url));
+// Op Windows kan de stationsletter klein binnenkomen; dan vindt VitePress bij het bouwen zijn pagina's niet.
+const wortel = fs.realpathSync.native(fileURLToPath(new URL('..', import.meta.url)));
 
 export default withMermaid({
   lang: 'nl-BE',
   title: 'Samenvattingen',
   description: 'Samenvattingen ICT en Elektronica',
   base: basisPad,
+  srcDir: wortel,
   cleanUrls: true,
   lastUpdated: true,
   srcExclude: uitgeslotenPaginas,
