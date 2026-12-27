@@ -2,6 +2,13 @@
 
 USB, Bluetooth, LoRaWAN en netwerkprogrammering met sockets, HTTP en HTML.
 
+## Lessen
+
+- [Les 1 - USB](./lessen/Les%201%20-%20USB.md)
+- [Les 2 - Bluetooth](./lessen/Les%202%20-%20Bluetooth.md)
+- [Les 3 - LoRaWAN](./lessen/Les%203%20-%20LoRaWAN.md)
+- [Les 4 - Socket, HTTP en HTML](./lessen/Les%204%20-%20Socket%20HTTP%20en%20HTML.md)
+
 ## Volledige samenvatting
 
 - [Volledige samenvatting](./IoT%20Systems%20-%20volledige%20samenvatting.md)
