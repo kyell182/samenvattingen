@@ -88,6 +88,107 @@ USB 2.0 voerde HighSpeed in. SuperSpeed (5 Gbit/s) kwam pas met USB 3.0.
 
 </details>
 
+### Test jezelf
+
+<details>
+<summary>Waarvoor staat de afkorting USB?</summary>
+
+- [ ] Universal Signal Board
+- [x] Universal Serial Bus
+- [ ] Unified System Bus
+
+USB vervangt een reeks aparte aansluitingen door een enkele.
+
+</details>
+
+<details>
+<summary>Wat betekent het woord serieel in USB?</summary>
+
+- [ ] De apparaten staan in serie geschakeld voor de voeding
+- [x] De bits gaan na elkaar over de lijn
+- [ ] Alle bits gaan tegelijk over evenveel draden
+
+Serieel is bit na bit.
+
+</details>
+
+<details>
+<summary>Welke organisatie beheert de USB-standaard?</summary>
+
+- [ ] IEEE
+- [ ] De LoRa Alliance
+- [x] USB-IF
+
+USB-IF staat voor USB Implementers Forum.
+
+</details>
+
+<details>
+<summary>Welke snelheid haalt USB 1.1 op zijn hoogst?</summary>
+
+- [ ] 1,5 Mbit/s
+- [x] 12 Mbit/s (FullSpeed)
+- [ ] 480 Mbit/s
+
+1.0 en 1.1 kennen LowSpeed (1,5) en FullSpeed (12 Mbit/s).
+
+</details>
+
+<details>
+<summary>Welke naam en snelheid horen bij USB 3.0?</summary>
+
+- [ ] HighSpeed, 480 Mbit/s
+- [x] SuperSpeed, 5 Gbit/s
+- [ ] SuperSpeed+, 20 Gbit/s
+
+USB 3.0 heet ook 3.2 Gen 1.
+
+</details>
+
+<details>
+<summary>Over welk type kabel loopt USB4 altijd?</summary>
+
+- [ ] Micro-USB
+- [ ] USB-A
+- [x] USB-C
+
+USB4 gebruikt altijd USB-C.
+
+</details>
+
+<details>
+<summary>Wat betekent het dat USB4 andere protocollen tunnelt?</summary>
+
+- [x] USB3, DisplayPort en PCIe gaan samen door dezelfde kabel
+- [ ] Elk protocol krijgt een eigen host
+- [ ] De kabel wordt fysiek opgesplitst in drie kabels
+
+Tunnelen is het meevervoeren van ander verkeer over dezelfde verbinding.
+
+</details>
+
+<details>
+<summary>Wat eist Thunderbolt 4 meer dan USB4?</summary>
+
+- [ ] Een andere stekkervorm
+- [ ] Een langere kabel en een eigen voeding
+- [x] Altijd minstens 40 Gbit/s, twee 4K-schermen en certificering
+
+Thunderbolt 4 gebruikt dezelfde stekker maar legt de lat hoger.
+
+</details>
+
+<details>
+<summary>Zegt de USB-C-stekker iets over de snelheid van een kabel?</summary>
+
+- [ ] Ja, USB-C betekent altijd USB4
+- [ ] Ja, USB-C is altijd minstens 10 Gbit/s
+- [x] Nee, het is enkel de vorm van de stekker
+
+Een USB-C-kabel kan ook maar USB 2.0 zijn.
+
+</details>
+
 ## 2. De bus: één baas en een boom van hubs
 
 **Waarom:** als iedereen tegelijk mag praten, botsen de signalen. USB lost dat eenvoudig op: er is precies **één host** (meestal de pc) die alles bepaalt. Een apparaat spreekt enkel als de host het vraagt. Er is **geen multimaster**.
@@ -137,6 +238,107 @@ Een apparaat zendt nooit uit zichzelf. De host is de enige master.
 
 </details>
 
+### Test jezelf
+
+<details>
+<summary>Hoeveel hosts zijn er op een USB-bus?</summary>
+
+- [ ] Een per hub
+- [ ] Zoveel als er apparaten zijn
+- [x] Precies een
+
+De host beslist alles; er is geen multimaster.
+
+</details>
+
+<details>
+<summary>Wanneer mag een USB-apparaat iets versturen?</summary>
+
+- [ ] Zodra het data heeft
+- [ ] Om de beurt in een vaste volgorde die de apparaten zelf regelen
+- [x] Alleen als de host erom vraagt
+
+Zo botsen signalen nooit.
+
+</details>
+
+<details>
+<summary>Welke vorm heeft de opbouw van een USB-netwerk?</summary>
+
+- [x] Een boom van hubs
+- [ ] Een ring
+- [ ] Een gedeelde lijn zonder knooppunten
+
+Elk knooppunt is een hub in het midden van een ster.
+
+</details>
+
+<details>
+<summary>Wat bewaakt een hub per tak?</summary>
+
+- [ ] De bestandsindeling
+- [ ] De encryptiesleutel
+- [x] De voeding
+
+Een hub let op het stroomverbruik per poort.
+
+</details>
+
+<details>
+<summary>Hoeveel apparaten kan een host hoogstens aansturen?</summary>
+
+- [ ] 128
+- [ ] 255
+- [x] 127
+
+Een adres is 7 bits en adres 0 is gereserveerd.
+
+</details>
+
+<details>
+<summary>Waarvoor is adres 0 gereserveerd?</summary>
+
+- [x] Voor een apparaat dat nog geen adres heeft
+- [ ] Voor de eerste hub
+- [ ] Voor de host zelf
+
+Na een reset spreekt de host het apparaat op adres 0 aan.
+
+</details>
+
+<details>
+<summary>Welk protocol regelt bij On-The-Go wie de host wordt?</summary>
+
+- [ ] Attribute Protocol
+- [ ] Hypertext Transfer Protocol
+- [x] Host Negotiation Protocol
+
+Twee toestellen die allebei host kunnen zijn spreken het zo af.
+
+</details>
+
+<details>
+<summary>Wat is de host controller?</summary>
+
+- [x] De chip in de pc die de bus aanstuurt
+- [ ] De driver van een muis
+- [ ] De stekker met de ID-pin
+
+Zonder host controller geen bus.
+
+</details>
+
+<details>
+<summary>Welke host controller bedient alle snelheden?</summary>
+
+- [ ] EHCI
+- [x] xHCI
+- [ ] UHCI
+
+xHCI hoort bij USB 3.x en doet alles.
+
+</details>
+
 ## 3. De kabel
 
 **Waarom vier draden volstaan:** twee voor voeding en twee voor data.
@@ -162,6 +364,118 @@ D+ en D- zijn **getwist**: ze draaien om elkaar heen. De ontvanger kijkt naar he
 
 > [!NOTE]
 > **USB-C** heeft 24 pinnen, symmetrisch in twee rijen (A en B) zodat de stekker in beide richtingen past: vier keer VBUS en GND, twee paren SuperSpeed **TX** en twee paren **RX**, D+ en D-, **CC** en **SBU**.
+
+### Test jezelf
+
+<details>
+<summary>Uit welke vier draden bestaat een USB 2.0-kabel?</summary>
+
+- [ ] TX, RX, CLK en GND
+- [ ] VBUS, SDA, SCL en GND
+- [x] VBUS, D-, D+ en GND
+
+Twee draden voor voeding en twee voor data.
+
+</details>
+
+<details>
+<summary>Welke spanning staat er op VBUS?</summary>
+
+- [ ] 12 V
+- [x] 5 V
+- [ ] 3,3 V
+
+VBUS levert de voeding.
+
+</details>
+
+<details>
+<summary>Waarom zijn D+ en D- getwist?</summary>
+
+- [ ] Om de kabel sterker te maken
+- [x] Storing raakt beide draden even hard en valt weg in het verschil
+- [ ] Om de voeding te verdubbelen
+
+De ontvanger kijkt naar het verschil tussen beide.
+
+</details>
+
+<details>
+<summary>Wat bekijkt de ontvanger bij een differentieel signaal?</summary>
+
+- [ ] Enkel de spanning op D+
+- [x] Het verschil tussen D+ en D-
+- [ ] De som van D+ en D-
+
+Gelijke storing op beide draden verdwijnt zo.
+
+</details>
+
+<details>
+<summary>Wat geeft de ID-pin bij mini en micro aan?</summary>
+
+- [ ] De snelheid van het apparaat
+- [x] Wie de host is bij On-The-Go
+- [ ] Het serienummer
+
+Aan de A-stekker hangt ze aan GND.
+
+</details>
+
+<details>
+<summary>Aan welke stekker is de ID-pin met GND verbonden?</summary>
+
+- [x] Aan de A-stekker
+- [ ] Aan beide stekkers
+- [ ] Aan de B-stekker
+
+Wie de A-kant heeft, begint als host.
+
+</details>
+
+<details>
+<summary>Welke pin is GND bij een mini- of micro-stekker?</summary>
+
+- [x] Pin 5
+- [ ] Pin 1
+- [ ] Pin 4
+
+Pin 4 is daar de ID-pin.
+
+</details>
+
+<details>
+<summary>Wat voegt USB 3.0 toe aan de kabel?</summary>
+
+- [x] Twee afgeschermde paren TX en RX
+- [ ] Een aparte klokdraad
+- [ ] Een tweede VBUS van 12 V
+
+D+ en D- blijven bestaan voor USB 2.0.
+
+</details>
+
+<details>
+<summary>Hoeveel pinnen heeft een USB-C-stekker?</summary>
+
+- [x] 24
+- [ ] 4
+- [ ] 9
+
+Twee symmetrische rijen, A en B.
+
+</details>
+
+<details>
+<summary>Waarom past een USB-C-stekker in beide richtingen?</summary>
+
+- [ ] De stekker heeft een draaibaar binnenwerk
+- [ ] Er zijn maar twee pinnen
+- [x] De pinnen zijn symmetrisch in twee rijen verdeeld
+
+Rij A en rij B spiegelen elkaar.
+
+</details>
 
 ## 4. Signalen op de lijn
 
@@ -355,20 +669,62 @@ De stroom blijft gelijk, de weerstand halveert, dus volgens U = I x R halveert o
 
 ### Voeding
 
-Drie manieren om een apparaat te voeden (*unit load*: de eenheid waarin USB stroom uitdeelt):
+De kabel levert **5 V** op VBUS. Hoeveel **stroom** een apparaat daaruit mag halen, spreekt USB af in vaste porties.
 
-![Voeding: low-power, high-power en self-powered](assets/usb-voeding.svg)
+**Wat is een unit load?** Dat is zo een portie: **1 unit load = 100 mA** (bij USB 2.0). Het is geen aparte grootheid, gewoon een afkorting voor "100 mA". Een apparaat krijgt dus 1 portie of maximaal 5 porties.
 
-Eén **unit load** is 100 mA bij USB 2.0.
+| Aantal | Stroom | Vermogen bij 5 V (P = U x I) | Genoeg voor |
+| --- | --- | --- | --- |
+| 1 unit load | 100 mA | 0,5 W | muis, toetsenbord |
+| 5 unit loads | 500 mA | 2,5 W | externe schijf |
+
+**Waarom porties?** De hub moet zijn voeding verdelen over al zijn poorten. Met vaste porties weet de host of er nog genoeg is, en kan hij een apparaat **weigeren** als dat niet zo is.
+
+![Voeding: low-power en high-power halen stroom uit de bus, self-powered heeft een eigen voeding](assets/usb-voeding.svg)
 
 | Soort apparaat | Van de bus | Voorbeeld |
 | --- | --- | --- |
-| Low-power | max. 100 mA | muis |
-| High-power | start met 100 mA, na configuratie max. 500 mA | externe schijf |
-| Self-powered | max. 100 mA, de rest uit een eigen voeding | printer |
+| **Low-power** (bus-powered) | altijd max. 100 mA | muis |
+| **High-power** (bus-powered) | eerst max. 100 mA, na configuratie max. 500 mA | externe schijf |
+| **Self-powered** | max. 100 mA, de rest uit een eigen voeding | printer |
+
+### Hoe krijgt een apparaat 500 mA?
+
+```mermaid
+sequenceDiagram
+    participant H as Host
+    participant D as Apparaat
+    Note over D: ingeplugd: max. 100 mA
+    H->>D: geef je configuration descriptor
+    D->>H: ik heb 500 mA nodig
+    alt de poort kan dat leveren
+        H->>D: SET_CONFIGURATION
+        Note over D: nu max. 500 mA
+    else niet genoeg over
+        Note over H,D: apparaat wordt niet geconfigureerd
+    end
+```
+
+Het apparaat zegt wat het nodig heeft in het veld **bMaxPower** van de configuration descriptor. Dat veld telt in stappen van **2 mA**: de waarde 250 betekent dus 500 mA.
+
+**Rekenvoorbeeld:** een hub zonder eigen voeding krijgt zelf 500 mA. Zijn eigen elektronica verbruikt tot 100 mA, er blijft 400 mA over voor **4 poorten** van elk 100 mA. Een externe schijf van 500 mA werkt daar dus niet op.
 
 > [!WARNING]
 > **Valkuil:** een apparaat mag niet meteen 500 mA trekken. Dat mag pas **na** de configuratie.
+
+> [!NOTE]
+> **Extra (niet uit de slides):** bMaxPower, het rekenvoorbeeld met de hub en de waarden van USB 3.0 (1 unit load = 150 mA, maximaal 6 = 900 mA) komen uit de USB-specificatie.
+
+<details>
+<summary>In de descriptor staat bMaxPower = 50. Hoeveel stroom vraagt het apparaat?</summary>
+
+- [x] 100 mA, dus 1 unit load
+- [ ] 50 mA
+- [ ] 500 mA
+
+bMaxPower telt per 2 mA: 50 x 2 = 100 mA.
+
+</details>
 
 <details>
 <summary>Bij het insteken is enkel D- hoog. Wat weet de host?</summary>
@@ -378,6 +734,74 @@ Eén **unit load** is 100 mA bij USB 2.0.
 - [ ] Het apparaat staat in reset
 
 De plaats van de pull-up geeft de snelheid aan: D- is LowSpeed, D+ is FullSpeed (of hoger na de chirp).
+
+</details>
+
+### Test jezelf
+
+<details>
+<summary>Waar zitten de pull-downweerstanden van 15 kohm?</summary>
+
+- [ ] Bij het apparaat
+- [x] Bij de host of hub
+- [ ] In het midden van de kabel
+
+De pull-up van 1,5 kohm zit bij het apparaat.
+
+</details>
+
+<details>
+<summary>Aan welke datalijn hangt de pull-up van een LowSpeed-apparaat?</summary>
+
+- [ ] Aan allebei
+- [ ] D+
+- [x] D-
+
+Full Speed gebruikt D+, Low Speed D-.
+
+</details>
+
+<details>
+<summary>Wat is J bij Full Speed?</summary>
+
+- [x] D+ hoog en D- laag
+- [ ] D- hoog en D+ laag
+- [ ] Beide laag
+
+J is de rusttoestand: de lijn met de pull-up is hoog.
+
+</details>
+
+<details>
+<summary>Als wat meldt een HighSpeed-apparaat zich eerst?</summary>
+
+- [x] Als FullSpeed
+- [ ] Meteen als HighSpeed
+- [ ] Als LowSpeed
+
+Daarna onderhandelt het tijdens de reset via de chirp.
+
+</details>
+
+<details>
+<summary>Wat doet een HighSpeed-apparaat als de hub niet met K-J paren antwoordt?</summary>
+
+- [ ] Het wordt LowSpeed
+- [x] Het blijft FullSpeed werken
+- [ ] Het schakelt zichzelf uit
+
+Een oude hub negeert de chirp.
+
+</details>
+
+<details>
+<summary>Welke afsluitweerstand komt er bij HighSpeed van elke datalijn naar GND?</summary>
+
+- [ ] 90 kohm aan de kant van de hub
+- [ ] 1,5 kohm aan de kant van het apparaat
+- [x] 45 ohm aan beide kanten
+
+De terminatie voorkomt terugkaatsing.
 
 </details>
 
@@ -456,6 +880,107 @@ Na elke zes enen komt een extra 0: na de zesde en na de twaalfde. 13 + 2 = 15.
 
 </details>
 
+### Test jezelf
+
+<details>
+<summary>Waarom heeft de ontvanger bij USB flanken nodig?</summary>
+
+- [ ] Zonder flanken stijgt de spanning te hoog
+- [ ] Flanken leveren de voeding
+- [x] Er is geen klokdraad en op elke flank zet hij zijn klok gelijk
+
+Anders telt hij een bit te veel of te weinig.
+
+</details>
+
+<details>
+<summary>Wat doet de NRZI-codering bij een databit 0?</summary>
+
+- [ ] De lijn gaat naar SE0
+- [ ] De lijn blijft gelijk
+- [x] De lijn wisselt
+
+0 is wisselen, 1 is niet wisselen.
+
+</details>
+
+<details>
+<summary>Wat doet de NRZI-codering bij een databit 1?</summary>
+
+- [ ] De lijn wordt altijd J
+- [x] De lijn blijft in dezelfde toestand
+- [ ] De lijn wisselt van J naar K
+
+Alleen een 0 geeft een flank.
+
+</details>
+
+<details>
+<summary>Hoe rekent de ontvanger NRZI terug?</summary>
+
+- [ ] J is altijd 1 en K altijd 0
+- [x] Anders dan de vorige toestand is 0, gelijk is 1
+- [ ] Hij telt de spanning op
+
+Enkel de wissels tellen.
+
+</details>
+
+<details>
+<summary>Na hoeveel enen na elkaar voegt de zender een 0 in?</summary>
+
+- [x] Na zes
+- [ ] Na acht
+- [ ] Na drie
+
+Dat is bit stuffing.
+
+</details>
+
+<details>
+<summary>Waarom is bit stuffing nodig?</summary>
+
+- [x] Een lange reeks enen geeft anders geen enkele flank
+- [ ] Om fouten te herstellen
+- [ ] Om de data te versleutelen
+
+De extra 0 dwingt een flank af.
+
+</details>
+
+<details>
+<summary>Wat heet het als de ontvanger na zes enen geen wissel ziet?</summary>
+
+- [x] Een stuffingfout
+- [ ] Een reset
+- [ ] Een NAK
+
+De verwachte stuffbit ontbreekt.
+
+</details>
+
+<details>
+<summary>Welke data vormt het SYNC-patroon?</summary>
+
+- [x] 0000 0001
+- [ ] 1111 1110
+- [ ] 0101 0101
+
+Zeven wissels en dan een keer niet.
+
+</details>
+
+<details>
+<summary>Hoe eindigt een pakket bij Low en Full Speed?</summary>
+
+- [ ] Met acht bits zonder flank
+- [ ] Met een tweede SYNC
+- [x] Met SE0 gevolgd door J
+
+HighSpeed gebruikt daarvoor een bewuste stuffingfout.
+
+</details>
+
 ## 6. Endpoints, pakketten en frames
 
 ### Endpoints
@@ -477,6 +1002,24 @@ flowchart LR
     classDef srv fill:#dcfce7,stroke:#16a34a,color:#111
     classDef rad fill:#ffedd5,stroke:#ea580c,color:#111
 ```
+
+### Het endpointadres: nummer en richting in een byte
+
+In de *endpoint descriptor* (punt 8) staat van elk endpoint het adres, als **een byte** in hexadecimale vorm. Daarin zitten twee dingen:
+
+- **bit 7** (de hoogste): de richting. 1 is **IN**, 0 is **OUT**.
+- **bits 3 tot 0**: het nummer van het endpoint, van 0 tot 15.
+
+![Endpointadres 0x81 opgesplitst: bit 7 is de richting, bits 3 tot 0 het nummer](assets/usb-endpointadres.svg)
+
+| Byte | Binair | Bit 7 | Nummer | Endpoint |
+| --- | --- | --- | --- | --- |
+| `0x81` | 1000 0001 | 1 = IN | 1 | EP1 IN |
+| `0x01` | 0000 0001 | 0 = OUT | 1 | EP1 OUT |
+| `0x82` | 1000 0010 | 1 = IN | 2 | EP2 IN |
+| `0x02` | 0000 0010 | 0 = OUT | 2 | EP2 OUT |
+
+**Snelle truc:** begint het met **8**, dan is het IN; begint het met **0**, dan OUT. Het laatste cijfer is het nummer.
 
 ### Transfer, transactie, pakket
 
@@ -550,6 +1093,107 @@ flowchart LR
 - [ ] IN, en de muis verstuurt het token
 
 IN is vanuit de host bekeken: data komt binnen. Een token komt altijd van de host.
+
+</details>
+
+### Test jezelf
+
+<details>
+<summary>Wat is een endpoint?</summary>
+
+- [x] Een buffer in het apparaat
+- [ ] De laatste hub van de boom
+- [ ] De stekker aan het uiteinde van de kabel
+
+Zo houdt een apparaat soorten data uit elkaar.
+
+</details>
+
+<details>
+<summary>Vanuit wie bekijk je IN en OUT?</summary>
+
+- [ ] Vanuit het apparaat
+- [x] Vanuit de host
+- [ ] Vanuit de hub
+
+IN is naar de host toe.
+
+</details>
+
+<details>
+<summary>Welk endpoint heeft elk USB-apparaat?</summary>
+
+- [ ] EP2 OUT
+- [ ] EP1 IN
+- [x] EP0, in beide richtingen
+
+EP0 dient voor instellen en status.
+
+</details>
+
+<details>
+<summary>Welke richting geeft bit 7 gelijk aan 1 in een endpointadres?</summary>
+
+- [x] IN
+- [ ] OUT
+- [ ] Beide richtingen
+
+0x81 is dus EP1 IN.
+
+</details>
+
+<details>
+<summary>Welk endpoint is 0x82?</summary>
+
+- [x] EP2 IN
+- [ ] EP8 IN
+- [ ] EP2 OUT
+
+8 betekent IN, het laatste cijfer is het nummer.
+
+</details>
+
+<details>
+<summary>Welke soorten pakketten zijn token-pakketten?</summary>
+
+- [x] IN, OUT, SETUP en SOF
+- [ ] DATA0 en DATA1
+- [ ] ACK, NAK en STALL
+
+Het token komt altijd van de host.
+
+</details>
+
+<details>
+<summary>Wat betekent een NAK?</summary>
+
+- [ ] Het apparaat is losgekoppeld
+- [ ] Goed ontvangen
+- [x] Nu niet, probeer later opnieuw
+
+STALL is een fout of niet ondersteunde vraag.
+
+</details>
+
+<details>
+<summary>Wie stuurt de handshake?</summary>
+
+- [ ] Altijd de hub
+- [x] Wie de data ontving
+- [ ] Altijd de host
+
+Bij OUT is dat het apparaat, bij IN de host.
+
+</details>
+
+<details>
+<summary>Hoe lang duurt een microframe bij HighSpeed?</summary>
+
+- [ ] 1 ms
+- [x] 125 microseconden
+- [ ] 10 ms
+
+Er passen er 8 in 1 ms.
 
 </details>
 
@@ -653,6 +1297,107 @@ Het beeld moet op tijd aankomen. Een verloren stukje opnieuw sturen heeft geen z
 
 </details>
 
+### Test jezelf
+
+<details>
+<summary>Welk transfertype dient om een apparaat in te stellen?</summary>
+
+- [ ] Isochroon
+- [x] Control
+- [ ] Bulk
+
+Control loopt via EP0.
+
+</details>
+
+<details>
+<summary>Welk transfertype gebruikt een USB-stick?</summary>
+
+- [ ] Isochroon
+- [ ] Interrupt
+- [x] Bulk
+
+Veel data, betrouwbaar, zonder snelheidsgarantie.
+
+</details>
+
+<details>
+<summary>Welk transfertype gebruikt een toetsenbord?</summary>
+
+- [ ] Bulk
+- [ ] Isochroon
+- [x] Interrupt
+
+Kleine data die snel moet aankomen.
+
+</details>
+
+<details>
+<summary>Welk transfertype heeft geen handshake?</summary>
+
+- [x] Isochroon
+- [ ] Control
+- [ ] Bulk
+
+Een fout pakket wordt niet herhaald.
+
+</details>
+
+<details>
+<summary>Welke drie fasen heeft een control-transfer?</summary>
+
+- [ ] IN, OUT en SOF
+- [x] SETUP, DATA en STATUS
+- [ ] SYNC, DATA en EOP
+
+De DATA-fase is er niet altijd.
+
+</details>
+
+<details>
+<summary>Hoeveel bytes is het SETUP-datapakket?</summary>
+
+- [ ] 64
+- [ ] 18
+- [x] 8
+
+Daarin zitten onder andere bRequest en wLength.
+
+</details>
+
+<details>
+<summary>Waarvoor wisselen DATA0 en DATA1 af?</summary>
+
+- [x] Om een ontbrekend of dubbel pakket te merken
+- [ ] Om de snelheid te kiezen
+- [ ] Om de richting aan te geven
+
+De ontvanger weet welk van de twee hij verwacht.
+
+</details>
+
+<details>
+<summary>Kan een apparaat bij een interrupt-transfer de host onderbreken?</summary>
+
+- [ ] Ja, met een SETUP-token
+- [ ] Ja, via een extra draad
+- [x] Nee, de host vraagt regelmatig na
+
+Het interval staat in bInterval.
+
+</details>
+
+<details>
+<summary>Hoeveel IN-transacties zijn nodig voor 18 bytes met pakketten van 8 bytes?</summary>
+
+- [x] Drie
+- [ ] Twee
+- [ ] Achttien
+
+8 + 8 + 2.
+
+</details>
+
 ## 8. Descriptors: het apparaat beschrijft zichzelf
 
 **Waarom:** de host wil zonder jouw hulp weten wat er is ingestoken. Daarom bewaart elk apparaat een reeks **descriptors**: vaste tabellen met eigenschappen.
@@ -684,7 +1429,7 @@ flowchart TB
 **Twee rekenvoorbeelden**
 
 - `bMaxPower` telt in stappen van 2 mA. De waarde 50 betekent 100 mA.
-- `bEndpointAddress` 0x81: bit 7 is 1, dus IN. Het nummer is 1. Dat is **EP1 IN**.
+- `bEndpointAddress` 0x81 is **EP1 IN**: zie [het endpointadres](#het-endpointadres-nummer-en-richting-in-een-byte) in punt 6.
 
 ### Klassen
 
@@ -719,22 +1464,157 @@ Bit 7 is 0, dus OUT. De onderste bits geven nummer 2.
 
 </details>
 
+### Test jezelf
+
+<details>
+<summary>Wat zijn descriptors?</summary>
+
+- [x] Vaste tabellen waarmee een apparaat zichzelf beschrijft
+- [ ] De drivers op de pc
+- [ ] De draden in de kabel
+
+Zo weet de host wat er is ingestoken.
+
+</details>
+
+<details>
+<summary>In welke descriptor staan idVendor en idProduct?</summary>
+
+- [x] De device descriptor
+- [ ] De string descriptor
+- [ ] De endpoint descriptor
+
+Die heeft type 01h.
+
+</details>
+
+<details>
+<summary>In welke descriptor staat bMaxPower?</summary>
+
+- [ ] De device descriptor
+- [ ] De interface descriptor
+- [x] De configuration descriptor
+
+Het veld telt in stappen van 2 mA.
+
+</details>
+
+<details>
+<summary>Hoeveel configuraties zijn er tegelijk actief?</summary>
+
+- [ ] Twee
+- [ ] Zoveel als er interfaces zijn
+- [x] Een
+
+Binnen die configuratie kunnen meerdere interfaces samen werken.
+
+</details>
+
+<details>
+<summary>Welk endpoint heeft geen endpoint descriptor?</summary>
+
+- [ ] EP1
+- [ ] EP15
+- [x] EP0
+
+EP0 heeft elk apparaat sowieso.
+
+</details>
+
+<details>
+<summary>Wat bevat string descriptor 0?</summary>
+
+- [ ] Het serienummer
+- [x] De lijst met talen
+- [ ] De naam van de fabrikant
+
+String descriptors zijn niet verplicht.
+
+</details>
+
+<details>
+<summary>Wat is het voordeel van een apparaatklasse?</summary>
+
+- [ ] De kabel mag langer zijn
+- [ ] Het apparaat krijgt meer stroom
+- [x] Het besturingssysteem kan een standaarddriver gebruiken
+
+Een klasse is een afspraak voor een soort apparaat.
+
+</details>
+
+<details>
+<summary>Tot welke klasse behoort een joystick?</summary>
+
+- [ ] CDC
+- [x] HID
+- [ ] Geen enkele
+
+HID is Human Interface Device.
+
+</details>
+
+<details>
+<summary>Als wat verschijnt een CDC-apparaat op de pc?</summary>
+
+- [x] Als een virtuele COM-poort
+- [ ] Als een toetsenbord
+- [ ] Als een schijf
+
+CDC dient voor seriele communicatie.
+
+</details>
+
 ## 9. Plug-and-play: de enumeratie
 
-**Enumeratie** is alles wat gebeurt tussen insteken en gebruiken: het apparaat krijgt een adres en de host zoekt de juiste driver. Dat gebeurt op basis van de klasse, of van **VID** (*Vendor ID*, de fabrikant) en **PID** (*Product ID*, het product).
+**Waarom:** jij steekt alleen een stekker in, maar de host weet dan nog niets: niet welk apparaat het is, niet welke driver erbij hoort, en het apparaat heeft nog geen adres. **Enumeratie** is het vragenrondje dat dat oplost.
 
-<StappenSpeler reeks="usb-enumeratie" />
+Er zijn drie spelers. De **host** beslist alles, de **hub** bedient de poort (voeding, detectie, reset) en het **apparaat** antwoordt. Vier fasen:
+
+| Fase | Stappen | Wat de host te weten komt |
+| --- | --- | --- |
+| 1. Merken dat er iets is | 1 tot 3 | er zit iets op poort X |
+| 2. Snelheid en reset | 4 tot 7 | Low, Full of High Speed |
+| 3. Kennismaken | 8 tot 10 | pakketgrootte, adres, descriptors |
+| 4. In gebruik nemen | 11 en 12 | welke driver en configuratie |
+
+<EnumeratieSimulatie />
+
+Hetzelfde in een schema:
+
+```mermaid
+sequenceDiagram
+    participant H as Host
+    participant U as Hub
+    participant D as Apparaat
+    Note over U,D: 1. voeding, max. 100 mA
+    D->>U: 2. D+ of D- hoog
+    U->>H: 3. melding via interrupt endpoint
+    H->>U: Get Port Status
+    U->>H: 4. Low of Full Speed
+    H->>U: 5. Set Port Feature: reset
+    U->>D: SE0, minstens 10 ms
+    D->>U: 6. Chirp K (enkel High Speed)
+    U->>D: K J K J K J
+    H->>U: 7. reset voorbij?
+    H->>D: 8. Get Descriptor, 8 bytes (adres 0)
+    H->>D: 9. Set Address
+    H->>D: 10. Get Descriptor, alles
+    D->>H: descriptors
+    Note over H: 11. driver zoeken en laden
+    H->>D: 12. Set Configuration
+```
 
 Onderweg verandert de toestand van het apparaat:
 
-```mermaid
-flowchart LR
-    P["Powered<br/>max. 100 mA"]:::rad -->|reset| D["Default<br/>adres 0"]:::bad -->|Set Address| A["Address"]:::dev -->|Set Configuration| C["Configured"]:::srv
-    classDef dev fill:#dbeafe,stroke:#2563eb,color:#111
-    classDef srv fill:#dcfce7,stroke:#16a34a,color:#111
-    classDef rad fill:#ffedd5,stroke:#ea580c,color:#111
-    classDef bad fill:#fee2e2,stroke:#dc2626,color:#111
-```
+| Toestand | Vanaf | Adres | Maximale stroom |
+| --- | --- | --- | --- |
+| **Powered** | insteken | nog geen | 100 mA |
+| **Default** | na de reset | 0 | 100 mA |
+| **Address** | na Set Address | 1 tot 127 | 100 mA |
+| **Configured** | na Set Configuration | 1 tot 127 | wat in `bMaxPower` staat, max. 500 mA |
+
+**VID en PID** (*Vendor ID* en *Product ID*) zijn twee getallen uit de device descriptor. Een fabrikant koopt een VID bij de USB-IF en kiest zelf de PID's. Je ziet ze in Windows onder Apparaatbeheer, bijvoorbeeld `USB\VID_13FD&PID_1840`.
 
 > [!TIP]
 > **Waarom eerst maar 8 bytes opvragen?** De host weet nog niet hoe groot de pakketten van EP0 zijn. 8 bytes kan altijd, en het achtste byte is precies `bMaxPacketSize0`.
@@ -747,6 +1627,107 @@ flowchart LR
 - [ ] Het adres dat in de device descriptor staat
 
 Na een reset luistert elk apparaat op adres 0 tot de host met Set Address een eigen adres geeft.
+
+</details>
+
+### Test jezelf
+
+<details>
+<summary>Wat is enumeratie?</summary>
+
+- [ ] Het nummeren van de pinnen
+- [ ] Het verdelen van frames
+- [x] Het vragenrondje waarmee de host een nieuw apparaat leert kennen
+
+Daarna kent de host het apparaat en de driver.
+
+</details>
+
+<details>
+<summary>Wie merkt op dat er iets op een poort is aangesloten?</summary>
+
+- [x] De hub
+- [ ] Het apparaat stuurt zelf een bericht
+- [ ] De driver
+
+De hub bedient de poort: voeding, detectie en reset.
+
+</details>
+
+<details>
+<summary>Op welk moment wordt de snelheid van het apparaat duidelijk?</summary>
+
+- [x] In de fase van snelheid en reset
+- [ ] Na Set Configuration
+- [ ] Pas bij het laden van de driver
+
+Dat is de tweede fase.
+
+</details>
+
+<details>
+<summary>In welke toestand is een apparaat net na de reset?</summary>
+
+- [ ] Powered
+- [ ] Configured
+- [x] Default
+
+Het luistert dan op adres 0.
+
+</details>
+
+<details>
+<summary>Welke toestand volgt op Set Address?</summary>
+
+- [x] Address
+- [ ] Default
+- [ ] Configured
+
+Het apparaat krijgt een adres van 1 tot 127.
+
+</details>
+
+<details>
+<summary>Vanaf welke toestand mag een apparaat tot 500 mA trekken?</summary>
+
+- [x] Configured
+- [ ] Address
+- [ ] Powered
+
+Eerder is het maximum 100 mA.
+
+</details>
+
+<details>
+<summary>Waarom vraagt de host eerst maar 8 bytes van de device descriptor?</summary>
+
+- [ ] De rest is geheim
+- [x] Hij kent de pakketgrootte van EP0 nog niet
+- [ ] Meer past niet in de kabel
+
+Het achtste byte is bMaxPacketSize0.
+
+</details>
+
+<details>
+<summary>Wie kiest de PID van een apparaat?</summary>
+
+- [x] De fabrikant zelf
+- [ ] De host bij het insteken
+- [ ] De USB-IF
+
+De VID koopt de fabrikant bij de USB-IF.
+
+</details>
+
+<details>
+<summary>Met welk verzoek neemt de host een apparaat in gebruik, als laatste stap?</summary>
+
+- [ ] Set Address
+- [ ] Get Descriptor
+- [x] Set Configuration
+
+Daarna is het apparaat Configured.
 
 </details>
 

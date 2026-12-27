@@ -3,20 +3,6 @@ const HOST = 0;
 const DEVICE = 1;
 
 export const REEKSEN = {
-  'usb-enumeratie': {
-    titel: 'Klik door de enumeratie van een USB-apparaat',
-    partijen: ['Host en hub', 'Apparaat'],
-    stappen: [
-      [DEVICE, HOST, 'ingestoken', 'De hub geeft voeding (max. 100 mA) en ziet D+ of D- hoog worden.'],
-      [HOST, DEVICE, 'reset (min. 10 ms)', 'D+ en D- worden laag. Daarna luistert het apparaat op adres 0.'],
-      [DEVICE, HOST, 'Chirp K', 'Enkel als het apparaat HighSpeed ondersteunt. De hub antwoordt met KJKJKJ.'],
-      [HOST, DEVICE, 'Get Descriptor (8 bytes)', 'Zo leert de host de maximale pakketgrootte van EP0.'],
-      [HOST, DEVICE, 'Set Address', 'Het apparaat krijgt een uniek adres.'],
-      [HOST, DEVICE, 'Get Descriptor (alles)', 'Device, configuration, interface en endpoint descriptors.'],
-      [DEVICE, HOST, 'descriptors', 'Met klasse of VID en PID zoekt het besturingssysteem een driver.'],
-      [HOST, DEVICE, 'Set Configuration', 'Het apparaat is nu configured en klaar voor gebruik.'],
-    ],
-  },
   'ble-verbinding': {
     titel: 'Klik door een BLE-verbinding: van adverteren tot data',
     partijen: ['Smartphone (central)', 'Sensor (peripheral)'],
