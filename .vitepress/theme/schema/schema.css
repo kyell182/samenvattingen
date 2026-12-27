@@ -27,3 +27,6 @@
   font-weight: 600;
 }
 .schema-knoppen button:hover { border-color: var(--vp-c-brand-2); }
+
+/* Mermaid meet tekst met een lagere regelhoogte dan die van de pagina; zonder dit vallen regels buiten het blok. */
+.vp-doc .mermaid foreignObject p { margin: 0; line-height: 1.5; }
