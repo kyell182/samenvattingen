@@ -60,7 +60,7 @@ Addresses:  2a02:ec80:300:ed1a::1
 > het ipv4 en ipv6 adress 185.15.59.224/2a02:ec80:300:ed1a::1
 # Oefening 4
 
-1. Onderzoek de routes tussen jouw toestel en [www.github.com](www.github.com). Plaats ook een screenshot van de console.
+1. Onderzoek de routes tussen jouw toestel en [www.github.com](https://www.github.com). Plaats ook een screenshot van de console.
 > C:\WINDOWS\system32> tracert www.github.com
 
 Tracing route to github.com [140.82.121.3]

@@ -25,7 +25,7 @@ Als je klaar bent met een oefening, gelieve het woord Nee te vervangen door Ja.
 | Ja | **5: Tabel** | Makkelijk
 | Ja | **6: Formulier** | Medium
 
-## [Oefenreeks 3: CSS](Oefenreeks%202%20-%20CSS/README.md)
+## [Oefenreeks 3: CSS](Oefenreeks%203%20-%20CSS/README.md)
 
 | Voltooid? | Oefening | Moeilijkheid
 | :---: | --- | --- |
