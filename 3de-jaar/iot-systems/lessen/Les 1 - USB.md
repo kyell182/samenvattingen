@@ -1,6 +1,6 @@
 # Les 1: USB
 
-Deze les legt USB stap voor stap uit. Voor snel herhalen is er de [samenvatting van hoofdstuk 1](../Hoofdstuk%201%20-%20USB%20-%20samenvatting.md).
+Deze les legt USB stap voor stap uit. Voor snel herhalen is er de [samenvatting van hoofdstuk 1](../samenvattingen/Hoofdstuk%201%20-%20USB%20-%20samenvatting.md).
 
 Blauwe blokken met **Extra** staan niet in de slides.
 
@@ -1771,4 +1771,4 @@ Daarna is het apparaat Configured.
 | Welk type zonder handshake? | Isochroon. |
 | Volgorde descriptors? | Device, configuration, interface, endpoint. |
 
-Test jezelf verder met de [twaalf vragen in de samenvatting](../Hoofdstuk%201%20-%20USB%20-%20samenvatting.md) of in de oefenmodus van de site.
+Test jezelf verder met de [twaalf vragen in de samenvatting](../samenvattingen/Hoofdstuk%201%20-%20USB%20-%20samenvatting.md) of in de oefenmodus van de site.

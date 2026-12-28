@@ -1,6 +1,6 @@
 # Les 4: Socket, HTTP en HTML
 
-Deze les legt stap voor stap uit hoe een microcontroller met een browser praat. Voor snel herhalen is er de [samenvatting van hoofdstuk 4](../Hoofdstuk%204%20-%20Socket%20HTTP%20en%20HTML%20-%20samenvatting.md).
+Deze les legt stap voor stap uit hoe een microcontroller met een browser praat. Voor snel herhalen is er de [samenvatting van hoofdstuk 4](../samenvattingen/Hoofdstuk%204%20-%20Socket%20HTTP%20en%20HTML%20-%20samenvatting.md).
 
 Blauwe blokken met **Extra** staan niet in de slides.
 
@@ -189,6 +189,11 @@ De standaardmanier om sockets te programmeren is de **BSD-socket** API (Berkeley
 sock = socket(AF_INET, SOCK_STREAM, 0);   // IPv4, TCP, standaardprotocol
 addr.sin_port = htons(1001);
 ```
+
+| Regel | Wat doet het? |
+| --- | --- |
+| `socket(AF_INET, SOCK_STREAM, 0)` | maakt een socket en geeft een nummer terug waarmee je hem verder gebruikt. `AF_INET` is IPv4, `SOCK_STREAM` is TCP, `0` kiest het standaardprotocol. |
+| `addr.sin_port = htons(1001)` | zet poort 1001 in de adresstructuur, met de bytes in netwerkvolgorde. |
 
 > [!WARNING]
 > **Valkuil:** `htons()` (*host to network short*) draait de twee bytes van de poort om. Je microcontroller is **little endian**, het netwerk **big endian**. Vergeet je het, dan gebruik je een andere poort.
@@ -393,6 +398,11 @@ Testen: de laptop krijgt vast IP `192.168.0.1`, het bord `192.168.0.100`, poort 
 echo $'\x01\x01' > /dev/udp/192.168.0.100/1001
 ```
 
+| Deel | Wat doet het? |
+| --- | --- |
+| `echo $'\x01\x01'` | maakt twee bytes met waarde 1. Met `$'...'` wordt `\x01` als byte gelezen en niet als tekst. |
+| `> /dev/udp/192.168.0.100/1001` | stuurt die uitvoer als UDP-pakket naar dat IP-adres en die poort. Dit is een ingebouwde truc van bash, geen echt bestand. |
+
 Je kan ook de tool **LED Switch** van Keil gebruiken, of `System.Net.Sockets.UDPClient` in PowerShell.
 
 ### Test jezelf
@@ -522,6 +532,12 @@ Host: 192.168.137.5
 User-Agent: een browser
 ```
 
+| Regel | Wat doet het? |
+| --- | --- |
+| `GET /index.html HTTP/1.1` | soort verzoek (ophalen), welke pagina en welke versie van HTTP. |
+| `Host: 192.168.137.5` | naar welke server het verzoek gaat. |
+| `User-Agent: een browser` | welk programma het verzoek stuurt. |
+
 En het antwoord:
 
 ```http
@@ -531,6 +547,14 @@ Server: webserver van het bord
 
 <!DOCTYPE html> ...
 ```
+
+| Regel | Wat doet het? |
+| --- | --- |
+| `HTTP/1.1 200 OK` | versie en resultaatcode: gelukt. |
+| `Content-Length: 1234` | de body is 1234 bytes lang. |
+| `Server: webserver van het bord` | welke software antwoordt. |
+| `(lege regel)` | scheidt de headers van de body. |
+| `<!DOCTYPE html> ...` | de body: de pagina zelf. |
 
 | Deel van een verzoek | Deel van een antwoord |
 | --- | --- |
@@ -698,6 +722,23 @@ Een **element** is een openingstag, inhoud en een sluittag. Een **attribuut** is
 </html>
 ```
 
+| Regel | Wat doet het? |
+| --- | --- |
+| `<!DOCTYPE html>` | zegt dat dit HTML5 is. |
+| `<html> ... </html>` | omvat de hele pagina. |
+| `<head>` | informatie over de pagina, niet zichtbaar in het venster. |
+| `<meta charset="utf-8" />` | de tekens zijn in UTF-8, zodat accenten juist verschijnen. |
+| `<title>` | de naam in het tabblad. |
+| `<link rel="stylesheet" href="styles.css" />` | laadt de opmaak uit `styles.css`. |
+| `<script src="script.js" defer></script>` | laadt JavaScript; `defer` voert het pas uit als de pagina ingelezen is. |
+| `<body>` | alles wat je op de pagina ziet. |
+| `<h1>` | een grote titel. |
+| `<p class="nota">` | een alinea met klasse `nota`, die je in CSS kan opmaken. |
+| `<strong>` | belangrijke tekst, meestal vet. |
+| `<form action="/form" method="post">` | een formulier dat zijn gegevens met POST naar `/form` stuurt. |
+| `<input type="text" name="naam" />` | een tekstveld; de waarde wordt verstuurd onder de naam `naam`. |
+| `<button type="submit">` | de knop die het formulier verstuurt. |
+
 Bij een formulier zegt `action` **waarheen**, `method` **hoe**, en `name` van een veld is de naam waaronder de waarde verstuurd wordt.
 
 | Tag | Doel |
@@ -716,6 +757,11 @@ Speciale tekens schrijf je als `&lt;` (kleiner dan), `&gt;` (groter dan) en `&am
 h1 { color: red; font-size: 5em; }
 ```
 
+| Deel | Wat doet het? |
+| --- | --- |
+| `color: red` | de tekst van elke `h1` wordt rood. |
+| `font-size: 5em` | de letters worden vijf keer zo groot als die van het omliggende element. |
+
 Voor de stukken: `h1` is de **selector**, `color` een **eigenschap**, `red` de **waarde**.
 
 ### JavaScript en AJAX
@@ -727,6 +773,12 @@ fetch("button.cgi")
   .then((res) => res.text())
   .then((tekst) => console.log(tekst));
 ```
+
+| Regel | Wat doet het? |
+| --- | --- |
+| `fetch("button.cgi")` | vraagt `button.cgi` op zonder de pagina te herladen. |
+| `.then((res) => res.text())` | zodra het antwoord er is: lees de inhoud als tekst. |
+| `.then((tekst) => console.log(tekst));` | zodra de tekst er is: toon hem in de console (F12). |
 
 Ontwikkel in VS Code met **Live Preview**, en kijk in de browser met **F12** naar de console en het netwerkverkeer.
 
@@ -890,11 +942,25 @@ c z <input type=checkbox name=button disabled %s>
 .
 ```
 
+| Regel | Wat doet het? |
+| --- | --- |
+| `t <span>Blue button state</span>` | `t`: stuur deze HTML letterlijk door. |
+| `c z <input type=checkbox name=button disabled %s>` | `c`: roep C-code op met letter `z`. Die vult `%s` in en de regel wordt een uitgeschakeld vinkje. |
+| `.` | einde van het script. |
+
 ```c
 case 'z':   // de letter na c
   len = (uint32_t) sprintf(buf, &env[1], get_button() ? "checked" : "");
   break;
 ```
+
+| Deel | Wat doet het? |
+| --- | --- |
+| `case 'z':` | dit stuk hoort bij de regel `c z` uit het CGI-bestand. |
+| `sprintf(buf, &env[1], ...)` | `env` is de tekst van de regel vanaf de letter; `&env[1]` slaat de letter over. Het resultaat komt in `buf`. |
+| `get_button() ? "checked" : ""` | is de knop ingedrukt, vul dan `checked` in, anders niets. |
+| `len = (uint32_t) ...` | bewaart het aantal geschreven tekens, zodat de server weet hoeveel hij moet sturen. |
+| `break;` | klaar, verlaat de `switch`. |
 
 ```mermaid
 flowchart TB
@@ -926,6 +992,13 @@ if (res == "checked")
 else
   document.getElementById("checkboxButton").removeAttribute("checked");
 ```
+
+| Deel | Wat doet het? |
+| --- | --- |
+| `if (res == "checked")` | kijkt of het bord `checked` antwoordde. |
+| `setAttribute("checked", "")` | zet het vinkje op de pagina aan. |
+| `removeAttribute("checked")` | zet het vinkje uit. |
+| `getElementById("checkboxButton")` | zoekt op de pagina het element met die `id`. |
 
 ### Schrijven: leds aansturen
 
@@ -1094,4 +1167,4 @@ De regel met enkel een punt.
 | GET of POST? | Gegevens in de URL of in de body. |
 | CGI of JavaScript? | CGI draait op de server, JavaScript in de browser. |
 
-Test jezelf verder met de [tien vragen in de samenvatting](../Hoofdstuk%204%20-%20Socket%20HTTP%20en%20HTML%20-%20samenvatting.md) of in de oefenmodus van de site.
+Test jezelf verder met de [tien vragen in de samenvatting](../samenvattingen/Hoofdstuk%204%20-%20Socket%20HTTP%20en%20HTML%20-%20samenvatting.md) of in de oefenmodus van de site.
