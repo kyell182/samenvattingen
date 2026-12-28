@@ -1,6 +1,6 @@
-# Samenvattingen ICT & Elektronica
+# Samenvattingen ICT en netwerken
 
-Studiemateriaal uit mijn opleiding Elektronica-ICT aan VIVES: samenvattingen, cheatsheets, labo-verslagen en uitgewerkte opdrachten, geordend per jaar en per vak.
+Studiemateriaal uit mijn opleiding ICT, richting netwerken, aan VIVES: samenvattingen, cheatsheets, labo-verslagen en uitgewerkte opdrachten, geordend per jaar en per vak.
 
 ## Overzicht
 
@@ -37,6 +37,7 @@ Studiemateriaal uit mijn opleiding Elektronica-ICT aan VIVES: samenvattingen, ch
 | :------------------------------------------------------------- | :-------------- |
 | [AI operations](3de-jaar/ai-operations/AI-Operations-samenvatting.md)                     | Werken met AI-agents: harness, context, skills, deployen en testen |
 | [IoT Systems](3de-jaar/iot-systems/)                            | USB, Bluetooth, LoRaWAN, sockets en HTTP |
+| [Enterprise Networking](3de-jaar/enterprise-networking/)        | Netwerkontwerp, zones, VPN, reverse proxies en identiteit |
 
 ## Structuur
 
