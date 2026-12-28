@@ -1,6 +1,6 @@
 # Les 7: VPN security en NAT traversal
 
-Waarom is een VPN veilig op een netwerk dat je niet vertrouwt, en welke weg volgen de pakketten echt? Deze les is in eigen woorden geschreven bij de theorie van hoofdstuk 7 uit de [cursus Enterprise Networking van Mathieu Leroy](https://github.com/MathieuLeroy2/EnterpriseNetworking-Student/tree/main/Ch7). De workshops en opdrachten staan daar, niet hier.
+Waarom is een VPN veilig op een netwerk dat je niet vertrouwt, en welke weg volgen de pakketten echt? Deze les is in eigen woorden geschreven bij de theorie van hoofdstuk 7 uit de [cursus Enterprise Networking van Mathieu Leroy](https://github.com/MathieuLeroy2/EnterpriseNetworking-Student/tree/main/Ch7). De workshops en opdrachten staan daar, niet hier. Voor snel herhalen is er de [samenvatting van hoofdstuk 7](../samenvattingen/Hoofdstuk%207%20-%20VPN%20security%20en%20NAT%20traversal%20-%20samenvatting.md).
 
 > [!NOTE]
 > Blauwe blokken met **Extra** staan niet in de cursus. Het voorbeeldbedrijf **Vandaele Logistiek** en zijn adressen zijn verzonnen voor deze les.
@@ -24,27 +24,39 @@ flowchart TD
 
 ## 1. Wat betekent "beveiligd"?
 
-| Eigenschap | Vraag |
-| --- | --- |
-| **vertrouwelijkheid** (encryptie) | kan iemand de inhoud lezen? |
-| **integriteit** | kan iemand ongemerkt iets wijzigen? |
-| **authenticatie** | spreek ik met de juiste peer? |
-| **autorisatie** | mag die peer deze dienst gebruiken? |
-| **replaybescherming** | kan een oud pakket opnieuw effect hebben? |
-| **forward secrecy** | blijft oud verkeer veilig als later een sleutel lekt? |
+Een **VPN** (Virtual Private Network) is een versleutelde verbinding over een netwerk dat niet van jou is, bijvoorbeeld het internet. De twee uiteinden van die verbinding heten **peers**: je laptop en de server waarmee hij praat. De versleutelde verbinding zelf noem je de **tunnel**: je gewone pakket wordt ingepakt in een ander pakket, en onderweg ziet men alleen de buitenkant.
 
-De ene eigenschap vervangt de andere niet. Een tunnel kan perfect versleuteld zijn en toch iedereen overal binnenlaten.
+Zegt iemand "de VPN is beveiligd", vraag dan: beveiligd **waartegen**? Er zitten zes verschillende eigenschappen achter dat ene woord.
 
-Bij authenticatie heeft elk toestel een **private key** (geheim, blijft op het toestel) en een **public key** (mag gedeeld worden). Een peer toont zijn private key niet: hij **bewijst** dat hij ze heeft.
+| Eigenschap | Vraag | Hoe het werkt |
+| --- | --- | --- |
+| **vertrouwelijkheid** (door encryptie) | kan iemand de inhoud lezen? | de inhoud wordt met een sleutel onleesbaar gemaakt |
+| **integriteit** | kan iemand ongemerkt iets wijzigen? | elk pakket krijgt een controlewaarde; klopt die niet, dan wordt het pakket weggegooid |
+| **authenticatie** | spreek ik met de juiste peer? | de peer bewijst dat hij de juiste sleutel heeft |
+| **autorisatie** | mag die peer deze dienst gebruiken? | regels (policy) zeggen wie naar welke poort mag |
+| **replaybescherming** | kan een oud pakket opnieuw effect hebben? | pakketten zijn genummerd; een nummer dat al geweest is, wordt geweigerd |
+| **forward secrecy** | blijft oud verkeer veilig als later een sleutel lekt? | de sleutels voor het verkeer worden regelmatig vervangen en daarna gewist |
 
-Een VPN maakt ook niets anders betrouwbaar:
+**Replay** betekent letterlijk "opnieuw afspelen". Stel dat een aanvaller een versleuteld pakket opneemt met daarin een opdracht. Lezen kan hij het niet, maar zonder bescherming zou hij het later nog eens kunnen versturen. **Forward secrecy** gaat over de toekomst: iemand bewaart vandaag al je versleutelde verkeer en steelt volgend jaar je sleutel. Omdat de tijdelijke sleutels van toen niet meer bestaan en niet uit die gestolen sleutel te berekenen zijn, blijft het oude verkeer onleesbaar.
+
+### Twee sleutels
+
+Voor authenticatie heeft elk toestel een sleutelpaar. De **private key** is geheim en blijft op het toestel. De **public key** hoort er wiskundig bij en mag iedereen kennen; aan de hand daarvan herkent de andere kant je. Een peer stuurt zijn private key nooit op: hij doet een berekening die alleen met die private key kan, en de ander controleert het resultaat met de public key. Zo is de identiteit **bewezen** zonder het geheim te verraden.
+
+### Authenticatie is niet hetzelfde als autorisatie
+
+Eerst wordt vastgesteld **wie** je bent, daarna **wat** je mag. Stel dat de policy zegt `*:*`: van eender welke bron naar eender welke bestemming en poort. De tunnel is dan even sterk versleuteld als voordien, maar elke aangemelde laptop kan bij de databank en het beheerscherm. Het probleem is dan autorisatie, niet encryptie.
+
+### Wat een VPN niet oplost
+
+Een VPN is een van de beveiligingslagen: ze zorgt voor veilige communicatie over een onvertrouwd netwerk, meer niet. Malware op je laptop zit aan het **eindpunt**, dus vóór de versleuteling, en rijdt gewoon mee door de tunnel.
 
 | Probleem | Wat je erbij nodig hebt |
 | --- | --- |
-| besmette laptop | patching, EDR, isolatie |
-| gestolen account | MFA |
-| te brede policy | least privilege en negatieve tests |
-| lekke webtoepassing | patching en hardening |
+| besmette laptop | patching (updates), **EDR** (Endpoint Detection and Response: software die verdacht gedrag op het toestel opmerkt), isolatie |
+| gestolen account | **MFA** (multi-factor authenticatie: naast je wachtwoord nog een tweede bewijs) |
+| te brede policy | **least privilege** (alleen de nodige rechten) en negatieve tests (controleren dat wat niet mag, ook echt niet lukt) |
+| lekke webtoepassing | patching en hardening (overbodige functies uitzetten en veilig instellen) |
 
 ### Test jezelf
 
@@ -160,6 +172,18 @@ Het is een van de lagen.
 
 ## 2. Het onveilige netwerk
 
+Zit je op de wifi van een hotel, station of café, dan weet je niet wie dat netwerk beheert, wie er nog op zit en wat er gelogd wordt. Een goede VPN lost dat niet op door het netwerk te vertrouwen, maar door ervan uit te gaan dat het **onbetrouwbaar** is: wie onderweg zit, mag je pakketten zien, vertragen of weggooien, maar niet lezen of ongemerkt aanpassen.
+
+Iemand die tussen jou en de andere kant zit, heet een **man-in-the-middle** (MITM). Dat kan de beheerder van het netwerk zijn of een aanvaller die zich ertussen heeft gewrongen.
+
+### De belangrijkste aanvallen
+
+- **Meeluisteren**: wifi is radio, iedereen in de buurt kan de signalen opvangen. Door de encryptie ziet de luisteraar alleen onleesbare pakketten. Wel zichtbaar blijft de **metadata**: gegevens over het verkeer, zoals de adressen, het tijdstip en de hoeveelheid (het volume). Je SSH-commando's en HTTP-paden zitten binnenin en ziet hij niet.
+- **Evil twin**: de aanvaller zet een eigen toegangspunt op met een vertrouwde naam, bijvoorbeeld `Hotel-Gast`, en hoopt dat je daarmee verbindt. Je verkeer loopt dan via hem. De VPN-peers controleren elkaars sleutel, dus hij kan zich niet als je server voordoen.
+- **DNS-manipulatie**: **DNS** (Domain Name System) vertaalt namen naar IP-adressen. Een malafide netwerk kan een fout adres teruggeven. Met **Split DNS** gaan vragen over interne namen niet naar de lokale DNS-server van dat netwerk, maar door de tunnel naar de DNS-server van het bedrijf.
+- **ARP spoofing**: **ARP** (Address Resolution Protocol) koppelt op een LAN een IP-adres aan een MAC-adres. Een aanvaller liegt dat zijn MAC-adres dat van de gateway is, zodat jouw frames bij hem aankomen. Hij kan ze weggooien of vertragen, maar de inhoud van de tunnel niet lezen.
+- **Captive portal**: de aanmeld- of voorwaardenpagina die je bij hotelwifi eerst te zien krijgt. Dit is op zich geen aanval, maar zolang je daar niet door bent, komt de VPN niet naar buiten. Wat je op die pagina invult, gaat niet door de tunnel.
+
 | Aanval | Wat de VPN doet | Wat overblijft |
 | --- | --- | --- |
 | meeluisteren op wifi | inhoud is versleuteld | adressen, tijdstip, volume |
@@ -167,7 +191,19 @@ Het is een van de lagen.
 | DNS-manipulatie | Split DNS houdt interne vragen binnen | vragen buiten de VPN |
 | ARP spoofing | lezen en wijzigen lukt niet | pakketten droppen kan nog |
 
-Een **man-in-the-middle** kan dus zien dát er verkeer is en het blokkeren, maar niet lezen, wijzigen of zich voordoen als peer. Vraag bij elk scenario apart: wat kan de aanvaller **lezen, afleiden, wijzigen en blokkeren**?
+### Vier vragen per aanval
+
+"Is dit veilig?" is te vaag. Vraag bij elk scenario apart: wat kan de aanvaller **lezen, afleiden, wijzigen en blokkeren**?
+
+| Man-in-the-middle wil | Lukt dat? | Waarom |
+| --- | --- | --- |
+| de inhoud lezen | nee | hij heeft de sessiesleutels niet |
+| iets afleiden | ja | metadata is zichtbaar |
+| ongemerkt wijzigen | nee | de integriteitscontrole faalt en het pakket wordt verworpen |
+| zich als peer voordoen | niet zonder de private key | authenticatie steunt op sleutels, niet op DNS of ARP |
+| blokkeren | ja | hij zit op het pad en kan alles weggooien |
+
+Een VPN garandeert dus geen **beschikbaarheid**: verstoren kan altijd.
 
 ### Test jezelf
 
@@ -283,11 +319,11 @@ De inhoud blijft versleuteld.
 
 ## 3. WireGuard, data plane en control plane
 
-Tailscale vervoert de pakketten met **WireGuard**: klein, modern, over UDP.
+**Tailscale** is de VPN-dienst die de cursus gebruikt. Al je toestellen die bij dezelfde Tailscale-omgeving horen, vormen samen een **tailnet**. Voor het eigenlijke vervoer van de pakketten gebruikt Tailscale **WireGuard**: een klein en modern VPN-protocol dat over **UDP** werkt (UDP, User Datagram Protocol, verstuurt losse pakketjes zonder eerst een verbinding op te zetten).
 
 ### Cryptokey routing
 
-Een gewone route zegt "dit subnet via die router". WireGuard koppelt het aan een sleutel:
+Een gewone route zegt "dit subnet bereik je via die router". WireGuard koppelt het aan een **sleutel**:
 
 ```text
 172.16.40.0/24 via peer met public key ABC...
@@ -295,11 +331,17 @@ Een gewone route zegt "dit subnet via die router". WireGuard koppelt het aan een
 
 | Regel | Wat doet het? |
 | --- | --- |
-| `172.16.40.0/24 via peer ...` | verkeer voor dat subnet gaat naar, en mag alleen komen van, de peer met die sleutel |
+| `172.16.40.0/24 via peer ...` | verkeer voor dat subnet wordt versleuteld voor de peer met die sleutel; en uit die tunnel worden alleen pakketten met een bronadres uit dat subnet aanvaard |
 
-Na een **handshake** hebben beide kanten **sessiesleutels**, die regelmatig vernieuwd worden.
+Dat heet **cryptokey routing**: toegelaten adressen en identiteit (de sleutel) horen samen. Stuurt een andere peer een pakket met een bronadres uit `172.16.40.0/24`, dan wordt het geweigerd.
 
-WireGuard beschermt de tunnel. Wie de gebruiker is, welke ACL's gelden en welke routes goedgekeurd zijn, regelt de beheerlaag.
+### Handshake en sessiesleutels
+
+Voor er data gaat, doen de peers een **handshake**: een korte uitwisseling waarin ze elkaars identiteit controleren en samen **sessiesleutels** berekenen. Een sessiesleutel is een tijdelijke sleutel waarmee de datapakketten versleuteld worden. Ze wordt om de paar minuten vernieuwd, en dat geeft de forward secrecy uit deel 1.
+
+### Wat WireGuard niet weet
+
+WireGuard beschermt alleen de tunnel. Van welke medewerker een laptop is, wie naar welke dienst mag en welke routes goedgekeurd zijn, weet het niet. Dat regelt de **beheerlaag** erboven. Een **ACL** (Access Control List) is zo'n lijst met regels over wie waarheen mag.
 
 ### Twee vlakken
 
@@ -309,7 +351,15 @@ WireGuard beschermt de tunnel. Wie de gebruiker is, welke ACL's gelden en welke 
 | bij Tailscale | WireGuard tussen de toestellen | de centrale coördinatiedienst |
 | ziet inhoud | ja, op de eindpunten | niet nodig |
 
-Valt de control plane even weg, dan blijven bestaande verbindingen meestal werken; nieuwe aanmeldingen en policywijzigingen niet.
+Vergelijk het met een telefooncentrale die je alleen het nummer van de ander geeft: daarna praten jullie rechtstreeks. De **control plane** vertelt elk toestel welke andere toestellen bestaan, wat hun public key is en wat mag. De **data plane** is de weg van de echte pakketten. Versleutelen en ontsleutelen gebeurt op de **eindtoestellen** zelf, want alleen daar zitten de private keys. De control plane en de provider kunnen dus niet meelezen.
+
+### Als de control plane wegvalt
+
+Toestellen bewaren de laatst ontvangen sleutels en regels (ze zitten in de **cache**). Bestaande verbindingen blijven daardoor meestal werken. Nieuwe toestellen aanmelden of de policy wijzigen lukt niet, omdat daarvoor de centrale dienst nodig is.
+
+### Online is niet "het werkt"
+
+Staat een peer als online in de lijst, dan weet je alleen dat de control plane hem ziet. De policy kan de poort nog blokkeren, of de webserver draait niet. Controleer in volgorde: kent de control plane het toestel, is er een datapad, laat de policy de poort toe, en luistert de dienst.
 
 ### Test jezelf
 
@@ -427,19 +477,19 @@ Daar zit de sleutel.
 
 ### Waarom UDP?
 
-Zet je TCP in een TCP-tunnel, dan proberen **twee lagen** tegelijk verlies te herstellen. Dat geeft haperingen. UDP laat het herstel aan de toepassing over.
+**TCP** (Transmission Control Protocol) zorgt zelf voor betrouwbaarheid: gaat een pakket verloren, dan wacht het en stuurt het opnieuw. **UDP** doet dat niet. Stop je een TCP-verbinding (bijvoorbeeld een download) in een tunnel die zelf ook TCP gebruikt, dan proberen **twee lagen** tegelijk hetzelfde verlies te herstellen. Beide wachten en sturen opnieuw, met haperingen tot gevolg ("TCP in TCP"). Een UDP-tunnel laat het herstel aan de binnenste verbinding over.
 
-Nadeel: sommige netwerken blokkeren uitgaand UDP.
+Nadeel: sommige gast-, hotel- en bedrijfsnetwerken blokkeren uitgaand UDP. Dan is een omweg (een fallback) nodig.
 
 | Uitgaand | Waarvoor |
 | --- | --- |
-| UDP (bron standaard 41641) | directe paden |
-| UDP naar 3478 | STUN |
-| TCP naar 443 | control plane en DERP |
+| UDP (bron standaard 41641) | directe paden naar andere peers |
+| UDP naar 3478 | STUN: je publieke adres ontdekken (zie deel 5) |
+| TCP naar 443 | control plane en DERP (de relay van Tailscale, zie deel 6) |
 
-### NAT mapping
+### NAT en PAT
 
-Thuis delen toestellen een publiek adres via **PAT**. De router onthoudt tijdelijk de vertaling:
+Thuis en op kantoor gebruiken toestellen **privéadressen** (zoals `192.168.x.x`) die op het internet niet bestaan. De router heeft een publiek adres en vertaalt. Dat is **NAT** (Network Address Translation). Delen veel toestellen samen **een** publiek adres, dan houdt de router ze uit elkaar met poortnummers: **PAT** (Port Address Translation). De tijdelijke regel die de router daarvoor onthoudt, heet een **NAT mapping**:
 
 ```text
 192.168.1.50:41641  ->  203.0.113.20:45123
@@ -450,18 +500,24 @@ Thuis delen toestellen een publiek adres via **PAT**. De router onthoudt tijdeli
 | links | het adres en de poort van de laptop in het thuisnet |
 | rechts | wat de buitenwereld ziet; antwoorden daarnaartoe gaan terug naar de laptop |
 
-De mapping ontstaat door **uitgaand** verkeer en verdwijnt na een tijd stilte. Daarom sturen VPN's **keepalives**. Sommige NAT's kiezen per bestemming een andere publieke poort (*hard NAT*); dat maakt een direct pad veel moeilijker.
+De mapping ontstaat doordat de laptop **zelf eerst iets naar buiten stuurt**. Blijft het een tijdje stil (bij UDP soms al na een halve minuut), dan wist de router ze. Daarom stuurt een VPN **keepalives**: kleine pakketjes die alleen dienen om de mapping levend te houden.
+
+Sommige routers kiezen voor elke bestemming een **andere** publieke poort. Dat heet een **hard NAT** (of symmetric NAT). Stel: naar server A wordt het poort 45123, naar peer B poort 53784. De poort die je via A ontdekte, klopt dan niet voor B, en een rechtstreekse verbinding wordt veel moeilijker.
 
 ### Stateful firewall
 
-Uitgaand mag, antwoorden mogen terug, ongevraagd inkomend niet.
+Een **firewall** beslist welk verkeer door mag. **Stateful** betekent dat hij bijhoudt welke verbindingen lopen (de "state"). Uitgaand verkeer mag, het bijbehorende antwoord mag terug, maar verkeer dat van buiten komt zonder dat iemand erom vroeg, wordt geblokkeerd.
+
+NAT en firewall zitten vaak in hetzelfde kastje, maar doen iets anders. Vier beslissingen die je uit elkaar moet houden:
 
 | Mechanisme | Beslist |
 | --- | --- |
-| routing | waarheen |
+| routing | waarheen het pakket gaat |
 | NAT | hoe adres en poort vertaald worden |
 | firewall | of het door mag |
 | VPN-policy | of deze identiteit de dienst mag gebruiken |
+
+Een pakket kan dus correct gerouteerd en vertaald zijn en toch door de firewall of de policy geweigerd worden.
 
 ### Test jezelf
 
@@ -577,15 +633,20 @@ Gewoon bij thuisrouters.
 
 ## 5. NAT traversal
 
-Twee laptops zitten allebei achter NAT. Hun privéadressen zijn over internet onbruikbaar en geen van beide heeft een open poort.
+Twee laptops zitten elk thuis achter een eigen NAT-router en firewall. Ze kennen elkaars privéadres niet of kunnen er niets mee, want privéadressen zijn over internet onbereikbaar. En geen van beide routers laat ongevraagd verkeer binnen. **NAT traversal** ("door de NAT heen geraken") is de verzameling trucs waarmee ze toch een rechtstreeks pad vinden, zonder NAT uit te zetten.
 
 ![Twee laptops achter NAT: rechtstreeks over UDP of via een DERP relay](assets/vpn-nat.svg)
 
-### Stap 1: je eigen publieke adres ontdekken
+### Stap 1: kandidaten verzamelen
 
-Met **STUN** vraagt een client aan een server op internet: "van welk adres en welke poort zie jij mijn pakket komen?" STUN vervoert geen gegevens en opent niets.
+Elk toestel verzamelt **endpoints**: combinaties van adres en poort waarop het misschien bereikbaar is.
+
+- Het **lokale endpoint**, zoals `192.168.1.50:41641`. Dat is nuttig als de andere peer op hetzelfde LAN zit: dan is geen omweg via het internet nodig.
+- Het **publieke endpoint**, zoals `203.0.113.20:45123`. Dat kent de laptop zelf niet, want de vertaling gebeurt in de router. Daarvoor dient **STUN** (Session Traversal Utilities for NAT): de client stuurt een pakketje naar een server op internet en die antwoordt "ik zag je komen van dit adres en deze poort". STUN vervoert geen gegevens en opent niets; het is alleen een waarneming.
 
 ### Stap 2: hole punching
+
+De toestellen wisselen hun kandidaten uit via de control plane. Daarna sturen ze **beide** UDP-pakketten naar elkaar, ongeveer tegelijk.
 
 ```mermaid
 sequenceDiagram
@@ -602,19 +663,25 @@ sequenceDiagram
     A->>B: WireGuard rechtstreeks
 ```
 
-Omdat beide kanten eerst zelf iets sturen, lijkt het antwoord van de ander toegelaten verkeer.
+Waarom moeten beide eerst zelf sturen? Het eerste pakket van A wordt bij B nog tegengehouden, maar A's eigen router heeft nu onthouden: "A praat met B, antwoorden van B mogen binnen". Als B hetzelfde doet, ontstaat die toestand aan de andere kant ook. Elk pakket van de ander lijkt vanaf dan een antwoord. Er is als het ware een gaatje geprikt in beide firewalls.
+
+Het datapad loopt daarna van A naar B. De control plane hielp alleen adressen uitwisselen en zit er niet tussen.
 
 ### Waarom het soms niet lukt
 
 | Oorzaak | Effect |
 | --- | --- |
-| symmetric (hard) NAT | ontdekte poort is voor de peer niet bruikbaar |
-| UDP geblokkeerd | geen direct pad mogelijk |
-| **CGNAT** (NAT bij de provider) | je kan die NAT niet instellen |
-| dubbele NAT | port mapping bereikt alleen de eerste |
-| korte UDP-timeout | mapping verdwijnt snel |
+| symmetric (hard) NAT | de via STUN ontdekte poort is voor de peer niet bruikbaar |
+| UDP geblokkeerd | geen direct pad mogelijk, want WireGuard gebruikt UDP; een relay is nodig |
+| **CGNAT** (Carrier-Grade NAT: de provider doet zelf nog eens NAT, typisch op mobiele netwerken) | je kan die NAT niet instellen |
+| dubbele NAT (twee routers na elkaar) | een poort openzetten op de ene helpt niet voor de andere |
+| korte UDP-timeout | de mapping verdwijnt snel |
 
-Een direct pad bewijst alleen dat er **nu** een weg is voor **dit paar**.
+### Wat bewijst een direct pad?
+
+Alleen dat er **nu** een weg is voor **dit paar** toestellen. Het betekent niet dat een van de twee voor iedereen publiek bereikbaar is, en op een ander netwerk kan het resultaat anders zijn.
+
+De opbouw kost even tijd. Zie je bij de eerste meting nog een omweg via een relay, besluit dan nog niets en meet verder.
 
 ### Test jezelf
 
@@ -730,15 +797,23 @@ De opbouw vraagt tijd.
 
 ## 6. DERP en relays
 
-**DERP** (*Designated Encrypted Relay for Packets*) stuurt versleutelde pakketten door. Het ontsleutelt niets.
+Lukt een rechtstreekse verbinding niet (of nog niet), dan moet er een tussenstation zijn dat beide kanten wel kunnen bereiken. Zo'n doorgeefluik heet een **relay**. Beide peers verbinden er zelf **uitgaand** naartoe, en dat laten NAT en firewalls toe.
+
+**DERP** (Designated Encrypted Relay for Packets) is de relay van Tailscale: servers op verschillende plaatsen in de wereld (regio's). Ze werken over TCP-poort 443, dezelfde poort als HTTPS, die bijna overal openstaat. Ook als UDP geblokkeerd is, kom je er dus door.
+
+DERP **ontsleutelt niets**. De pakketten zijn al door WireGuard versleuteld op je eigen toestel en worden pas op het andere toestel weer geopend. De relay heeft de sleutels niet en schuift alleen dozen door.
 
 | Type | Weg | Snelheid |
 | --- | --- | --- |
-| **direct** | toestel naar toestel | het beste |
-| **peer relay** | via een ander toestel in de tailnet | meestal goed |
-| **DERP** | via een relayserver | meestal trager |
+| **direct** | toestel naar toestel over UDP | het beste: kortste weg, laagste vertraging |
+| **peer relay** | via een ander toestel in je eigen tailnet dat daarvoor is ingesteld | meestal goed, vaak dichterbij dan DERP |
+| **DERP** | via een relayserver van Tailscale | meestal trager |
 
-Een nieuwe verbinding **start via DERP** en zoekt intussen iets beters:
+Voorbeeld: twee laptops in Vlaanderen met een relay in een ver land sturen elk pakket heen en weer over een veel langere weg dan nodig. Dat is een **omweg**, en die voel je als vertraging.
+
+### Hoe een pad gekozen wordt
+
+Een nieuwe verbinding **start via DERP**, zodat je meteen kan werken. Ondertussen probeert Tailscale NAT traversal. Lukt dat, dan schakelt het verkeer vanzelf over.
 
 ```mermaid
 flowchart TD
@@ -749,6 +824,10 @@ flowchart TD
     E -->|nee| G[DERP blijft]
 ```
 
+Eerst DERP en daarna direct is dus **normaal**. Pas als het verkeer blijvend via een relay loopt, is er iets te onderzoeken. Een direct pad kan later ook terugvallen op een relay, bijvoorbeeld als je van netwerk wisselt.
+
+### Meten
+
 ```text
 tailscale ping vdl-web-01
 tailscale status
@@ -757,11 +836,15 @@ tailscale netcheck
 
 | Regel | Wat doet het? |
 | --- | --- |
-| `tailscale ping vdl-web-01` | pingt herhaaldelijk; je ziet eerst `via DERP(...)` en later eventueel `via ip:poort` |
-| `tailscale status` | toont per peer `direct`, `relay <regio>` of `peer-relay` |
-| `tailscale netcheck` | toont of UDP werkt, hoe de NAT zich gedraagt en welke relays dichtbij zijn |
+| `tailscale ping vdl-web-01` | stuurt testberichten naar die peer en toont weg en tijd; je ziet eerst `via DERP(...)` en later eventueel `via ip:poort` (dat is direct) |
+| `tailscale status` | toont alle peers, en per actieve peer `direct`, `relay <regio>` of `peer-relay` |
+| `tailscale netcheck` | onderzoekt je eigen netwerk: werkt UDP, hoe gedraagt de NAT zich, welke relays zijn dichtbij |
 
-Eerst DERP en daarna direct is **normaal**. Noteer bij een meting altijd tijdstip, bronnetwerk, doel en type verbinding.
+Een `pong` is het antwoord op zo'n ping. Doe er meerdere, en noteer bij een meting altijd tijdstip, bronnetwerk, doel en type verbinding; anders kan je twee metingen niet vergelijken. `netcheck` is een momentopname van jouw kant alleen en zegt niet of het met een bepaalde peer direct zal lukken.
+
+### Relay is niet onveilig
+
+De inhoud blijft versleuteld. Een relay is vooral **trager**, en de beheerder ervan ziet metadata: wie verbonden is en hoeveel er passeert. Blokkeer daarom nooit de relays "om direct verkeer te forceren": als direct niet lukt, is er dan niets meer. Wil je direct verkeer, laat dan uitgaand UDP toe en meet opnieuw.
 
 ### Test jezelf
 
@@ -877,27 +960,39 @@ Dan kan alles breken.
 
 ## 7. Wie ziet wat?
 
+Een **observator** is iedereen die iets van je verkeer kan waarnemen. Wat hij ziet, hangt af van **waar** hij staat: voor de versleuteling, onderweg, of na de ontsleuteling.
+
+Twee routes komen vaak terug. Een **subnet router** is een toestel in de tailnet dat ook een gewoon intern netwerk bereikbaar maakt, voor apparaten die zelf geen Tailscale hebben. Een **exit node** is een toestel waarlangs **al** je internetverkeer naar buiten gaat.
+
 | Observator | Ziet wel | Ziet niet |
 | --- | --- | --- |
 | wifi of LAN | je toestel, buitenste bestemmingen, volume, lokale DNS | wat in de tunnel zit |
 | bedrijfsfirewall | gebruiker of toestel, geblokkeerde en toegelaten stromen | de inhoud |
-| provider | publieke adressen, tijdstip, volume | interne adressen en bestanden |
+| provider (**ISP**, Internet Service Provider) | publieke adressen, tijdstip, volume | interne adressen en bestanden |
 | beheerder van de VPN | toestellen, gebruikers, tags, policy, routes, logs | niet vanzelf de inhoud |
 | relay | wie verbonden is, volume | de inhoud |
 | subnet router | interne bestemming en poort | HTTPS-inhoud |
-| exit node | internetbestemmingen, mogelijk DNS | HTTPS-inhoud |
+| exit node | internetbestemmingen, volume, mogelijk DNS | HTTPS-inhoud |
 | eindpunt zelf | alles, na ontsleuteling | |
 
-Encryptie haalt zichtbaarheid niet weg, ze **verdeelt** ze anders. En uit metadata kan je veel afleiden: veel upload naar een vaste peer is waarschijnlijk een back-up.
+Een **tag** is een label dat je in Tailscale aan een toestel geeft (bijvoorbeeld `server`) om regels op te baseren. **HTTPS** is webverkeer met een eigen versleuteling bovenop, dus ook na de tunnel blijft de inhoud daarvan dicht.
+
+Encryptie haalt zichtbaarheid niet weg, ze **verdeelt** ze anders. En uit metadata kan je veel afleiden: elke nacht een grote upload naar dezelfde peer is waarschijnlijk een back-up.
 
 ### Capture als bewijs
 
+Een **packet capture** is een opname van pakketten, bijvoorbeeld met Wireshark. Het resultaat hangt af van de **interface** (netwerkaansluiting) waarop je meet. Tailscale maakt op je toestel een virtuele netwerkkaart aan.
+
 | Waar je meet | Je ziet |
 | --- | --- |
-| op de Tailscale-interface | het gewone verkeer, na ontsleuteling |
-| op de wifikaart | versleutelde UDP-pakketten naar de peer of relay |
+| op de Tailscale-interface | het gewone verkeer (HTTP, SSH), want het is al ontsleuteld |
+| op de fysieke wifikaart | versleutelde UDP-pakketten naar de peer of relay |
+
+Zie je op de Tailscale-interface leesbare inhoud, dan is dat normaal en geen bewijs dat de VPN niet versleutelt.
 
 ### Split en full tunnel
+
+Bij **split tunnel** gaat alleen het verkeer voor interne netwerken door de VPN. Bij **full tunnel** gaat alles erdoor, via een exit node.
 
 | | Split tunnel | Full tunnel (exit node) |
 | --- | --- | --- |
@@ -905,11 +1000,13 @@ Encryptie haalt zichtbaarheid niet weg, ze **verdeelt** ze anders. En uit metada
 | lokaal netwerk ziet | je gewone websites | vooral VPN-verkeer |
 | metadata bij de VPN-uitgang | weinig | veel |
 
-Kijk bij full tunnel ook naar **IPv6**: gaat dat er nog buiten, dan klopt je belofte niet. Een VPN maakt je niet anoniem.
+Een full tunnel maakt je **niet anoniem**: het zicht verhuist van de wifi naar de exit node en wie die beheert. Kijk ook naar **IPv6**: stuurt de tunnel alleen IPv4 om en gaat IPv6 nog rechtstreeks buiten, dan lekt een deel van je verkeer en klopt je belofte niet.
 
 ### DNS en SNAT
 
-DNS-vragen buiten de VPN verraden welke systemen je zoekt. Split DNS houdt interne namen binnen. Doet een subnet router **SNAT**, dan ziet de server in zijn logs de router in plaats van de echte client.
+DNS-vragen die buiten de VPN gaan, verraden welke systemen je zoekt, ook al is de verbinding erna versleuteld. Split DNS houdt interne namen binnen.
+
+**SNAT** (Source NAT) vervangt het bronadres van een pakket. Doet een subnet router dat, dan ziet de interne server in zijn logs het adres van **de router** in plaats van dat van de echte client. Dat maakt de routing eenvoudig (de server moet de tailnetadressen niet kennen), maar je kan minder goed nagaan wie het was.
 
 ### Test jezelf
 
@@ -1025,13 +1122,17 @@ Volume en tijd zeggen veel.
 
 ## 8. Port forwarding en performance
 
-### Drie manieren om een poort te openen
+Wil je dat een toestel van buiten rechtstreeks bereikbaar is, dan kan je op de router een **poort openzetten**. Wat van buiten op die poort binnenkomt, gaat dan naar een vast intern toestel, ook zonder dat dat eerst zelf iets stuurde.
+
+### Drie manieren
 
 | Manier | Wie regelt het | Risico |
 | --- | --- | --- |
-| UPnP, NAT-PMP, PCP | het toestel vraagt het zelf aan de router | ongewilde openingen |
+| **UPnP**, **NAT-PMP**, **PCP** | het toestel vraagt het zelf aan de router | ongewilde openingen |
 | handmatige port forwarding | de beheerder | vergeten regel |
 | alleen hostfirewall | op het toestel | helpt niet tegen NAT |
+
+UPnP (Universal Plug and Play), NAT-PMP (NAT Port Mapping Protocol) en PCP (Port Control Protocol) zijn protocollen waarmee een programma de router automatisch om een opening vraagt. Handig, maar dan kan ook ongewenste software dat doen. Een **hostfirewall** draait op het toestel zelf; daar iets toelaten verandert niets aan wat de router ervoor doet.
 
 ```text
 WAN UDP 41641 -> 192.168.1.50 UDP 41641
@@ -1039,15 +1140,17 @@ WAN UDP 41641 -> 192.168.1.50 UDP 41641
 
 | Regel | Wat doet het? |
 | --- | --- |
-| `WAN UDP 41641 -> ...` | alles wat van buiten op UDP 41641 aankomt, gaat naar dat ene interne toestel |
+| `WAN UDP 41641 -> ...` | alles wat van buiten (de WAN-kant) op UDP 41641 aankomt, gaat naar dat ene interne toestel |
+
+Achter **CGNAT** helpt dit niet: de NAT bij de provider blijft ervoor staan en die kan je niet instellen.
 
 ### Zinvol of niet?
 
 | Toestel | Forwarding? |
 | --- | --- |
 | laptop van een medewerker | nee: wisselend netwerk |
-| subnet router, exit node | soms |
-| site-to-site gateway | vaak |
+| vaste subnet router, exit node | soms |
+| site-to-site gateway (verbindt twee vestigingen) | vaak |
 | tijdelijke test-VM | liever niet |
 
 ```mermaid
@@ -1060,24 +1163,27 @@ flowchart TD
     E -->|ja| G[Kleine UDP-opening en voor en na meten]
 ```
 
-Achter **CGNAT** helpt forwarding op je eigen router niet.
+Forwarding gaat over bereikbaarheid en snelheid, **niet over wie mag**: de VPN-policy blijft nodig. Schrijf bij elke regel een **eigenaar en een reviewdatum** (wanneer kijken we of ze nog nodig is), anders blijft ze voor altijd staan.
 
 ### Performance meten
 
 | Begrip | Betekenis |
 | --- | --- |
-| latency (RTT) | tijd heen en terug |
-| throughput | hoeveelheid per seconde; de traagste schakel bepaalt ze |
-| jitter | hoe sterk de vertraging schommelt |
-| MTU | grootste pakket; een tunnel maakt de ruimte kleiner |
+| latency (**RTT**, Round-Trip Time) | tijd heen en terug |
+| throughput | hoeveelheid data per seconde |
+| jitter | hoe sterk de vertraging schommelt; hinderlijk bij spraak en video |
+| packet loss | het deel van de pakketten dat verloren gaat |
+| **MTU** (Maximum Transmission Unit) | grootste pakket dat over een link kan |
 
-Werken kleine pings maar blijven grote downloads hangen, denk dan aan de **MTU**.
+Kijk bij traagheid **eerst** of het pad direct of via een relay loopt, anders gok je. De throughput wordt bepaald door de **traagste schakel**. Rekenvoorbeeld: laptop A kan 100 Mbit/s uploaden, de relay haalt 40 Mbit/s en laptop B kan 300 Mbit/s downloaden. Je haalt dan hoogstens 40 Mbit/s; een bestand van 500 MB (4000 Mbit) duurt minstens 100 seconden.
+
+Een tunnel plakt extra headers rond elk pakket, waardoor er minder ruimte overblijft voor je data. Staat de MTU verkeerd, dan werken kleine pings, maar blijven grote downloads hangen omdat de volle pakketten niet door geraken.
 
 > [!NOTE]
 > **Extra** (niet uit de cursus)
-> WireGuard voegt ongeveer 60 tot 80 byte toe per pakket. Bij een netwerk-MTU van 1500 blijft er dus zo'n 1420 over; Tailscale gebruikt standaard 1280 om aan de veilige kant te blijven.
+> WireGuard voegt ongeveer 60 tot 80 byte toe per pakket (IPv4 of IPv6 als buitenkant). Bij een netwerk-MTU van 1500 blijft er dus zo'n 1420 over; Tailscale gebruikt standaard 1280 om aan de veilige kant te blijven.
 
-Meet voor en na met dezelfde toestellen en duur, verander **een** ding, en test ook dat verboden diensten nog steeds geweigerd worden. Nooit `allow any any` om snelheid te testen.
+Meet voor en na met dezelfde toestellen en duur, verander **een** ding, en test daarna ook dat verboden diensten nog steeds geweigerd worden. Zet nooit `allow any any` (alles mag van overal naar overal) om snelheid te testen.
 
 ### Test jezelf
 
@@ -1204,6 +1310,15 @@ Het gaat om bereikbaarheid en snelheid.
 | RTT | Round-Trip Time | heen-en-terugtijd |
 | MTU | Maximum Transmission Unit | grootste pakket |
 | SNI | Server Name Indication | servernaam die bij TLS zichtbaar is |
+| VPN | Virtual Private Network | versleutelde verbinding over een vreemd netwerk |
+| MFA | Multi-Factor Authentication | naast het wachtwoord een tweede bewijs |
+| TCP, UDP | Transmission Control / User Datagram Protocol | transport met of zonder herstel van verlies |
+| DNS | Domain Name System | namen vertalen naar IP-adressen |
+| ARP | Address Resolution Protocol | IP-adres koppelen aan MAC-adres op het LAN |
+| MITM | Man-in-the-middle | iemand die tussen twee peers zit |
+| ACL | Access Control List | regels over wie waarheen mag |
+| SNAT | Source NAT | het bronadres vervangen |
+| ISP | Internet Service Provider | je internetprovider |
 
 ## Kort overzicht
 
