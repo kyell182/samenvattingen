@@ -1,6 +1,6 @@
 # Les 4: High availability en secure management
 
-Deze les beantwoordt twee vragen: wat gebeurt er als iets kapotgaat, en wat als een beheerder een fout maakt? Ze is in eigen woorden geschreven bij de theorie van hoofdstuk 4 uit de [cursus Enterprise Networking van Mathieu Leroy](https://github.com/MathieuLeroy2/EnterpriseNetworking-Student/tree/main/Ch4). De workshops en opdrachten staan daar, niet hier.
+Deze les beantwoordt twee vragen: wat gebeurt er als iets kapotgaat, en wat als een beheerder een fout maakt? Ze is in eigen woorden geschreven bij de theorie van hoofdstuk 4 uit de [cursus Enterprise Networking van Mathieu Leroy](https://github.com/MathieuLeroy2/EnterpriseNetworking-Student/tree/main/Ch4). De workshops en opdrachten staan daar, niet hier. Voor snel herhalen is er de [samenvatting van hoofdstuk 4](../samenvattingen/Hoofdstuk%204%20-%20High%20availability%20en%20secure%20management%20-%20samenvatting.md).
 
 > [!NOTE]
 > Blauwe blokken met **Extra** staan niet in de cursus. Het voorbeeldbedrijf **Vandaele Logistiek** en zijn adressen zijn verzonnen voor deze les.
@@ -24,21 +24,35 @@ flowchart TD
 
 ## 1. Beschikbaarheid
 
-**High availability** betekent dat een dienst blijft werken ondanks storingen en onderhoud. Niet: dat er nooit iets stukgaat.
+**High availability** (hoge beschikbaarheid, vaak **HA**) betekent dat een dienst blijft werken ondanks storingen en onderhoud. Het betekent niet dat er nooit iets stukgaat: kabels, voedingen en software falen vroeg of laat. Het doel is dat zo'n fout het bedrijf niet stillegt. Een toestel dubbel uitvoeren is daarbij maar een van de middelen: testen, procedures en documentatie horen er ook bij, en niet elk toestel hoeft dubbel.
 
 | Begrip | Vraag | Voorbeeld |
 | --- | --- | --- |
 | **High availability** | hoe blijft de dienst werken? | een standby gateway neemt over |
-| **Resilience** | hoe blijft het geheel beheersbaar? | redundantie, monitoring en geoefend herstel samen |
-| **Disaster recovery** | hoe bouwen we opnieuw op? | toestel vervangen en back-up terugzetten |
+| **Resilience** (veerkracht) | hoe blijft het geheel beheersbaar? | redundantie, monitoring en geoefend herstel samen |
+| **Disaster recovery** | hoe bouwen we opnieuw op na een zware verstoring? | toestel vervangen en back-up terugzetten |
 
-Begin niet bij extra hardware, maar bij het **bedrijfsproces**. De scanners in het magazijn van Vandaele Logistiek zijn belangrijker dan de printer in de vergaderzaal.
+Een *standby gateway* is een tweede router die klaarstaat om de rol van default gateway (de uitgang van een subnet) over te nemen. Een extra uplink of het verdelen van verkeer is dus HA: je voorkomt dat de dienst stopt. Disaster recovery begint pas als ze al gestopt is en je moet heropbouwen.
+
+### Vertrek van het bedrijfsproces
+
+Begin niet bij extra hardware of bij de duurste switch, maar bij het **bedrijfsproces**: welk werk moet blijven doorgaan? Daarna zoek je welke techniek daaronder zit.
+
+| Proces bij Vandaele Logistiek | Hangt af van | Behoefte |
+| --- | --- | --- |
+| pakjes scannen in het magazijn | wifi, switch, gateway, server | hoog, anders staan de vrachtwagens stil |
+| facturen verwerken | server, DNS, routing | hoog op drukke dagen |
+| afdrukken in de vergaderzaal | een printer | laag |
+
+Een klein onderdeel kan dus kritiek zijn als een belangrijk proces ervan afhangt.
 
 ### Degraded mode
 
-Vaak werkt na een storing alles nog, maar met minder reserve of snelheid. Dat heet **degraded mode**. Merkt niemand het, dan is de volgende storing meteen raak. Monitoring moet dit dus melden.
+Na een storing werkt vaak alles nog, maar met minder reserve of minder snelheid. Dat heet **degraded mode**, bijvoorbeeld: van twee uplinks is er een weg en alles loopt over de andere. Dat is beter dan totale uitval, maar de reserve is opgebruikt. Merkt niemand het, dan legt de volgende storing alles plat. Monitoring (het automatisch bewaken van toestellen en diensten) moet dit dus melden.
 
 ### Meten
+
+"Zeer beschikbaar" is te vaag. Je rekent met deze formule:
 
 ```text
 beschikbaarheid = (meettijd - onbeschikbare tijd) / meettijd x 100%
@@ -47,17 +61,25 @@ beschikbaarheid = (meettijd - onbeschikbare tijd) / meettijd x 100%
 | Deel | Wat betekent het? |
 | --- | --- |
 | `meettijd` | de periode die je afspreekt, bijvoorbeeld een maand |
-| `onbeschikbare tijd` | hoe lang de dienst niet bruikbaar was |
+| `onbeschikbare tijd` | hoe lang de dienst binnen die periode niet bruikbaar was |
+
+Rekenvoorbeeld: een maand van 30 dagen telt 30 x 24 x 60 = 43 200 minuten. Het intranet lag 90 minuten plat. Dan is de beschikbaarheid (43 200 - 90) / 43 200 x 100 % = 99,79 %.
 
 > [!NOTE]
-> **Extra** (niet uit de cursus): bij 99,9 % per maand van 30 dagen (43 200 minuten) mag de dienst ongeveer 43 minuten weg zijn. Bij 99 % is dat ruim 7 uur.
+> **Extra** (niet uit de cursus): omgekeerd kan je de toegelaten uitval berekenen. Bij 99,9 % is dat 0,1 % van 43 200 minuten, dus ongeveer 43 minuten per maand. Bij 99 % is het 432 minuten, ruim 7 uur.
 
-Zeg er ook bij: welke dienst, gemeten vanwaar, telt gepland onderhoud mee, en hoe traag mag ze zijn.
+Een percentage zegt pas iets als je ook afspreekt welke dienst je meet, vanwaar (intern of bij de klant), over welke periode, of gepland onderhoud meetelt en hoe traag de dienst nog mag zijn.
+
+Meet de **dienst** zoals de gebruiker ze ervaart. Een **ping** (een klein testpakket dat om antwoord vraagt) naar een interface bewijst alleen dat die interface antwoordt. De toepassing erachter, haar database, DNS (namen omzetten naar adressen) of het aanmelden kan intussen stuk zijn. Dat geldt in elk VLAN (virtueel, gescheiden netwerk op een switch).
+
+### Twee getallen die helpen verbeteren
 
 | Afkorting | Betekenis | Verbeter je met |
 | --- | --- | --- |
-| **MTBF** | gemiddelde tijd tussen storingen | betere onderdelen, minder fouten |
-| **MTTR** | gemiddelde tijd om te herstellen | monitoring, documentatie, reserves, back-ups |
+| **MTBF** (*Mean Time Between Failures*) | gemiddelde tijd tussen twee storingen; hoger is beter | betrouwbaardere onderdelen, minder menselijke fouten |
+| **MTTR** (*Mean Time To Repair*) | gemiddelde tijd om te herstellen; lager is beter | monitoring, documentatie, reservemateriaal, back-ups, oefening |
+
+Beide zijn tijdsduren. Ze zeggen niets over hoeveel gegevens je verliest; daarvoor dient het RPO uit onderdeel 5.
 
 ### Test jezelf
 
@@ -173,41 +195,64 @@ Test wat de gebruiker echt doet.
 
 ## 2. Zwakke punten en redundantie
 
-Een **single point of failure** is een onderdeel waarvan de uitval iets groters doet falen. Dat kan ook een keuze zijn, als de impact klein is. Vraag altijd: wat valt uit, en is dat aanvaardbaar?
+Een **single point of failure** (**SPOF**) is een onderdeel waarvan de uitval iets groters doet falen. Je hebt er een als er voor die taak geen tweede weg is. Zo'n punt is niet altijd fout: is de impact klein (een switch met alleen de printer van de vergaderzaal) of is een reserve te duur, dan kan je het bewust aanvaarden. Vraag altijd twee dingen: wat valt uit, en is dat voor het bedrijf aanvaardbaar?
+
+SPOF's zitten niet alleen in hardware:
 
 | Soort | Voorbeeld |
 | --- | --- |
-| fysiek | één uplink, één voeding |
-| logisch | een VLAN dat maar over één trunk loopt |
-| beheer | één beheer-pc |
-| procedure | één persoon die weet hoe je herstelt |
-| documentatie | geen actueel schema |
+| fysiek | een uplink (kabel naar de hogere switch), een voeding |
+| logisch | een VLAN dat maar over een **trunk** (link die meerdere VLAN's draagt) loopt |
+| beheer | een beheer-pc |
+| procedure | maar een persoon weet hoe je herstelt |
+| documentatie | geen actueel netwerkschema |
+
+Een *procedureel* SPOF los je niet op met een kabel, maar door de kennis op te schrijven en met anderen te oefenen.
 
 ### Foutdomeinen
 
-Twee onderdelen die door **dezelfde oorzaak** samen uitvallen, zijn niet redundant. Dat heet een **common-mode failure**.
+Een **foutdomein** is alles wat door dezelfde storing geraakt kan worden. Twee onderdelen die door **dezelfde oorzaak** samen uitvallen, zijn niet echt redundant. Zo'n oorzaak heet een **common-mode failure**.
 
 | Ziet er dubbel uit | Verborgen probleem |
 | --- | --- |
-| twee uplinks | naar dezelfde switch |
-| twee internetlijnen | zelfde kabelinvoer in de straat |
-| twee routers | dezelfde foute configuratie automatisch uitgerold |
-| lokale en cloudback-up | één account kan beide wissen |
+| twee uplinks | ze gaan naar dezelfde switch: valt die uit, dan zijn beide kabels nutteloos |
+| twee internetlijnen | dezelfde kabelinvoer in de straat |
+| twee routers | dezelfde foute configuratie wordt automatisch op beide gezet |
+| lokale en cloudback-up | een account kan beide wissen |
 
-### Drie begrippen
+### Drie begrippen en twee modellen
 
 | Begrip | Betekenis |
 | --- | --- |
-| **redundantie** | er is een extra onderdeel |
-| **failover** | de reserve neemt over |
-| **load balancing** | het verkeer wordt verdeeld |
+| **redundantie** | er is een extra onderdeel of pad aanwezig |
+| **failover** | de reserve neemt over als het eerste faalt |
+| **load balancing** | het verkeer wordt over meerdere onderdelen verdeeld |
 
-| Model | Werking |
-| --- | --- |
-| **active-passive** | één werkt, één wacht |
-| **active-active** | beide verwerken verkeer |
+Redundantie alleen garandeert geen failover: de tweede kabel kan er liggen terwijl het VLAN er niet over mag.
 
-Protocol-failover is nog geen herstel van de dienst. Een nieuwe HSRP-active gateway zonder route naar de server helpt niemand. Ook toestellen die **toestand** bijhouden zijn lastig: een tweede firewall of NAT-router kent de lopende sessies niet.
+| Model | Werking | Voorbeeld |
+| --- | --- | --- |
+| **active-passive** | een werkt, de andere wacht | gateway met **HSRP** (*Hot Standby Router Protocol*: twee routers delen een virtueel gateway-adres; een is *active*, de andere *standby*) |
+| **active-active** | beide verwerken verkeer | verdeling over twee links |
+
+Een wachtende reserve is niet per se fout. **STP** (*Spanning Tree Protocol*) blokkeert bijvoorbeeld bewust een van twee paden om lussen te vermijden.
+
+### Protocol-failover is nog geen herstel
+
+Een protocol kan netjes overschakelen terwijl de gebruiker nog altijd niets kan.
+
+```mermaid
+flowchart LR
+    A[Client] --> B[Access switch] --> C[Gateway] --> D[Routing en firewall] --> E[Server en toepassing]
+```
+
+Toont HSRP een nieuwe active router, maar heeft die geen route naar de server, dan is de dienst niet hersteld. Controleer dus na elke failover de **echte gebruikersstroom** en het **beheerpad** (kan IT nog bij de toestellen), niet alleen de lampjes of de naam van de switch.
+
+Extra lastig zijn toestellen die **toestand** (*state*) bijhouden. Een firewall onthoudt welke verbindingen openstaan; **NAT** (*Network Address Translation*, adresvertaling) onthoudt welke vertaling bij welke verbinding hoort. Kent het tweede toestel die lijst niet, dan breken lopende sessies af en moeten ze opnieuw starten.
+
+### Meer redundantie is niet gratis
+
+Elke reserve maakt het netwerk complexer: meer paden, meer instellingen, meer dat fout kan staan. Documenteer daarom wat primair en wat reserve is, welke storing wordt opgevangen, hoe je dat test en hoe je terugkeert.
 
 ### Test jezelf
 
@@ -323,14 +368,18 @@ Documenteer wat primair en reserve is.
 
 ## 3. Failover testen
 
-Behandel een failovertest als een proef met een plan: noteer **op voorhand** de ingreep, het verwachte gevolg, de meetpunten en het stopmoment.
+Zolang je niet getest hebt, is redundantie een veronderstelling. Behandel een **failovertest** als een wetenschappelijke proef: schrijf **op voorhand** op welke ingreep je doet, wat je verwacht, waar je meet en wanneer je stopt en herstelt. Noteer je de verwachting pas achteraf, dan praat je elk resultaat goed.
 
 ```mermaid
 flowchart TD
     A[Baseline: werkt alles, wie is actief?] --> B[Schakel precies een ding uit] --> C[Meet impact en kijk wie overneemt] --> D[Failback: herstel en controleer opnieuw]
 ```
 
-**Failover** is overnemen, **failback** is terugkeren. Ook de terugkeer kan een korte onderbreking geven, dus test ze.
+- De **baseline** is de toestand voor je ingrijpt. Zonder baseline weet je niet of een probleem door de test komt of er al was.
+- Je schakelt **precies een ding** uit. Trek je twee kabels tegelijk, dan weet je niet welke het gevolg veroorzaakte.
+- **Failover** is overnemen, **failback** is terugkeren naar de normale toestand. Bij de terugkeer herberekenen protocollen hun paden opnieuw, dus ook die kan een korte onderbreking geven. Test ze mee.
+
+### Wat moet je bewijzen?
 
 | Wat je bewijst | Voorbeeld |
 | --- | --- |
@@ -340,19 +389,39 @@ flowchart TD
 | dienst | de toepassing zelf werkt |
 | detectie | er kwam een logbericht of alarm |
 
+**Detectiebewijs** (de laatste rij) is belangrijk: een geslaagde failover die niemand opmerkt, laat het netwerk in degraded mode achter.
+
+Een doorlopende ping toont of er antwoord komt en hoeveel pakketten verloren gaan. Ze toont **niet welk mechanisme** de verbinding leverde: misschien liep het verkeer nooit over de kabel die je uittrok. Daarom controleer je voor en na ook de rol of de poorttoestand.
+
+### Commando's om te controleren
+
 | Commando | Wat doet het? |
 | --- | --- |
 | `show ip interface brief` | welke interfaces zijn up |
-| `show interfaces trunk` | welke VLAN's over elke trunk kunnen |
+| `show interfaces trunk` | welke VLAN's over elke trunk mogen |
 | `show spanning-tree` | welk pad stuurt door en welk wacht |
-| `show etherchannel summary` | welke poorten in de bundel zitten |
-| `show standby` | wie active en standby is |
-| `show ip route` | welke weg de router kiest |
+| `show etherchannel summary` | welke poorten in de **EtherChannel** zitten (meerdere kabels gebundeld tot een logische link) |
+| `show standby` | welke router HSRP-active en welke standby is |
+| `show ip route` | welke weg de router naar elk netwerk kiest |
 | `show running-config` | de instellingen die nu actief zijn |
 
-Een goed verslag scheidt **verwachting** (wat hoort te gebeuren), **observatie** (wat je zag) en **verklaring** (welk mechanisme). Zeg ook wat de test **niet** bewijst.
+Kies het commando dat je vraag beantwoordt. Wil je bewijzen dat de gatewayrol wisselde, dan neem je `show standby` voor en na.
 
-Test zware dingen (core herstarten, AAA uitzetten) niet zomaar live, maar in een labo of onderhoudsvenster.
+### Een eerlijk verslag
+
+Houd drie dingen apart:
+
+| Onderdeel | Vraag | Voorbeeld |
+| --- | --- | --- |
+| **verwachting** | wat hoort te gebeuren? | uplink B neemt over |
+| **observatie** | wat zag of mat je? | drie pings verloren, poort G0/2 ging doorsturen |
+| **verklaring** | welk mechanisme zit erachter? | STP activeerde het reservepad |
+
+Een observatie is een feit, een verklaring is je interpretatie. Schrijf ook op wat de test **niet** bewijst: een uitgetrokken uplink zegt niets over het uitvallen van de hele core (de centrale switch).
+
+### Niet zomaar live
+
+Sommige tests raken iedereen: de core switch herstarten of de AAA-server (de centrale aanmeldserver, zie onderdeel 7) uitzetten. Doe dat in een labo, of gepland en goedgekeurd in een onderhoudsvenster (zie onderdeel 4), nooit op een willekeurig moment of tijdens de piek.
 
 ### Test jezelf
 
@@ -470,16 +539,13 @@ Beheer moet weten dat er iets stuk is.
 
 ### Onderhoudsvenster
 
-Een **onderhoudsvenster** is een afgesproken periode voor wijzigingen. Leg vast: doel, scope, impact, controle vooraf, back-up, rollback, communicatie en testen.
+Een **onderhoudsvenster** is een vooraf afgesproken periode waarin je wijzigingen mag doen en waarin beperkte hinder aanvaard is, bijvoorbeeld zondag van 6 tot 8 uur. Gebruikers zijn verwittigd en er is tijd om te herstellen. Leg vast: doel, **scope** (welke toestellen en VLAN's je raakt), impact, controle vooraf, back-up, rollback, communicatie en testen.
 
-Bij een **noodwijziging** beslis je sneller, maar documenteer je achteraf alsnog. Een **go/no-go**-moment is een vooraf gekozen punt waarop je beslist om door te gaan of terug te keren.
+Kan je niet wachten (een ernstig lek, een grote storing), dan is het een **noodwijziging**: je beslist sneller en test minder breed, maar documenteert achteraf alsnog. Een **go/no-go**-moment is een vooraf gekozen punt waarop je beslist om door te gaan of terug te keren.
 
 ### Back-up
 
-```mermaid
-flowchart LR
-    A[Verzamelen] --> B[Beschermen] --> C[Versie geven] --> D[Herstellen] --> E[Bewijzen]
-```
+Een configuratieback-up is een kopie van de instellingen van een toestel. Een Cisco-toestel kent er twee: de **running-config** (in het werkgeheugen, nu actief) en de **startup-config** (bewaard, wordt bij het opstarten geladen). Wat je intikt, komt meteen in de running-config, maar is na een herstart weg als je het niet opslaat.
 
 ```text
 show running-config
@@ -493,15 +559,22 @@ copy running-config startup-config
 | `show startup-config` | toont wat na een herstart geladen wordt |
 | `copy running-config startup-config` | bewaart de actieve configuratie, zodat ze een herstart overleeft |
 
-Een kopie **op het toestel zelf** is niet genoeg: bij een defect ben je ze mee kwijt. Bewaar ze extern, met datum, toestelnaam, softwareversie en reden. Versleutel en beperk de toegang, want een configuratie verklapt adressen, regels en soms herbruikbare sleutels.
+Een kopie **op het toestel zelf** is niet genoeg: gaat het toestel kapot, dan ben je ze mee kwijt. Een goede back-upstrategie doet vijf dingen:
 
-Een back-up die nooit is teruggezet, is een aanname. Doe een **restore-test** op een labotoestel en controleer interfaces, VLAN's, routing, regels en beheer.
+```mermaid
+flowchart LR
+    A[Verzamelen] --> B[Beschermen] --> C[Versie geven] --> D[Herstellen] --> E[Bewijzen]
+```
 
-Neem een nieuwe back-up vóór en na een wijziging, na noodherstel en periodiek automatisch.
+- **Extern bewaren**, met datum, toestelnaam, model, softwareversie en reden.
+- **Beschermen** met versleuteling en beperkte rechten: een configuratie verklapt adressen, filterregels, namen van servers en soms herbruikbare sleutels. Voor een aanvaller is dat een plattegrond van je netwerk.
+- **Bewijzen** met een **restore-test**: zet de back-up terug op een labotoestel en controleer interfaces, VLAN's, routing, regels en beheer. Een back-up die nooit is teruggezet, is een aanname: ze kan onvolledig zijn of niet op dit model passen. Meer kopieën of een nette bestandsnaam lossen dat niet op.
 
-### Rollback
+Neem een nieuwe back-up voor en na een wijziging, na noodherstel en periodiek automatisch.
 
-**Rollback** is terugkeren naar een bekende werkende toestand. **Roll forward** is de fout snel verder herstellen.
+### Rollback en roll forward
+
+**Rollback** is terugkeren naar een bekende werkende toestand. **Roll forward** is de fout verder herstellen tot een nieuwe werkende toestand. Rollback is meer dan je commando's omgekeerd intikken: je bereidt voor welke configuratie je op welk toestel terugzet, en wie dat beslist.
 
 | Situatie | Keuze |
 | --- | --- |
@@ -510,7 +583,11 @@ Neem een nieuwe back-up vóór en na een wijziging, na noodherstel en periodiek 
 | beheer dreigt weg te vallen | meteen rollback via het noodpad |
 | venster loopt af | rollback |
 
-Leg het **rollbackcriterium** vooraf vast, bijvoorbeeld "IT raakt niet meer op de switches". Zorg bij wijzigingen aan beheer-ACL's, trunks of AAA voor een **noodpad** (console), anders sluit je jezelf buiten.
+Leg het **rollbackcriterium** vooraf vast: de meetbare voorwaarde waarbij je stopt met proberen, bijvoorbeeld "IT raakt niet meer op de switches" of "de magazijnserver is om 7.30 uur niet bereikbaar". Zo is er geen discussie midden in de storing.
+
+### Jezelf buitensluiten
+
+Wijzig je op afstand een beheer-**ACL** (*Access Control List*, een lijst die verkeer toelaat of weigert), een trunk of de aanmeldinstellingen, dan kan een fout precies de verbinding verbreken waarmee je werkt. Voorzie daarom een **noodpad**, meestal de **console**: een kabel rechtstreeks in het toestel, die niet van het netwerk afhangt.
 
 ### Test jezelf
 
@@ -626,12 +703,16 @@ Anders sluit je jezelf buiten.
 
 ## 5. Disaster recovery, RTO en RPO
 
+**Disaster recovery** is opnieuw opbouwen na een ernstig incident: brand, waterschade, ransomware (malware die je gegevens gijzelt), defecte kernapparatuur of een zware configuratiefout. Je moet vooraf weten hoe snel dat moet gaan en hoeveel je mag kwijtraken. Daarvoor dienen twee doelen.
+
 ![RPO kijkt terug naar de laatste back-up, RTO kijkt vooruit naar het herstel](assets/rto-rpo.svg)
 
-| Begrip | Vraag |
-| --- | --- |
-| **RTO** (*Recovery Time Objective*) | hoe lang mag herstel duren? |
-| **RPO** (*Recovery Point Objective*) | hoeveel gegevens of wijzigingen mag je verliezen? |
+| Begrip | Vraag | Kijkt |
+| --- | --- | --- |
+| **RTO** (*Recovery Time Objective*) | hoe lang mag herstel duren? | vooruit, vanaf de storing |
+| **RPO** (*Recovery Point Objective*) | hoeveel gegevens of wijzigingen mag je verliezen? | terug, naar het laatste herstelpunt |
+
+Rekenvoorbeeld: orderverwerking heeft een RTO van 1 uur en een RPO van 15 minuten. De server valt uit om 14.00 uur. Ten laatste om 15.00 uur moet ze weer werken (RTO). Je mag hoogstens de orders van na 13.45 uur kwijt zijn (RPO), dus moet er minstens om de 15 minuten een back-up zijn. Een RPO van 15 minuten zegt niets over hoe snel je herstelt en ook niet hoe vaak er een storing is.
 
 | Dienst | RTO | RPO |
 | --- | --- | --- |
@@ -639,16 +720,44 @@ Anders sluit je jezelf buiten.
 | netwerkbeheer | 30 minuten | laatste goedgekeurde configuratie |
 | gastwifi | 1 werkdag | 1 dag |
 
-Deze waarden komen uit de **impact voor het bedrijf**. Ze moeten haalbaar zijn: 30 minuten voor de core, zonder reservetoestel en met een back-up van drie maanden oud, is geen plan.
+De waarden komen uit de **impact voor het bedrijf**, niet uit de snelheid van een switch: wat kost het als deze dienst wegvalt? Gastwifi krijgt de soepelste eis, want bijna niemand is erdoor geblokkeerd. Netwerkbeheer krijgt een strenge eis, want zonder beheer herstel je de rest niet.
 
-| Niveau | Voorbeeld |
+Bij netwerktoestellen gaat het RPO over **configuratiewijzigingen**. Daarom neem je na elke geslaagde wijziging meteen een nieuwe back-up: valt het toestel daarna uit, dan ben je die wijziging niet kwijt. Zo blijft het werkelijke verlies klein. De oude back-up verdwijnt daarbij niet en je hersteltijd wordt er niet langer van.
+
+### Haalbaarheid
+
+Een doel moet waar te maken zijn. Dertig minuten RTO voor de core, zonder reservetoestel (levering pas morgen) en met een back-up van drie maanden oud, is geen plan: een getal op papier versnelt niets. Toets elk doel aan vier dingen:
+
+| Nodig | Vraag |
 | --- | --- |
-| incident | één poort staat fout |
-| outage | een afdeling heeft geen netwerk |
-| major outage | meerdere kritieke diensten plat |
-| disaster | lokaal of core verwoest |
+| **mensen** | is er iemand met de juiste kennis en rechten beschikbaar? |
+| **materiaal** | ligt er vervanging klaar of is er een alternatief pad? |
+| **informatie** | heb je recente configuraties, schema's en softwareversies? |
+| **toegang** | raak je bij het toestel, via console of ter plaatse? |
 
-Herstel in een doordachte **volgorde**: beheer en core eerst, dan routing en gateway, dan servers, dan internet en DMZ, als laatste gasten.
+Daarbovenop komt oefening: pas dan weet je of de procedure binnen de tijd past.
+
+### Hoe ernstig is het?
+
+| Niveau | Voorbeeld | Aanpak |
+| --- | --- | --- |
+| incident | een poort staat in het foute VLAN | gewoon troubleshooten |
+| outage | een afdeling heeft geen netwerk | herstelprocedure en communicatie |
+| major outage | meerdere kritieke diensten plat | prioriteiten stellen en escaleren |
+| disaster | locatie, core of veel systemen zwaar getroffen | disaster-recoveryplan |
+
+Een traag wifi-signaal of een fout ingestelde poort is dus geen disaster.
+
+### Herstelvolgorde
+
+Herstel eerst waar andere herstelacties van afhangen.
+
+```mermaid
+flowchart LR
+    A[Beheer en core] --> B[Routing en gateway] --> C[Servers en toepassingen] --> D[Internet en DMZ] --> E[Gasten en minder kritiek]
+```
+
+De **DMZ** (*demilitarized zone*) is het aparte netwerkdeel voor diensten die van buitenaf bereikbaar zijn. De volgorde kan per bedrijf verschillen, maar de printer in de vergaderzaal en de gastwifi komen achteraan.
 
 ### Test jezelf
 
@@ -764,33 +873,50 @@ De nieuwe toestand is dan ook herstelbaar.
 
 ## 6. Beheer afschermen
 
-Wie een netwerktoestel beheert, kan de regels van het hele netwerk veranderen. Beheerverkeer verdient dus extra bescherming.
+Wie een netwerktoestel beheert, kan de regels van het hele netwerk veranderen: VLAN's verwijderen, filters openzetten, logging uitzetten, toestellen herstarten. Beheerverkeer verdient dus meer bescherming dan gewoon gebruikersverkeer.
+
+### Drie planes
+
+Je kan de taken van een toestel in drie vlakken (*planes*) verdelen:
 
 | Plane | Doet | Voorbeeld |
 | --- | --- | --- |
-| **data plane** | verkeer doorsturen | frames en pakketten |
-| **control plane** | beslissen | STP, OSPF |
-| **management plane** | beheer | SSH, SNMP, syslog |
+| **data plane** | gebruikersverkeer doorsturen | frames en pakketten |
+| **control plane** | beslissen welk pad het verkeer neemt | STP (lussen vermijden), OSPF (routeringsprotocol waarmee routers routes uitwisselen) |
+| **management plane** | het toestel beheren en bewaken | SSH, SNMP, syslog |
 
-Een switch kan perfect doorsturen terwijl SSH niet werkt: dan faalt alleen de management plane.
+**SSH** (*Secure Shell*) is versleuteld inloggen op de opdrachtregel, **SNMP** (*Simple Network Management Protocol*) dient om toestellen te bewaken en **syslog** om logberichten te versturen. Het onderscheid helpt bij storingen: een switch kan perfect doorsturen terwijl SSH niet werkt. Dan faalt alleen de management plane.
 
-### VLAN, zone en out-of-band
+### Management VLAN en managementzone
 
-Een **management VLAN** is een technisch subnet. Een **managementzone** is het beleid: wie mag erbij en hoe. VLAN 99 dat vanaf elk VLAN bereikbaar is, beschermt niets.
+Een **management VLAN** is een apart subnet waarin de beheeradressen van de toestellen zitten: dat is techniek. Een **managementzone** is het beleid eromheen: wie mag erbij, vanwaar, met welk protocol. Is VLAN 99 via routing vanaf elk VLAN bereikbaar, dan beschermt het niets.
 
-| | In-band | Out-of-band |
+| Bron | Mag beheren? |
+| --- | --- |
+| IT-zone of jump server (een aparte tussenserver voor beheer) | ja, gecontroleerd |
+| Staff, IoT (slimme toestellen), DMZ, internet | nee |
+| Guests | nooit: onbekende toestellen van onbekenden |
+
+### In-band en out-of-band
+
+| | In-band | Out-of-band (**OOB**) |
 | --- | --- | --- |
-| pad | via het gewone netwerk | apart pad (console, eigen netwerk) |
-| voordeel | goedkoop | werkt ook als het netwerk stuk is |
+| pad | via het gewone productienetwerk | apart pad (console, eigen beheernetwerk) |
+| voordeel | goedkoop en eenvoudig | werkt ook als het netwerk stuk is |
+| nadeel | valt mee uit | extra kosten, moet zelf ook beveiligd worden |
+
+Een management VLAN is meestal nog **in-band**: het loopt over dezelfde switches en kabels.
 
 ### SSH in plaats van Telnet
 
-| Onveilig | Veilig |
-| --- | --- |
-| Telnet | SSH |
-| HTTP | HTTPS |
-| TFTP, FTP | SCP, SFTP |
-| SNMPv1/v2c | SNMPv3 |
+**Telnet** stuurt alles onversleuteld: wie meeluistert, leest je wachtwoord gewoon mee. Hetzelfde geldt voor andere oude protocollen.
+
+| Onveilig | Veilig | Waarvoor |
+| --- | --- | --- |
+| Telnet | SSH | opdrachtregel |
+| HTTP | HTTPS | webbeheer |
+| TFTP, FTP | SCP, SFTP | bestanden kopiëren |
+| SNMPv1/v2c | SNMPv3 | monitoring |
 
 ```text
 ip access-list standard BEHEER
@@ -805,15 +931,21 @@ line vty 0 15
 
 | Regel | Wat doet het? |
 | --- | --- |
-| `ip access-list standard BEHEER` | maakt een lijst met de naam BEHEER |
-| `permit host 172.16.30.10` | alleen de jump server staat erop |
+| `ip access-list standard BEHEER` | maakt een lijst met de naam BEHEER die op bronadres filtert |
+| `permit host 172.16.30.10` | alleen de jump server staat erop; al de rest is geweigerd |
 | `line vty 0 15` | gaat naar alle virtuele terminals (beheer op afstand); sla je er over, dan blijven die onbeschermd |
-| `access-class BEHEER in` | alleen adressen uit de lijst mogen een sessie openen |
-| `transport input ssh` | alleen SSH, dus geen Telnet |
+| `access-class BEHEER in` | alleen adressen uit de lijst mogen een sessie naar het toestel openen |
+| `transport input ssh` | op die lijnen wordt alleen SSH aanvaard, Telnet wordt geweigerd |
 
-SSH versleutelt, maar maakt beheer niet vanzelf veilig: je moet ook **wie vanwaar** beperken. Controleer de **host key**: verandert die onverwacht, dan praat je misschien met een ander toestel.
+`access-class` filtert dus niet al het verkeer door de switch, alleen wie een beheersessie mag beginnen.
 
-Een goed beheerbeleid noemt **bron, doel, protocol en identiteit**, en daarnaast tijd, noodgedrag en bewijs.
+### Versleutelen is niet genoeg
+
+SSH beschermt de inhoud van de sessie, niet wie ze mag proberen te openen. Staat SSH open voor elk VLAN, dan kan een besmette pc wachtwoorden blijven raden. Beperk daarom ook **bron, identiteit, rechten** en houd **logs** bij.
+
+Controleer ook de **host key**: de digitale vingerafdruk waarmee een SSH-server bewijst wie hij is. Je client onthoudt ze. Verandert ze onverwacht, dan is het toestel misschien vervangen, maar je kan ook met een verkeerd toestel of een aanvaller tussenin praten.
+
+Een goed beheerbeleid noemt **bron, doel, protocol en identiteit**, en daarnaast geldigheidsduur, noodgedrag en bewijs.
 
 ### Test jezelf
 
@@ -931,19 +1063,29 @@ Gasten zijn niet vertrouwd.
 
 ### AAA
 
-| Letter | Vraag |
-| --- | --- |
-| **Authentication** | wie ben je? |
-| **Authorization** | wat mag je? |
-| **Accounting** | wat heb je gedaan? |
+**AAA** (uitgesproken "triple A") is een model voor gecontroleerde toegang met drie vragen:
 
-Lokale accounts op elk toestel zijn niet te beheren: vertrekt iemand, dan moet je overal langs. Een centrale **AAA-server** lost dat op.
+| Letter | Vraag | Voorbeeld |
+| --- | --- | --- |
+| **Authentication** (authenticatie) | wie ben je? | naam en wachtwoord, eventueel een tweede factor |
+| **Authorization** (autorisatie) | wat mag je? | alleen status bekijken, of ook configureren |
+| **Accounting** (verslaglegging) | wat heb je gedaan? | tijdstip van aanmelden en uitgevoerde commando's |
+
+De volgorde is logisch: eerst de identiteit, dan de rechten, en alles wordt genoteerd.
+
+Met **lokale accounts** staan gebruikers op elk toestel apart. Met 40 switches en 5 beheerders zijn dat 200 accounts om bij te houden; vertrekt iemand, dan moet je overal langs. Met een centrale **AAA-server** beheer je een account op een plaats. Het toestel vraagt bij elke aanmelding aan die server wat het moet doen.
 
 | | RADIUS | TACACS+ |
 | --- | --- | --- |
+| voluit | *Remote Authentication Dial-In User Service* | *Terminal Access Controller Access-Control System Plus* |
 | vooral voor | wifi, VPN, netwerktoegang | beheer van netwerktoestellen |
 | transport | UDP 1812 en 1813 | TCP 49 |
 | sterkte | breed ondersteund | rechten per commando |
+
+TCP en UDP zijn de twee gewone transportprotocollen; het **poortnummer** zegt voor welke dienst een pakket bedoeld is.
+
+> [!NOTE]
+> **Extra** (niet uit de cursus): ter vergelijking, UDP 53 is DNS en TCP 23 is Telnet. DHCP (adressen uitdelen) en OSPF (routes uitwisselen) zijn geen protocollen om aan te melden.
 
 ```text
 aaa new-model
@@ -960,32 +1102,38 @@ aaa authentication login default group tacacs+ local
 | `aaa new-model` | zet het AAA-model aan |
 | `tacacs server AAA1` | definieert een server met de naam AAA1 |
 | `address ipv4 172.16.40.5` | het adres van die server |
-| `aaa authentication login default group tacacs+ local` | vraag eerst de server; alleen als die **niet antwoordt**, de lokale accounts |
+| `aaa authentication login default group tacacs+ local` | vraag eerst de server; alleen als die **niet antwoordt**, gelden de lokale accounts |
 
 > [!NOTE]
 > **Extra** (niet uit de cursus): de gedeelde sleutel tussen toestel en server is hier weggelaten. Zet nooit echte sleutels in je documentatie.
 
 ### Deny is geen timeout
 
+Een **deny** is een antwoord: "nee". Een **timeout** betekent dat er geen antwoord komt. Dat verschil is essentieel.
+
 | Antwoord van de server | Gevolg |
 | --- | --- |
 | toegelaten | aanmelden met de centrale rechten |
 | geweigerd | weigeren, **niet** lokaal proberen |
-| geen antwoord | beperkte noodtoegang volgens afspraak |
+| geen antwoord | beperkte noodtoegang volgens afspraak (*fallback*) |
 
-Zo'n noodaccount (**break-glass**) heeft een eigenaar, wordt veilig bewaard, geeft een alarm bij gebruik en krijgt daarna een nieuw wachtwoord. Voorzie ook een tweede AAA-server.
+Zou een weigering ook naar de lokale accounts leiden, dan raakt een geschorste medewerker alsnog binnen.
+
+Het noodaccount voor echte uitval heet een **break-glass**-account (zoals het glas van een brandmelder). Het is geen dagelijks of gedeeld werkaccount: het heeft een eigenaar, wordt veilig bewaard, geeft een alarm bij gebruik en krijgt daarna een nieuw wachtwoord. Voorzie ook een tweede AAA-server, anders is de server zelf een SPOF.
 
 ### Rollen
 
-Bij **role-based access** (RBAC) krijgt iemand rechten via een rol.
+Bij **RBAC** (*Role-Based Access Control*) krijgt iemand rechten via een rol en niet persoon per persoon. Zo pas je **least privilege** toe: niet meer rechten dan voor de taak nodig zijn.
 
 | Rol | Mag | Mag niet |
 | --- | --- | --- |
 | helpdesk | status bekijken | routing wijzigen |
 | netwerkbeheerder | configureren | buiten de procedure werken |
-| auditor | logs en configuraties lezen | wijzigen |
+| auditor (controleur) | logs en configuraties lezen | wijzigen |
 
-**Scheiding van taken**: wie aanvraagt, keurt niet zelf goed. Tijdelijke rechten vervallen vanzelf. Beheerders gebruiken een **apart persoonlijk beheeraccount**, niet hun dagelijkse account, en delen het nooit.
+**Scheiding van taken**: wie een wijziging aanvraagt, keurt ze niet zelf goed. Zo moet een tweede paar ogen een fout of misbruik kunnen tegenhouden. Tijdelijke rechten vervallen vanzelf.
+
+Beheerders gebruiken een **persoonlijk beheeraccount**, los van hun dagelijkse account (dat wordt via mail en web meer aangevallen). Delen ze een account, dan toont de log wel dat "admin" iets deed, maar niet wie, en is accounting waardeloos. Technisch kan delen wel, ook over SSH; daarom moet het beleid het verbieden.
 
 ### Test jezelf
 
@@ -1105,13 +1253,17 @@ Dat beperkt fouten en misbruik.
 
 ![Beheerketen met jump server, AAA-server, logserver en noodpad](assets/beheer-keten.svg)
 
-Een **jump server** is de ene plek van waaruit beheerders verder mogen. Dat beperkt de blootstelling en bundelt logging en MFA. Maar hij wordt zelf een kritiek doelwit: hard hem, monitor hem en voorzie een noodpad.
+Een **jump server** is de ene server van waaruit beheerders verder mogen naar de netwerktoestellen. Je meldt eerst daar aan en springt dan door. De toestellen aanvaarden alleen beheersessies van dat ene adres. Dat geeft vier voordelen: minder beheerpaden en dus minder blootstelling, logging op een plek, extra controles zoals **MFA** (*Multi-Factor Authentication*: een tweede bewijs naast je wachtwoord, bijvoorbeeld een code op je telefoon) en eenvoudigere firewallregels.
 
-Een **privileged access workstation** is iets anders: een aparte beheerlaptop zonder mail of vrij internet.
+De keerzijde: de jump server wordt zelf een kritiek doelwit. Wie hem overneemt, heeft een pad naar alle toestellen, en valt hij uit, dan is beheer lastig. **Hard** hem daarom (alles uitschakelen wat niet nodig is en up-to-date houden), bewaak hem en voorzie een noodpad.
 
-Zien de toestellen alleen de identiteit van de jump server, dan weet je niet **wie** iets deed. De logs moeten aan een persoon te koppelen zijn.
+Een **privileged access workstation** (PAW) is iets anders: een aparte beheerlaptop zonder mail, vrij surfen of andere software. De jump server beschermt het doorgangspunt, de PAW het toestel waarop de beheerder typt.
+
+Zien de netwerktoestellen alleen de identiteit van de jump server, dan staat in elke log dezelfde naam en weet je niet **wie** iets deed. Het spoor (de **audittrail**) is dan onvolledig: geef de persoonlijke identiteit door of zorg dat de logs van jump server en toestel aan elkaar te koppelen zijn.
 
 ### Logging
+
+Een **log** is een lijst van gebeurtenissen met tijdstip. Je hebt hem nodig om storingen uit te zoeken en te bewijzen wat er gebeurde.
 
 ```text
 ntp server 172.16.40.6
@@ -1124,11 +1276,19 @@ logging host 172.16.40.7
 
 | Regel | Wat doet het? |
 | --- | --- |
-| `ntp server 172.16.40.6` | haalt de juiste tijd op |
-| `service timestamps log datetime msec` | zet datum en tijd bij elk logbericht |
-| `logging host 172.16.40.7` | stuurt de logs naar een centrale logserver |
+| `ntp server 172.16.40.6` | haalt de juiste tijd op bij een tijdserver via **NTP** (*Network Time Protocol*) |
+| `service timestamps log datetime msec` | zet datum en tijd tot op de milliseconde bij elk logbericht |
+| `logging host 172.16.40.7` | stuurt de logberichten ook naar een centrale logserver |
 
-Logs buiten het toestel overleven een defect, een herstart of een aanvaller die zijn sporen wist. Een bruikbare log zegt **wie, vanwaar, op welk toestel, wanneer, wat** en of het gepland was. Iemand moet ze ook lezen.
+Waarom de juiste tijd? Stel: de switch logt "poort down" om 9.58 uur en de AAA-server een login om 10.12 uur. Loopt de klok van de switch een kwartier achter, dan gebeurde de storing net na de login en niet ervoor. Met gelijke klokken kan je een **tijdlijn** maken.
+
+Waarom centraal? Logs die alleen op het toestel staan, verdwijnen bij een defect of herstart, en een aanvaller met beheerrechten kan ze wissen. Een kopie buiten het toestel blijft bestaan.
+
+Een bruikbare beheerlog zegt **wie, vanwaar, op welk toestel, wanneer, wat** en of het gepland was. Wachtwoorden horen er nooit in. Loggen alleen is ook niet genoeg: als niemand kijkt en er geen alarmen zijn, ontdek je niets.
+
+### Bewijzen dat iemand niet kan beheren
+
+Een beleid bewijs je met een test die moet **mislukken**. Probeer vanaf een Staff-pc een SSH-sessie naar een switch en toon daarna de **deny-log** (het logregeltje van de geweigerde poging) van de ACL of firewall. De mislukte poging toont wat de client merkt, de log toont dat het de regel was en niet toevallig een toestel dat uit stond. Een ping naar internet of een foto bewijst hier niets.
 
 ### Test jezelf
 
@@ -1221,11 +1381,11 @@ Je moet de persoon kunnen terugvinden.
 </details>
 
 <details>
-<summary>Waarvoor helpen logs niet vanzelf?</summary>
+<summary>Wanneer helpen logs je niet om een probleem te ontdekken?</summary>
 
-- [ ] Bij het herstellen van een tijdlijn
-- [ ] Bij een audit
-- [x] Als niemand ze bekijkt, wordt niets ontdekt
+- [ ] Als ze centraal bewaard worden
+- [ ] Als elk bericht de juiste tijd heeft
+- [x] Als niemand ze bekijkt en er geen alarm is
 
 Er is ook opvolging nodig.
 
@@ -1244,18 +1404,55 @@ Client en controlepunt samen zijn het sterkst.
 
 ## 9. Wijzigingsbeheer
 
-**Change management** zorgt dat wijzigingen gecontroleerd gebeuren.
+**Change management** (wijzigingsbeheer) is de vaste werkwijze waarmee wijzigingen gecontroleerd gebeuren. Het moet niet bureaucratisch zijn; het doel is dat niemand zomaar wat probeert op apparatuur waar iedereen van afhangt.
 
 ```mermaid
 flowchart LR
     A[Aanvragen] --> B[Beoordelen] --> C[Voorbereiden] --> D[Uitvoeren] --> E[Valideren] --> F[Afsluiten]
 ```
 
-Eén regel kan een heel netwerk platleggen. Beoordeel een wijziging dus op **impact**, niet op het aantal commando's.
+| Fase | Wat lever je op? |
+| --- | --- |
+| aanvragen | reden, eigenaar en gewenste uitkomst |
+| beoordelen | impact, afhankelijkheden en risico |
+| voorbereiden | commando's, baseline, back-up, testplan, rollback, communicatie |
+| uitvoeren | de wijziging, binnen de afgesproken scope |
+| valideren | de geslaagde en mislukte testen |
+| afsluiten | werkelijke uitkomst, afwijkingen en de nieuwe baseline |
 
-Test **voor en na** dezelfde dingen: wat moet werken, wat geweigerd moet worden, het beheerpad, de protocoltoestand en de logs.
+### Beoordeel op impact
 
-**Configuratiedrift** is het langzaam uit elkaar groeien van de echte configuratie en de goedgekeurde versie, bijvoorbeeld door een vergeten noodregel. De laatste running-config is dus niet vanzelf de juiste.
+Het aantal regels zegt niets. Een enkele regel die een VLAN van een trunk haalt, kan de servers voor het hele bedrijf onbereikbaar maken.
+
+| Kleine wijziging | Mogelijk gevolg |
+| --- | --- |
+| VLAN uit een trunk halen | een hele zone verdwijnt |
+| ACL-regel hoger zetten | verkeer wordt onverwacht geblokkeerd of toegelaten |
+| default route (de weg voor al het onbekende verkeer) wijzigen | internet valt weg |
+
+Op een core switch is **trial-and-error** (proberen tot het werkt) daarom gevaarlijk: de impact is groot en je hebt geen uitgewerkte weg terug.
+
+### Voor en na hetzelfde testen
+
+Leg **voor** de wijziging de status vast, neem een back-up en controleer wat bereikbaar is. Dat is je vergelijkingspunt. Voer daarna **dezelfde** testen opnieuw uit: wat moet werken, wat geweigerd moet worden, het beheerpad, de protocoltoestand (bijvoorbeeld wie HSRP-active is) en de logs. Werkte de printer al niet voor je begon, dan weet je nu dat jouw wijziging daar niet de oorzaak van is.
+
+Voorbeeld voor een nieuwe beheer-ACL:
+
+| Test | Voor | Na |
+| --- | --- | --- |
+| IT naar switch via SSH | werkt | werkt nog |
+| Staff naar switch via SSH | werkt (fout) | geweigerd |
+| Staff naar intranet | werkt | werkt nog |
+
+### De change-notitie
+
+Noteer kort: **wat** er veranderde, **waarom**, **wie** het deed, **wanneer**, op welke toestellen, het testresultaat en of rollback nodig was. Wachtwoorden en sleutels horen er niet in. Iemand moet ze over een half jaar nog begrijpen.
+
+### Configuratiedrift en baseline
+
+**Configuratiedrift** is het langzaam uit elkaar groeien van de echte configuratie en de goedgekeurde versie. Typische oorzaken: een noodregel die "even" werd toegevoegd en nooit verwijderd of gedocumenteerd, een snelle handmatige aanpassing, een wijziging die maar op een van twee switches gebeurde of een oude back-up die werd teruggezet. Zo wordt je beveiliging ongemerkt ruimer en klopt de documentatie niet meer.
+
+De **baseline** bij wijzigingsbeheer is de laatste **geteste en goedgekeurde** toestand. De actuele running-config is niet vanzelf juist: er kan een fout of vergeten regel in staan. Vergelijk ze daarom periodiek en verklaar elk betekenisvol verschil. Sluit je een wijziging af, dan wordt de geteste nieuwe toestand de baseline.
 
 ### Test jezelf
 
@@ -1386,6 +1583,17 @@ Daarom eerst testplan en rollback.
 | RBAC | Role-Based Access Control | rechten per rol |
 | SNMP | Simple Network Management Protocol | monitoring van toestellen |
 | SCP | Secure Copy | bestanden kopiëren over SSH |
+| SSH | Secure Shell | versleuteld beheer op afstand |
+| STP | Spanning Tree Protocol | voorkomt lussen in een geswitcht netwerk |
+| HSRP | Hot Standby Router Protocol | twee routers delen een virtuele gateway |
+| OSPF | Open Shortest Path First | routeringsprotocol |
+| VLAN | Virtual LAN | gescheiden netwerk op dezelfde switches |
+| ACL | Access Control List | regels die verkeer toelaten of weigeren |
+| NAT | Network Address Translation | adresvertaling |
+| NTP | Network Time Protocol | tijd gelijkzetten |
+| MFA | Multi-Factor Authentication | aanmelden met een tweede bewijs |
+| PAW | Privileged Access Workstation | aparte beheerlaptop |
+| DMZ | Demilitarized Zone | zone voor diensten die van buiten bereikbaar zijn |
 
 ## Kort overzicht
 

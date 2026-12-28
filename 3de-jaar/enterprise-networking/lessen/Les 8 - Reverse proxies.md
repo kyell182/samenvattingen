@@ -1,6 +1,6 @@
 # Les 8: Reverse proxies
 
-Hoe publiceer je meerdere webapplicaties via een gecontroleerde ingang? Deze les is in eigen woorden geschreven bij de theorie van hoofdstuk 8 uit de [cursus Enterprise Networking van Mathieu Leroy](https://github.com/MathieuLeroy2/EnterpriseNetworking-Student/tree/main/Ch8). De workshops en opdrachten staan daar, niet hier.
+Hoe publiceer je meerdere webapplicaties via een gecontroleerde ingang? Deze les is in eigen woorden geschreven bij de theorie van hoofdstuk 8 uit de [cursus Enterprise Networking van Mathieu Leroy](https://github.com/MathieuLeroy2/EnterpriseNetworking-Student/tree/main/Ch8). De workshops en opdrachten staan daar, niet hier. Voor snel herhalen is er de [samenvatting van hoofdstuk 8](../samenvattingen/Hoofdstuk%208%20-%20Reverse%20proxies%20-%20samenvatting.md).
 
 > [!NOTE]
 > Blauwe blokken met **Extra** staan niet in de cursus. Het voorbeeldbedrijf **Vandaele Logistiek** en zijn adressen zijn verzonnen voor deze les.
@@ -25,7 +25,7 @@ flowchart TD
 
 ## 1. Wat is een reverse proxy?
 
-Een **reverse proxy** ontvangt de verzoeken voor een of meer webapplicaties, kiest de juiste en stuurt door. De client praat alleen met de proxy.
+Stel dat Vandaele drie webapplicaties heeft: een intranet, een helpdesk en een statuspagina, elk op een eigen interne server. Een **proxy** is een tussenpersoon die verzoeken aanneemt en namens iemand anders doorstuurt. Een **reverse proxy** staat vóór de servers: hij ontvangt alle webverzoeken, kiest de juiste applicatie, stuurt het verzoek daarheen en geeft het antwoord terug aan de client. De client praat alleen met de proxy. De server erachter die het echte werk doet, heet de **backend**.
 
 | | Forward proxy | Reverse proxy |
 | --- | --- | --- |
@@ -34,19 +34,35 @@ Een **reverse proxy** ontvangt de verzoeken voor een of meer webapplicaties, kie
 | vraag | welke sites mag je bezoeken? | welke applicatie krijgt dit? |
 | voorbeeld | webfilter op school | een IP voor intranet, helpdesk en status |
 
-Een reverse proxy begrijpt vooral **HTTP(S)**. Hij geeft geen algemene toegang tot SSH, RDP of een subnet.
+```mermaid
+flowchart LR
+    C[Client] --> P[Reverse proxy]
+    P --> I[Intranet]
+    P --> H[Helpdesk]
+    P --> S[Status]
+```
+
+Het verschil zit dus in **wiens belang** de proxy dient. De webfilter op school staat bij de gebruikers en bepaalt wat ze op het internet mogen: **forward**. De ingang voor de eigen applicaties staat bij de servers: **reverse**. Een VPN-tunnel naar kantoor is **geen van beide**: die geeft een netwerkpad, maar kiest geen applicatie.
+
+Een reverse proxy begrijpt vooral **HTTP** (het protocol van het web) en **HTTPS** (hetzelfde, versleuteld). Hij kijkt in het verzoek zelf: welke naam, welk pad. Daarom werkt hij op **laag 7**, de applicatielaag. Hij geeft geen algemene toegang tot SSH (beheer op afstand), RDP (extern bureaublad), SMB (bestandsdeling) of een heel subnet.
 
 ### Waarom niet alles rechtstreeks publiceren?
+
+**Publiceren** betekent: bereikbaar maken voor wie buiten het servernetwerk zit, typisch met een NAT- en firewallregel.
 
 | Probleem bij rechtstreeks | Met een proxy |
 | --- | --- |
 | per app een NAT- en firewallregel | een publicatiepunt |
-| overal losse certificaten | TLS centraal |
+| overal losse certificaten | **TLS** (de versleuteling achter HTTPS) centraal |
 | logs verspreid | requests samen |
 | interne poorten zichtbaar | alleen herkenbare namen |
 | zwakste app bepaalt het risico | gedeelde beveiliging ervoor |
 
-Dat adressen verborgen zijn is nog geen beveiliging. De echte grens komt van firewalls, segmentatie, patching en toegangscontrole.
+Met vijf applicaties heb je zonder proxy vijf openingen in de firewall, vijf certificaten om te vernieuwen en vijf logbestanden om te doorzoeken. Met een proxy is er een opening (poort 443), en daarachter verdeelt de proxy.
+
+### Wat het niet doet
+
+Een reverse proxy maakt een applicatie **niet vanzelf veilig**. Heeft de helpdesksoftware een lek, dan komt het kwaadaardige verzoek netjes via de proxy bij haar aan. Dat interne adressen onzichtbaar zijn, is ook geen beveiliging op zich (dat heet *security by obscurity*, veiligheid door verstoppen): een adres kan geraden of uitgelekt zijn. De echte grens komt van firewalls, segmentatie (het netwerk opdelen in zones), patching en toegangscontrole.
 
 ### Test jezelf
 
@@ -164,7 +180,9 @@ Op basis van naam of pad.
 
 ### DNS en de Host-header
 
-DNS brengt de client naar **de proxy**. Daarna kiest de proxy de applicatie op basis van de `Host`-header.
+**DNS** vertaalt een naam naar een IP-adres. Bij een reverse proxy wijzen **alle** applicatienamen naar hetzelfde adres: dat van de proxy. DNS brengt de client dus tot aan de voordeur, maar kiest geen applicatie.
+
+Die keuze maakt de proxy aan de hand van de **Host-header**. Een HTTP-verzoek bestaat uit een eerste regel en daaronder **headers**: regels met extra informatie in de vorm `naam: waarde`. De browser zet er altijd in welke hostnaam je intikte.
 
 ```http
 GET / HTTP/1.1
@@ -173,10 +191,12 @@ Host: intranet.vandaele.internal
 
 | Regel | Wat doet het? |
 | --- | --- |
-| `GET / HTTP/1.1` | vraagt de startpagina op |
+| `GET / HTTP/1.1` | vraagt de startpagina (`/`) op |
 | `Host: ...` | zegt **welke** site bedoeld is; zo delen meerdere sites een IP en poort |
 
-Testen zonder DNS kan zo:
+Meerdere sites op hetzelfde IP-adres en dezelfde poort heet **virtual hosting**.
+
+Testen zonder DNS kan met `curl`, een programma dat vanaf de opdrachtregel webverzoeken stuurt:
 
 ```text
 curl -H "Host: intranet.vandaele.internal" http://203.0.113.10
@@ -184,13 +204,16 @@ curl -H "Host: intranet.vandaele.internal" http://203.0.113.10
 
 | Regel | Wat doet het? |
 | --- | --- |
-| `-H "Host: ..."` | zet de header zelf, terwijl je naar een IP verbindt |
+| `curl ... http://203.0.113.10` | verbindt rechtstreeks met dat IP, zonder DNS te raadplegen |
+| `-H "Host: ..."` | zet zelf de header, zodat de proxy toch weet welke site je wil |
 
-Een naam niet in DNS zetten beschermt niets: wie het IP kent, kan de header zelf meesturen.
+Dat toont meteen dat een naam niet in DNS zetten niets beschermt: wie het IP van de proxy kent, kan de header zelf meesturen. Ook omgekeerd let je op: stuurt iemand een **onbekende** hostnaam, dan hoort hij geen interne applicatie te krijgen. Een regel die alles opvangt wat nergens anders past (een *catch-all*), mag dus niet toevallig naar het intranet wijzen.
 
-Meerdere sites op een IP en poort heet **virtual hosting**.
+Wijst het DNS-record van de helpdesk rechtstreeks naar de helpdeskserver in plaats van naar de proxy, dan wordt de proxy **omzeild**: zijn logs, headers en latere aanmelding gelden niet.
 
 ### Host of pad
+
+Kiezen de routes op de hostnaam, dan is het **host-based routing**. Kiezen ze op het pad (het stuk van de URL na de naam, zoals `/helpdesk`), dan is het **path-based routing**.
 
 | | Host-based | Path-based |
 | --- | --- | --- |
@@ -199,7 +222,11 @@ Meerdere sites op een IP en poort heet **virtual hosting**.
 | cookies | per naam gescheiden | gedeeld |
 | DNS | een record per app | een gedeelde naam |
 
-Host-based is meestal eenvoudiger.
+Waarom breken links bij path-based? De helpdesk denkt dat ze op de wortel `/` draait en verwijst naar `/style.css` (CSS is het bestand met de opmaak). De browser vraagt dan `apps.vandaele.internal/style.css`, zonder `/helpdesk`, en dat verzoek komt nergens of bij de verkeerde app uit.
+
+Een **cookie** is een klein gegeven dat de browser bewaart en meestuurt, onder meer om te onthouden dat je aangemeld bent. De browser houdt gegevens gescheiden per **origin**: protocol, hostnaam en poort samen. Twee hostnamen zijn twee origins; twee paden onder een naam niet.
+
+Host-based is daarom meestal eenvoudiger.
 
 ### Test jezelf
 
@@ -315,19 +342,31 @@ Headers en logs vallen weg.
 
 ## 3. Traefik
 
+**Traefik** is de reverse proxy die de cursus gebruikt. Een verzoek doorloopt er altijd dezelfde keten:
+
 ```mermaid
 flowchart TD
     A[Entrypoint: op welke poort] --> B[Router en rule: welk verzoek] --> C[Middleware: extra bewerking] --> D[Service: welke backends] --> E[Server URL: waar precies]
 ```
 
-Er zijn twee soorten configuratie:
+| Onderdeel | Vraag | Voorbeeld |
+| --- | --- | --- |
+| **entrypoint** | op welke poort ontvangt Traefik verkeer? | `web` op poort 80 |
+| **router** met een **rule** | welke verzoeken horen bij deze route? | hostnaam is het intranet |
+| **middleware** | wat moet er onderweg nog gebeuren? | headers toevoegen, limiet, aanmelding |
+| **service** | naar welke groep backends? | `intranet` |
+| **server URL** | waar draait een backend precies? | protocol, adres en poort |
 
-De **file provider** gebruikt een bestand als bron voor de dynamic configuration.
+Let op: een Traefik-service is een onderdeel van de Traefik-configuratie, niet noodzakelijk hetzelfde als de container of server zelf.
+
+### Twee soorten configuratie
 
 | Soort | Bepaalt | Wijzig je als |
 | --- | --- | --- |
-| **static** | hoe Traefik start: poorten, providers, logging | Traefik anders moet luisteren |
+| **static** | hoe Traefik start: poorten (entrypoints), providers, logging | Traefik anders moet luisteren |
 | **dynamic** | routers, services, middleware | er een app of route bijkomt |
+
+Static configuratie wordt bij het opstarten gelezen. Dynamic configuratie kan veranderen terwijl Traefik draait. Een **provider** is hier de bron waaruit Traefik de dynamische configuratie haalt; bij de **file provider** is dat gewoon een YAML-bestand (YAML is een tekstformaat waarin inspringen de structuur aangeeft).
 
 ```yaml
 http:
@@ -346,16 +385,20 @@ http:
 
 | Regel | Wat doet het? |
 | --- | --- |
+| `http:` | wat volgt gaat over HTTP-verkeer |
 | `routers: intranet:` | een route met de naam intranet |
-| `rule: "Host(...)"` | de route geldt voor deze hostnaam |
+| `rule: "Host(...)"` | de route geldt voor verzoeken met deze hostnaam |
 | `entryPoints: web` | alleen verkeer dat op dat entrypoint binnenkomt |
 | `service: intranet` | stuur door naar de service met die naam |
-| `loadBalancer` / `servers` | de lijst met backends |
-| `url` | adres, protocol en poort van de backend |
+| `services: intranet:` | hier wordt die service beschreven |
+| `loadBalancer` / `servers` | de lijst met backends waarover verdeeld wordt (ook als het er maar een is) |
+| `url` | protocol, adres en poort van de backend |
 
-Een router die naar een niet-bestaande servicenaam wijst, is een klassieke fout.
+De namen zijn de lijm. Staat er bij de router `service: intranet` maar heet de service `intranet-web`, dan kan Traefik de route niet afwerken. Kijk bij zo'n fout eerst of de namen overeenkomen.
 
-`api.insecure=true` (dashboard zonder beveiliging) is alleen voor een labo.
+### Dashboard
+
+Traefik heeft een **dashboard**: een webpagina die toont welke routers, services en middleware geladen zijn. De static instelling `api.insecure=true` zet dat dashboard open **zonder aanmelding**. Iedereen die de poort bereikt, ziet dan je hele opbouw. Dat is alleen voor een labo.
 
 ### Test jezelf
 
@@ -471,7 +514,9 @@ Traefik leest er routes uit.
 
 ## 4. Poorten en TLS
 
-Er zijn altijd **twee verbindingen**: client naar proxy, en proxy naar backend. Ze hebben elk hun eigen poort en protocol.
+Er zijn altijd **twee verbindingen**: van de client naar de proxy (de *frontend*) en van de proxy naar de backend. De proxy sluit de eerste af en opent zelf een tweede. Ze hebben elk hun eigen poort en protocol: de client kan op poort 443 met HTTPS komen, terwijl de proxy op poort 8080 met HTTP naar de backend gaat.
+
+In Docker (software die programma's in afgesloten **containers** draait) maak je een containerpoort van buiten bereikbaar met `ports`:
 
 ```yaml
 ports:
@@ -480,28 +525,39 @@ ports:
 
 | Regel | Wat doet het? |
 | --- | --- |
-| `"8080:80"` | poort 8080 van de host gaat naar poort 80 in de container |
+| `ports:` | welke poorten van de container ook op de host bereikbaar zijn |
+| `"8080:80"` | links de host, rechts de container: poort 8080 van de host gaat naar poort 80 in de container |
 
-Geef een backend **geen** eigen gepubliceerde poort: dan ontstaat een omweg rond de proxy, zonder diens logging, headers en latere aanmelding.
+Geef een backend **geen** eigen gepubliceerde poort. De proxy bereikt haar al over het interne containernetwerk. Publiceer je ze toch, dan ontstaat een omweg rond de proxy, zonder diens logging, headers en latere aanmelding.
 
 ### Waar eindigt TLS?
 
+**TLS** (Transport Layer Security) versleutelt de verbinding en laat de client controleren dat hij met de juiste server praat. De plaats waar ontsleuteld wordt, kan je kiezen.
+
 | Model | Weg | Proxy ziet HTTP | Let op |
 | --- | --- | --- | --- |
-| **termination** | client HTTPS, backend HTTP | ja | intern stuk niet versleuteld |
-| **re-encryption** | HTTPS, dan opnieuw HTTPS | ja | backendcertificaat echt controleren |
-| **passthrough** | TLS tot aan de backend | nee | weinig laag-7-functies |
+| **termination** | client HTTPS, proxy ontsleutelt, backend HTTP | ja | intern stuk niet versleuteld |
+| **re-encryption** | HTTPS tot de proxy, dan een nieuwe HTTPS-verbinding | ja | backendcertificaat echt controleren |
+| **passthrough** | TLS loopt door tot aan de backend | nee | weinig laag-7-functies |
 
-Bij HTTPS stuurt de client de servernaam al bij het opzetten mee (**SNI**), zodat de proxy het juiste certificaat kiest.
+Bij **passthrough** heeft de proxy de sleutel niet. Hij kan het verkeer doorsturen, maar niet op pad routeren, headers toevoegen of verzoeken inspecteren.
+
+Klaagt de proxy over het certificaat van de backend, zet de controle dan niet uit. Zonder controle weet de proxy niet meer met wie hij praat. Los de oorzaak op (verkeerde naam, onbekende uitgever, verlopen).
+
+### Certificaten en namen
+
+Een **certificaat** is een digitaal identiteitsbewijs dat een of meer namen koppelt aan een sleutel. Het is uitgegeven door een **CA** (Certificate Authority) die de client vertrouwt. De geldige namen staan in de velden **SAN** (Subject Alternative Name).
+
+Een probleem: de proxy moet een certificaat kiezen **voor** hij de Host-header kan lezen, want die zit al versleuteld in de verbinding. Daarom stuurt de client bij het opzetten van TLS de servernaam apart mee: **SNI** (Server Name Indication).
 
 | Certificaatfout? Controleer | |
 | --- | --- |
 | wijst de naam naar de proxy | DNS |
 | staat de naam in het certificaat (SAN) | namen |
-| wordt de uitgever vertrouwd | trust chain |
+| wordt de uitgever vertrouwd | trust chain: de keten van CA's tot een die de client kent |
 | is het nog geldig | datum |
 
-Een wildcardcertificaat is handig, maar lekt de sleutel dan geldt dat voor alle subdomeinen. Een certificaat zegt niets over de veiligheid van de applicatie zelf.
+Een **wildcardcertificaat** (`*.vandaele.internal`) geldt voor alle namen een niveau onder het domein. Handig, maar de private sleutel die erbij hoort, is dan voor al die namen bruikbaar: lekt ze, dan zijn ze allemaal geraakt. Een certificaat zegt bovendien niets over de veiligheid van de applicatie zelf.
 
 ### Test jezelf
 
@@ -617,7 +673,9 @@ De client vergelijkt ze.
 
 ## 5. Forwarded headers
 
-De backend ziet de **proxy** als tegenpartij. De proxy geeft de oorspronkelijke gegevens daarom mee.
+De proxy opent een **eigen** verbinding naar de backend. Voor de backend is de tegenpartij van die TCP-verbinding dus de **proxy**, niet de gebruiker. In haar logs zou elke bezoeker hetzelfde adres hebben. Bovendien weet ze niet meer of de gebruiker via HTTPS binnenkwam, als de proxy intern gewoon HTTP gebruikt.
+
+Daarom voegt de proxy de oorspronkelijke gegevens als extra headers toe: de **forwarded headers**. De `X-` vooraan wijst op een uitbreiding buiten de officiële standaard, maar deze namen zijn overal ingeburgerd.
 
 ```text
 X-Forwarded-For: 203.0.113.25
@@ -627,13 +685,39 @@ X-Forwarded-Host: intranet.vandaele.internal
 
 | Regel | Wat doet het? |
 | --- | --- |
-| `X-Forwarded-For` | het adres van de echte client |
-| `X-Forwarded-Proto` | de client gebruikte HTTPS; anders maakt de app `http`-redirects |
+| `X-Forwarded-For` | het adres van de echte client, eventueel gevolgd door de proxy's onderweg |
+| `X-Forwarded-Proto` | het protocol dat de client gebruikte (`https`) |
 | `X-Forwarded-Host` | de oorspronkelijke hostnaam |
 
-Een client kan zulke headers zelf verzinnen. Daarom: de proxy **overschrijft** onbetrouwbare waarden, en de backend vertrouwt ze alleen van een **gekende proxy**. Is de backend rechtstreeks bereikbaar, dan is die vertrouwensgrens weg.
+### Waarom Proto en Host ertoe doen
 
-Staan er meerdere proxies, documenteer dan de keten: anders weet je niet welk adres in `X-Forwarded-For` betrouwbaar is.
+Stel dat de app na het aanmelden doorverwijst naar een andere pagina (een **redirect**) en zelf het volledige adres opbouwt. Ontvangt ze de proxy over HTTP en negeert ze `X-Forwarded-Proto`, dan stuurt ze de browser naar `http://...`: weg uit de versleutelde verbinding, met foutmeldingen of een lus als gevolg. Met `X-Forwarded-Host` bouwt ze links met de publieke naam in plaats van een interne servernaam.
+
+### De vertrouwensgrens
+
+Headers zijn gewoon tekst. Een client kan zelf `X-Forwarded-For: 10.0.0.1` meesturen om te doen alsof hij van binnen komt. Daarom gelden twee regels:
+
+1. De proxy **overschrijft** waarden die van een onbetrouwbare client komen.
+2. De backend gelooft deze headers alleen als het verzoek van een **gekende proxy** komt.
+
+Die grens noem je de **vertrouwensgrens** (*trust boundary*): vanaf hier geloof ik wat er staat. Is de backend ook rechtstreeks bereikbaar, dan kan de client de proxy overslaan en zelf de headers aanleveren, en is de grens weg.
+
+```mermaid
+flowchart LR
+    C[Client 203.0.113.25] -->|verzoek| P[Proxy zet de headers]
+    P -->|vertrouwd| B[Backend]
+    C -.->|omweg met verzonnen headers| B
+```
+
+### Meerdere proxy's
+
+Soms staan er meerdere na elkaar, bijvoorbeeld een load balancer en daarachter Traefik. `X-Forwarded-For` wordt dan een lijstje waaraan elke proxy een adres toevoegt: `203.0.113.25, 172.16.10.5`. Alleen wat jouw eigen proxy's toevoegden is betrouwbaar; wat links daarvan staat, kan de client verzonnen hebben. Schrijf daarom op hoe de keten eruitziet.
+
+> [!NOTE]
+> **Extra** (niet uit de cursus)
+> Traefik gelooft standaard geen `X-Forwarded-*`-headers van clients en vervangt ze door eigen waarden. Staat er nog een proxy voor, dan moet je die uitdrukkelijk als vertrouwd instellen.
+
+Forwarded headers geven **context** over de verbinding. Ze bewijzen niet wie de gebruiker is: dat is geen authenticatie.
 
 ### Test jezelf
 
@@ -749,25 +833,39 @@ Ze geven context.
 
 ## 6. DMZ en afscherming
 
+Een **DMZ** (*demilitarized zone*, gedemilitariseerde zone) is een apart netwerksegment tussen het internet en het interne netwerk. Daar zet je wat van buiten bereikbaar moet zijn, zodat een inbraak daar nog niet meteen binnen is. Een reverse proxy die vanaf internet bereikbaar is, staat typisch in zo'n zone; de applicaties staan in een eigen **applicatiezone** erachter.
+
 ![Een reverse proxy in de DMZ verdeelt verzoeken over drie backends; rechtstreekse toegang is geblokkeerd](assets/proxy-dmz.svg)
 
-| Bron | Doel | Poort | Actie |
-| --- | --- | --- | --- |
-| internet | proxy | 443 | allow |
-| internet | applicatiezone | alle | deny |
-| proxy | elke backend | de eigen poort | allow |
-| proxy | beheerzone | alle | deny |
-| beheernetwerk | proxybeheer | beheerpoort | allow |
+De zone op zich doet niets. De **firewallregels** tussen de zones maken de segmentatie:
 
-Een regel "proxy naar heel het interne netwerk" maakt van een gehackte proxy een springplank.
+| Bron | Doel | Poort | Actie | Waarom |
+| --- | --- | --- | --- | --- |
+| internet | proxy | 443 | allow | de bedoelde ingang |
+| internet | applicatiezone | alle | deny | geen omweg rond de proxy |
+| proxy | elke backend | de eigen poort | allow | alleen wat nodig is om te publiceren |
+| proxy | beheerzone | alle | deny | een gehackte proxy mag het beheer niet openen |
+| beheernetwerk | proxybeheer | beheerpoort | allow | gecontroleerd beheer |
 
-Niet elke proxy hoort aan het internet:
+Dit principe heet **least connectivity**: elk systeem krijgt alleen de verbindingen die het echt nodig heeft. De proxy staat bloot aan het internet, dus ga ervan uit dat hij ooit gehackt kan worden. Mag hij "naar heel het interne netwerk op elke poort", dan is hij voor de aanvaller een springplank naar alles. Mag hij alleen naar drie backends op hun webpoort, dan blijft de schade daartoe beperkt. De **beheerzone** (switches, firewalls, beheerservers) blijft altijd apart.
+
+### Niet elke proxy hoort aan het internet
+
+Ook een volledig interne proxy bestaat: voor wie op het bedrijfsnetwerk of via VPN werkt. Per applicatie bepaal je de doelgroep en het risico.
 
 | Applicatie | Bereikbaar |
 | --- | --- |
 | klantenportaal | publiek |
 | intranet | intern of via VPN |
 | adminportaal | alleen beheernetwerk, sterke aanmelding |
+
+Een adminportaal kan alles wijzigen. Publiek zetten of in het gastnetwerk aanbieden vergroot het risico zonder dat iemand daar iets aan heeft.
+
+### Backends echt afschermen
+
+Een backend die niet in de publieke DNS staat, is daarom nog niet afgeschermd: DNS verbergen blokkeert geen netwerkpad. Wie het adres kent of het netwerk scant, komt er nog. **Test** daarom vanaf het internet en vanaf het clientnetwerk of de backend rechtstreeks bereikbaar is; dat moet mislukken.
+
+De proxy vervangt ook de beveiliging van de backend niet. Een kwetsbare applicatie blijft kwetsbaar als haar verzoeken via een proxy komen. Daarom werk je met meerdere lagen (*defense in depth*): segmentatie, firewallregels, TLS, aanmelding, updates en logging.
 
 ### Test jezelf
 
@@ -883,7 +981,11 @@ Een kwetsbare app blijft kwetsbaar.
 
 ## 7. Headers, limieten en beschikbaarheid
 
+Omdat al het verkeer langs de proxy komt, kan je daar een aantal dingen **een keer** regelen voor alle applicaties. In Traefik doe je dat met middleware.
+
 ### Security headers
+
+De proxy kan headers aan het **antwoord** toevoegen die de browser vertellen voorzichtiger te zijn.
 
 ```yaml
 middlewares:
@@ -896,17 +998,22 @@ middlewares:
 
 | Regel | Wat doet het? |
 | --- | --- |
-| `contentTypeNosniff` | de browser raadt het bestandstype niet zelf |
-| `frameDeny` | de pagina mag niet in een frame (tegen clickjacking) |
-| `referrerPolicy` | beperkt welke adresinformatie naar andere sites gaat |
+| `security-headers:` | de naam waaronder een router naar deze middleware verwijst |
+| `contentTypeNosniff` | de browser raadt het bestandstype niet zelf, maar volgt wat de server zegt (zo wordt een "afbeelding" niet als script uitgevoerd) |
+| `frameDeny` | de pagina mag niet in een frame op een andere pagina getoond worden |
+| `referrerPolicy` | beperkt welke adresinformatie (van welke pagina je komt) naar andere sites gaat |
 
-Een middleware doet pas iets als een **router ernaar verwijst**. **HSTS** (alleen nog HTTPS) zet je pas aan als HTTPS blijvend werkt.
+Bij **clickjacking** legt een aanvaller jouw pagina onzichtbaar over een eigen knop, zodat je ongemerkt in jouw applicatie klikt. `frameDeny` verhindert dat.
+
+Een middleware definiëren is niet genoeg: ze doet pas iets als een **router ernaar verwijst**. **HSTS** (HTTP Strict Transport Security) is een header die de browser opdraagt de site een tijd lang alleen nog via HTTPS te openen. Zet dat pas aan als HTTPS blijvend werkt, anders sluit je gebruikers buiten.
 
 ### Rate limiting
 
-Beperkt het aantal verzoeken per tijd. Beslis waarop je telt (IP, gebruiker, sleutel), over welke periode en wat er dan gebeurt. Achter NAT delen veel mensen een IP. Het is geen volledige DDoS-bescherming.
+**Rate limiting** beperkt het aantal verzoeken per tijd, bijvoorbeeld om wachtwoorden raden te vertragen. Te veel verzoeken krijgen code `429`. Beslis waarop je telt (IP, gebruiker, API-sleutel), over welke periode en wat er dan gebeurt. Achter NAT delen veel mensen **een** IP: tel je per IP, dan kan een heel kantoor geblokkeerd worden door een collega. Het is geen volledige bescherming tegen **DDoS** (een aanval die een dienst vanaf veel toestellen overspoelt).
 
 ### Load balancing en health checks
+
+Draait een applicatie op meerdere backends, dan verdeelt de proxy de verzoeken erover: **load balancing**. Daarom heet het onderdeel `loadBalancer`. Een **health check** is een regelmatige controle of een backend verkeer aankan; een ongezonde krijgt niets meer.
 
 ```mermaid
 flowchart TD
@@ -916,7 +1023,9 @@ flowchart TD
     D -.-> C
 ```
 
-Een open poort bewijst niet dat de app werkt; vraag liever een pagina zoals `/health` op. En de proxy zelf is een **single point of failure**: in productie zet je er meerdere.
+Een open poort (TCP-check) bewijst alleen dat er iets luistert, niet dat de app werkt: de databank kan plat liggen. Vraag liever een pagina zoals `/health` op, die een foutcode geeft als er iets mis is.
+
+De proxy zelf is een **single point of failure**: valt hij uit, dan zijn alle applicaties onbereikbaar. In productie zet je er meerdere.
 
 ### Test jezelf
 
@@ -1032,6 +1141,8 @@ Voorzie redundantie.
 
 ## 8. Logs, troubleshooting en testen
 
+Een **access log** noteert per verzoek onder meer tijdstip, hostnaam, pad, statuscode en duur. Een **statuscode** is het getal waarmee een webserver zegt hoe het afliep. Codes die met 2 beginnen zijn gelukt, met 4 een probleem met het verzoek, met 5 een probleem aan de serverkant.
+
 | Code | Betekent vaak | Eerste vraag |
 | --- | --- | --- |
 | 200 | gelukt | is het de juiste inhoud? |
@@ -1039,27 +1150,35 @@ Voorzie redundantie.
 | 403 | geweigerd | welke regel? |
 | 404 | geen route of pad | matchte een router? |
 | 429 | te veel verzoeken | welke limiet? |
-| 502 | backend geeft fout antwoord | naam, poort, protocol? |
+| 502 | proxy krijgt geen geldig antwoord van de backend | naam, poort, protocol? |
 | 503 | geen backend beschikbaar | health checks? |
-| 504 | backend te traag | bereikbaar, timeout? |
+| 504 | backend antwoordt niet op tijd (**timeout**) | bereikbaar, te traag? |
 
-Volg het verzoek stap voor stap en verander een ding per keer:
+Voorbeeld: je zet de backendpoort van de helpdesk op 8088 terwijl de app op 80 luistert. De naam en de route kloppen nog, dus het verzoek komt bij de proxy aan, maar die kan geen verbinding maken: `502`. Een `404` van de proxy betekent daarentegen meestal dat geen enkele router paste, bijvoorbeeld door een tikfout in de `Host`-regel.
+
+### Stap voor stap zoeken
+
+Volg het verzoek en verander **een** ding per keer. Wijzig je er drie tegelijk en werkt het weer, dan weet je niet wat de oorzaak was.
 
 ```mermaid
 flowchart TD
     A[Naam] --> B[Poort van de proxy] --> C[Router matcht] --> D[Middleware] --> E[Service en backend] --> F[Antwoord en inhoud]
 ```
 
-Log nooit wachtwoorden, `Authorization`-headers of sessiecookies.
+### Wat log je niet?
+
+Log nooit wachtwoorden, `Authorization`-headers (daarin zit een wachtwoord of **token**, een digitale toegangssleutel) of sessiecookies. Wie het logbestand leest, kan zich daarmee als die gebruiker voordoen.
 
 ### Vier soorten tests
 
-| Test | Voorbeeld |
-| --- | --- |
-| positief | juiste hostnaam geeft de juiste pagina |
-| negatief | rechtstreeks naar de backend lukt niet |
-| scheiding | de helpdesknaam toont nooit het intranet |
-| foutinjectie | verkeerde backendpoort geeft herkenbaar 502 |
+| Test | Voorbeeld | Toont |
+| --- | --- | --- |
+| positief | juiste hostnaam geeft de juiste pagina | het bedoelde pad werkt |
+| negatief | rechtstreeks naar de backend lukt niet | het onbedoelde pad is dicht |
+| scheiding | de helpdesknaam toont nooit het intranet | routes lopen niet door elkaar |
+| foutinjectie | bewust een verkeerde backendpoort geeft een herkenbare 502 | je herkent de fout later |
+
+Een `200` alleen is geen bewijs: ook de verkeerde applicatie kan netjes `200` antwoorden. Controleer de inhoud. En "de site werkt" zegt niets over wat dicht hoort te zijn.
 
 ### Wat lost wat op?
 
@@ -1072,7 +1191,7 @@ Log nooit wachtwoorden, `Authorization`-headers of sessiecookies.
 | identity provider | wie is de gebruiker? |
 | applicatie | wat mag die daarbinnen? |
 
-Een hostnaam is **geen** autorisatie. Eerst publiceer je correct, daarna koppel je identiteit (les 9 en 10).
+Een **identity provider** is een centrale aanmelddienst; die komt in les 9. Een aparte hostnaam is **geen** autorisatie: iedereen die een netwerkpad naar de proxy heeft, kan die naam opvragen. Eerst publiceer je correct, daarna koppel je identiteit (les 9 en 10).
 
 ### Test jezelf
 
@@ -1198,6 +1317,11 @@ Iedereen met netwerkpad kan vragen.
 | DMZ | Demilitarized Zone | afgeschermde publicatiezone |
 | HSTS | HTTP Strict Transport Security | browser verplicht tot HTTPS |
 | L7 | Layer 7 | applicatielaag |
+| YAML | YAML Ain't Markup Language | tekstformaat voor configuratie |
+| SSH, RDP, SMB | Secure Shell, Remote Desktop Protocol, Server Message Block | beheer, extern bureaublad, bestandsdeling |
+| NAT | Network Address Translation | adressen vertalen |
+| DDoS | Distributed Denial of Service | een dienst vanaf veel toestellen overspoelen |
+| CSS | Cascading Style Sheets | opmaak van een webpagina |
 
 ## Kort overzicht
 

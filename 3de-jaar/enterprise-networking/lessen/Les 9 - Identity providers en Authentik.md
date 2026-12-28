@@ -1,6 +1,6 @@
 # Les 9: Identity providers en Authentik
 
-Les 8 wist welke applicatie een verzoek moest krijgen, maar niet **wie** het stuurde. Deze les is in eigen woorden geschreven bij de theorie van hoofdstuk 9 uit de [cursus Enterprise Networking van Mathieu Leroy](https://github.com/MathieuLeroy2/EnterpriseNetworking-Student/tree/main/Ch9). De workshops en opdrachten staan daar, niet hier.
+Les 8 wist welke applicatie een verzoek moest krijgen, maar niet **wie** het stuurde. Deze les is in eigen woorden geschreven bij de theorie van hoofdstuk 9 uit de [cursus Enterprise Networking van Mathieu Leroy](https://github.com/MathieuLeroy2/EnterpriseNetworking-Student/tree/main/Ch9). De workshops en opdrachten staan daar, niet hier. Voor snel herhalen is er de [samenvatting van hoofdstuk 9](../samenvattingen/Hoofdstuk%209%20-%20Identity%20providers%20en%20Authentik%20-%20samenvatting.md).
 
 > [!NOTE]
 > Blauwe blokken met **Extra** staan niet in de cursus. Het voorbeeldbedrijf **Vandaele Logistiek** en zijn namen zijn verzonnen voor deze les.
@@ -25,22 +25,40 @@ flowchart TD
 
 ## 1. Centrale identiteit
 
-Houdt elke applicatie eigen accounts bij, dan krijg je verschillende wachtwoordregels, vergeten accounts na vertrek en logs op tien plaatsen.
+Een **account** is de registratie van een persoon in een systeem: een gebruikersnaam, een manier om te bewijzen dat jij het bent en eventueel rechten. Alles wat een systeem over wie je bent bijhoudt, noem je je **identiteit**.
 
-Een **identity provider** (IdP) meldt gebruikers op een plaats aan. De applicaties vertrouwen zijn antwoord.
+Houdt elke applicatie eigen accounts bij (**lokale accounts**), dan moet iemand die bij Vandaele begint een account krijgen in het intranet, in de helpdesk, in de monitoring, enzovoort. Dat geeft problemen:
+
+- elke app heeft eigen wachtwoordregels en bewaart zelf wachtwoorden;
+- vertrekt iemand, dan moet elk account apart uitgeschakeld worden, en er wordt er al eens een vergeten;
+- een **slapend account** is zo'n ongebruikt account dat nog werkt. Niemand kijkt ernaar, dus het vergroot het **aanvalsoppervlak** (het geheel van plekken waar een aanvaller kan proberen binnen te raken);
+- gebruikt iemand overal hetzelfde wachtwoord, dan opent een lek in de zwakste app ook de andere;
+- de aanmeldlogs staan op tien plaatsen.
+
+Een **identity provider** (IdP) is een centrale dienst die gebruikers aanmeldt en aan applicaties meldt wie ze zijn. De applicaties controleren zelf geen wachtwoorden meer: ze vertrouwen het antwoord van de IdP. Authentik, verderop in deze les, is zo'n IdP.
 
 ![Een gebruiker meldt zich een keer aan bij de identity provider en opent daarna meerdere applicaties](assets/sso.svg)
 
 | Voordeel | Concreet |
 | --- | --- |
 | een levenscyclus | in dienst, functiewijziging en vertrek op een plaats |
-| een MFA-beleid | niet per app |
-| consistente groepen | elke app krijgt dezelfde informatie |
+| een MFA-beleid | de tweede controle bij het aanmelden (zie deel 5) niet per app regelen |
+| consistente groepen | elke app krijgt dezelfde informatie over wie bij welk team hoort |
 | centrale logs | aanmeldingen samen |
 
-Nadeel: valt de IdP uit of is ze verkeerd ingesteld, dan liggen **veel** applicaties tegelijk plat. Het is kritieke infrastructuur.
+Voorbeeld: Sam verhuist van support naar IT. Met lokale accounts pas je in elke applicatie rechten aan. Met een IdP haal je Sam uit de groep `vdl-support` en zet je hem in `vdl-it`; de gekoppelde applicaties krijgen de nieuwe groep te zien.
 
-Een **slapend account** is een ongebruikt account dat nog werkt; het vergroot het aanvalsoppervlak. Hergebruikt iemand een wachtwoord, dan opent een lek in de ene app ook de andere. Leg vast wat de **bron van waarheid** is: de plaats die identiteit en groepen bepaalt.
+Vertrekt Sam, dan schakel je het account op die ene plaats uit: nieuwe centrale logins zijn daarna geblokkeerd. Sessies die al liepen, moet je apart nakijken (zie deel 3).
+
+### Het nieuwe risico
+
+Alles hangt nu aan **een** dienst. Valt de IdP uit, dan kan niemand zich nog aanmelden en liggen veel applicaties tegelijk plat. Is ze verkeerd ingesteld, dan geldt de fout overal. Het is **kritieke infrastructuur**: die verdient back-ups, bewaking en goed beheer.
+
+### Bron van waarheid
+
+Leg vast welk systeem gelijk heeft over wie bestaat en in welke groep zit: de **bron van waarheid**. Dat kan de IdP zelf zijn of een systeem daarachter, zoals de personeelsdatabank. Zonder die afspraak wijzigt iemand een groep op de ene plaats en wordt ze later vanuit de andere weer overschreven.
+
+De IdP vervangt de logica van de applicatie niet. De helpdesk moet nog altijd zelf weten wat een ticket is en wie het mag sluiten.
 
 ### Test jezelf
 
@@ -156,16 +174,44 @@ Een ontwerpvraag.
 
 ## 2. Authenticatie en autorisatie
 
+Twee woorden die op elkaar lijken en vaak verward worden:
+
 | | Vraag | Voorbeeld |
 | --- | --- | --- |
 | **authenticatie** | wie ben je? | wachtwoord, passkey, certificaat |
 | **autorisatie** | wat mag je? | alleen IT ziet het monitoringdashboard |
 
-*Authenticated is niet hetzelfde als authorized.* Kunnen aanmelden betekent niet dat je elke app mag openen.
+**Authenticatie** is het controleren van een bewering. Sam zegt "ik ben Sam", en het systeem vraagt bewijs: een wachtwoord, een code, een **passkey** (een sleutel op je toestel die je ontgrendelt met vinger of pincode, in plaats van een wachtwoord) of een **certificaat** (een digitaal identiteitsbewijs).
 
-De applicatie die op de IdP vertrouwt heet **service provider** (SAML) of **client / relying party** (OIDC). Ze krijgt normaal **niet** je wachtwoord, wel een ondertekend resultaat dat ze moet controleren.
+**Autorisatie** is de beslissing wat die bewezen identiteit mag. Daarvoor moet je eerst weten wie het is, dus authenticatie komt altijd eerst.
 
-De IdP levert identiteit en context. Wat een ticket of factuur is en wie het mag wijzigen, weet de applicatie zelf.
+```mermaid
+flowchart TD
+    A[Sam zegt: ik ben Sam] --> B{Authenticatie: klopt dat?}
+    B -->|nee| X[Niet aangemeld]
+    B -->|ja| C{Autorisatie: mag Sam dit?}
+    C -->|nee| Y[Aangemeld, toch geweigerd]
+    C -->|ja| Z[Toegang]
+```
+
+*Authenticated is niet hetzelfde als authorized.* Sam kan zich perfect aanmelden en toch het monitoringdashboard niet mogen openen. "Hij kan inloggen, dus hij mag erin" is de klassieke denkfout.
+
+### Wie vertrouwt op wie?
+
+De applicatie die de aanmelding aan de IdP overlaat, krijgt een naam die afhangt van het protocol (de afgesproken "taal", zie deel 6):
+
+| Protocol | De applicatie heet |
+| --- | --- |
+| SAML | **service provider** |
+| OIDC | **client** of **relying party** ("de partij die vertrouwt") |
+
+De applicatie krijgt normaal **niet** je wachtwoord. Dat tik je alleen in op de pagina van de IdP. De applicatie ontvangt een **ondertekend resultaat**: een bericht met een digitale handtekening van de IdP, zoals "dit is Sam, om 9.02 uur aangemeld". Ze mag dat niet blind geloven, maar moet controleren of de handtekening klopt, of het van de juiste IdP komt, voor haar bedoeld is en niet verlopen is.
+
+Een vergelijking: aan de balie van een bedrijf toon je je identiteitskaart (authenticatie) en krijg je een badge. De deur van de serverruimte kijkt of jouw badge daar binnen mag (autorisatie). De deur heeft je identiteitskaart nooit gezien, maar controleert wel of de badge echt is.
+
+### Waar wordt wat beslist?
+
+De IdP levert **identiteit en context** (naam, groepen, hoe je aanmeldde) en kan beslissen of je een applicatie überhaupt mag openen. Wat je **binnen** de applicatie mag, weet alleen de applicatie zelf: wie een factuur mag bekijken, wie ze mag wijzigen.
 
 ### Test jezelf
 
@@ -281,7 +327,9 @@ Autorisatie steunt op identiteit.
 
 ## 3. Single sign-on en sessies
 
-**SSO**: een keer aanmelden, daarna meerdere apps openen zonder opnieuw je wachtwoord.
+**SSO** (Single Sign-On, eenmalig aanmelden) betekent dat je je een keer bij de IdP aanmeldt en daarna meerdere applicaties opent zonder opnieuw je wachtwoord te geven.
+
+Dat werkt met **sessies**. Het web onthoudt van zichzelf niet wie je bent: elk verzoek staat los. Na het aanmelden geeft een server daarom een **sessiecookie**, een klein geheim kaartje dat je browser bewaart en bij elk volgend verzoek meestuurt. Zolang dat geldig is, loopt je **sessie**.
 
 ```mermaid
 sequenceDiagram
@@ -299,21 +347,39 @@ sequenceDiagram
     I-->>S: terug zonder wachtwoord
 ```
 
-Er zijn minstens **twee soorten sessies**:
+De helpdesk stuurt Sam ook naar de IdP. Die herkent aan de cookie dat Sam al aangemeld is, en stuurt hem meteen terug met een nieuw bewijs voor de helpdesk. Voor Sam lijkt het alsof er niets gebeurde.
+
+Er zijn minstens **twee soorten sessies**, elk met hun eigen cookie en vervaltijd:
 
 | Sessie | Bij wie |
 | --- | --- |
 | IdP-sessie | identity provider |
 | applicatiesessie | elke app apart |
 
+Daarom doet uitloggen niet altijd wat je denkt:
+
 | Actie | Gevolg |
 | --- | --- |
-| uitloggen uit een app | de IdP-sessie kan blijven |
+| uitloggen uit een app | de IdP-sessie kan blijven; opnieuw openen lukt dan zonder wachtwoord |
 | uitloggen uit de IdP | apps kunnen hun eigen sessie houden |
 | account uitschakelen | geen nieuwe logins; bestaande sessies nakijken |
-| sessies intrekken | opnieuw aanmelden verplicht |
+| sessies intrekken | ze worden ongeldig, opnieuw aanmelden verplicht |
 
-Een gestolen SSO-sessie opent veel deuren. Daarom: korte sessies, veilige cookies, TLS, MFA, kunnen intrekken en loggen.
+### Het risico en de maatregelen
+
+Steelt iemand je IdP-sessiecookie, dan hoeft hij je wachtwoord niet meer: hij opent alle gekoppelde applicaties. Daartegen:
+
+| Maatregel | Wat het beperkt |
+| --- | --- |
+| korte sessieduur | een gestolen sessie is maar korte tijd bruikbaar |
+| veilige cookies | instellingen waardoor scripts ze niet kunnen lezen en ze alleen over HTTPS gaan |
+| **TLS** (de versleuteling van HTTPS) | cookies en wachtwoorden zijn onderweg niet leesbaar |
+| MFA | een gestolen wachtwoord alleen volstaat niet om een sessie te krijgen |
+| intrekken en loggen | ingrijpen bij verlies, vertrek of verdacht gedrag |
+
+### Wanneer is SSO geslaagd?
+
+Niet als Sam kan inloggen, maar als ook iemand die **niet** mag, geweigerd wordt. Test dus positief en negatief.
 
 ### Test jezelf
 
@@ -429,32 +495,53 @@ Anders zijn ze leesbaar.
 
 ## 4. Groepen, rollen, policies en lifecycle
 
+Toegang per persoon instellen wordt bij honderd medewerkers en tien applicaties onhoudbaar. Daarom werk je met groepen.
+
 | Begrip | Betekenis |
 | --- | --- |
-| gebruiker | een identiteit met attributen en een status |
-| groep | gebruikers met iets gemeenschappelijks, zoals `vdl-it` |
-| rol | een bundel rechten |
-| policy | een voorwaarde |
-| **binding** | koppelt een gebruiker, groep of policy aan bijvoorbeeld een applicatie |
+| **gebruiker** | een identiteit met attributen (naam, e-mail) en een status (actief of niet) |
+| **groep** | gebruikers met iets gemeenschappelijks, zoals `vdl-it` |
+| **rol** | een bundel rechten |
+| **policy** | een voorwaarde, bijvoorbeeld "alleen met MFA" |
+| **binding** | koppelt een gebruiker, groep of policy aan iets, bijvoorbeeld een applicatie |
+
+Een groep op zich geeft geen toegang. Pas met een binding, "de applicatie Portaal is gebonden aan de groep `vdl-employees`", geldt de regel. Kies namen die zeggen waarom de groep bestaat: `vdl-finance` is duidelijk, `groep1` niet.
+
+**Least privilege**: iemand krijgt alleen toegang als er een zakelijke reden voor is, niet omdat zijn account toevallig bestaat.
 
 Drie dingen die op elkaar lijken:
 
 | Type | Geldt voor |
 | --- | --- |
-| IdP-groep | toegang tot apps en claims |
+| IdP-groep | toegang tot apps, en informatie die aan apps doorgegeven wordt |
 | Authentik-rol | beheerrechten **in Authentik zelf** |
-| applicatierol | rechten binnen de doelapp |
+| applicatierol | rechten binnen de doelapp, zoals `ticket-agent` |
 
-Controleer wat er gebeurt **zonder** binding: dat kan breder zijn dan je denkt.
+Controleer wat er gebeurt **zonder** binding. In Authentik mag standaard elke aangemelde gebruiker een applicatie openen die geen enkele binding heeft. Dat is veel breder dan je zou denken.
 
 ### Joiner, mover, leaver
+
+Een account heeft een **levenscyclus** (identity lifecycle), meestal in drie momenten.
 
 ```mermaid
 flowchart TD
     A[Joiner: account, groepen, MFA, einddatum] --> B[Mover: oude rechten weg, nieuwe erbij] --> C[Leaver: uitschakelen, sessies en tokens intrekken]
 ```
 
-De **mover** is verraderlijk: nieuwe rechten komen erbij, oude blijven hangen. Bij een **leaver** is alleen het wachtwoord wijzigen niet genoeg: denk ook aan sessies, tokens, app-wachtwoorden en eigenaarschap.
+- **Joiner** (nieuwe medewerker): account aanmaken, alleen de groepen die bij de functie horen, MFA registreren. Een tijdelijk of extern account krijgt een **eigenaar** (wie volgt het op) en een **einddatum**.
+- **Mover** (andere functie): de verraderlijke fase. Nieuwe rechten worden snel toegevoegd omdat iemand ze nodig heeft; de oude blijven hangen omdat niemand erover klaagt. Na enkele jobs heeft zo iemand toegang tot veel te veel.
+- **Leaver** (vertrek): alleen het wachtwoord wijzigen is niet genoeg.
+
+Waarom niet? Na het aanmelden bestaan er nog andere dingen die los van het wachtwoord werken:
+
+| Blijft anders werken | Wat het is |
+| --- | --- |
+| actieve sessies | een browser die al aangemeld is |
+| **tokens** | digitale toegangsbewijzen die aan een app uitgegeven zijn |
+| app-wachtwoorden | aparte wachtwoorden voor programma's die geen loginpagina kunnen tonen |
+| eigenaarschap | applicaties of geheimen die niemand anders beheert |
+
+Schakel dus het account uit, trek sessies en tokens in, en draag het eigenaarschap over.
 
 ### Test jezelf
 
@@ -570,28 +657,40 @@ Ze kan te breed zijn.
 
 ## 5. MFA
 
+Een wachtwoord kan geraden, hergebruikt, gelekt of via een valse pagina ontfutseld worden. **MFA** (multi-factorauthenticatie) vraagt daarom minstens twee bewijzen uit **verschillende categorieën**:
+
 | Factor | Voorbeeld |
 | --- | --- |
-| iets wat je weet | wachtwoord |
-| iets wat je hebt | authenticator, hardwaresleutel |
+| iets wat je weet | wachtwoord, pincode |
+| iets wat je hebt | authenticator-app, hardwaresleutel |
 | iets wat je bent | vingerafdruk |
 
-Twee wachtwoorden zijn **geen** MFA: het is twee keer dezelfde soort.
+Twee wachtwoorden, of een wachtwoord en een pincode, zijn **geen** MFA: het is twee keer iets wat je weet. Wie het ene kan stelen, kan meestal ook het andere stelen. Met MFA is een gestolen wachtwoord op zichzelf niet meer genoeg.
 
 ### TOTP
 
-Server en app delen een geheim en berekenen uit dat geheim en de tijd dezelfde code, elke 30 seconden een nieuwe.
+**TOTP** (Time-based One-Time Password) is de zescijferige code uit een authenticator-app. Bij het registreren toont de IdP een QR-code met een **geheim**. App en server bewaren allebei dat geheim. Elk rekent vervolgens uit het geheim **en de huidige tijd** dezelfde code uit, elke 30 seconden een nieuwe. Er wordt niets verstuurd, dus de app werkt ook zonder netwerk.
+
+> [!NOTE]
+> **Extra** (niet uit de cursus)
+> De tijd wordt geteld als het aantal blokken van 30 seconden sinds 1 januari 1970. Staat die teller op 1 000 000 010 seconden, dan is het blok `floor(1000000010 / 30) = 33333333` en blijft de code nog 10 seconden geldig. Die blokteller gaat samen met het geheim door een hashfunctie (HMAC) en daaruit komen de zes cijfers.
+
+Loopt de klok van de server of het toestel te ver verkeerd, dan rekenen ze met een ander blok en wordt een juiste code geweigerd.
 
 | Sterk | Zwak |
 | --- | --- |
-| werkt offline, overal ondersteund | een code kan op een valse pagina ingevuld worden (phishing) |
+| werkt offline, overal ondersteund | een code kan op een valse pagina ingevuld worden |
 | eenvoudig | wie het geheim kopieert, maakt dezelfde codes; klok moet juist staan |
 
-Voor beheerders zijn **passkeys** of hardwaresleutels beter: die weerstaan phishing.
+**Phishing** is je naar een nagemaakte loginpagina lokken. Tik je daar wachtwoord en TOTP-code in, dan kan de aanvaller ze meteen op de echte pagina gebruiken. TOTP beschermt daar dus niet volledig tegen. **Passkeys** en **hardwaresleutels** (een USB- of NFC-stick) wel: ze werken alleen op de echte website, omdat de browser controleert voor welk adres de sleutel gemaakt is. Voor beheerders zijn ze daarom beter.
 
-Bewaar **herstelcodes** veilig: ze zijn een weg langs MFA.
+### Herstelcodes
 
-**Registreren is niet afdwingen.** Test dus of de tweede factor echt gevraagd wordt, en of je **zonder** toch niet binnenraakt.
+Verlies je je telefoon, dan zijn er **herstelcodes**: een lijstje eenmalige codes dat je bij het registreren krijgt. Ze vervangen de tweede factor, dus het is een weg **langs** MFA. Bewaar ze veilig en apart van je wachtwoord.
+
+### Registreren is niet afdwingen
+
+Dat iemand een authenticator **kan** toevoegen, of zelfs toegevoegd heeft, betekent niet dat de code bij het aanmelden gevraagd wordt. Het moet in de loginstappen zitten als verplichte controle. Test dus of de tweede factor echt gevraagd wordt, en vooral of je **zonder** toch niet binnenraakt. Die negatieve test is de belangrijkste.
 
 ### Test jezelf
 
@@ -707,6 +806,8 @@ Ze zijn een weg langs MFA.
 
 ## 6. Protocollen
 
+Een **protocol** is een afspraak over welke berichten twee systemen uitwisselen. Er zijn er vier die je moet kunnen plaatsen.
+
 | Protocol | Beantwoordt | Gebruik |
 | --- | --- | --- |
 | **LDAP** | wie bestaat er en in welke groep? | oudere apps, directory |
@@ -714,12 +815,30 @@ Ze zijn een weg langs MFA.
 | **OAuth 2.0** | mag deze app namens iemand een API gebruiken? | gedelegeerde toegang |
 | **OIDC** | wie is deze aangemelde gebruiker? | moderne webapps |
 
-- Een **LDAP-bind** controleert een wachtwoord, maar de app toont dan nog haar eigen loginpagina: geen echte SSO.
-- **SAML** stuurt een ondertekende **assertion** naar de callback van de app. Fouten in certificaat of metadata breken alles.
-- **OAuth 2.0 is op zich geen loginprotocol.** Het geeft een access token voor een API.
-- **OIDC** bouwt op OAuth en voegt het **ID token** toe.
+### LDAP
 
-Bij OAuth is de **resource owner** meestal de gebruiker die toestemming geeft, en de **resource server** de API die je met het token aanspreekt.
+**LDAP** (Lightweight Directory Access Protocol) bevraagt een **directory**: een soort telefoonboek met gebruikers en groepen, zoals Active Directory. Een **LDAP-bind** is een aanmeldpoging bij die directory: de app stuurt naam en wachtwoord en hoort of ze kloppen. Maar de app toont daarvoor haar **eigen** loginpagina en krijgt je wachtwoord in handen. Met alleen LDAP heb je dus meestal geen echte SSO: wel hetzelfde wachtwoord overal, maar je tikt het telkens opnieuw.
+
+### SAML
+
+**SAML** (Security Assertion Markup Language) is SSO voor de browser met berichten in **XML** (een tekstformaat met tags). De IdP stuurt via de browser een ondertekende **assertion** ("verklaring": dit is Sam, met deze groepen) naar de **callback** van de app, het adres waarop ze het antwoord verwacht. Beide kanten wisselen vooraf **metadata** uit: een XML-bestand met adressen en certificaten. Klopt een certificaat of adres daarin niet, dan mislukt elke aanmelding. Vraagt een **SaaS**-dienst (software die je als onlinedienst gebruikt) om metadata-XML, dan kies je SAML.
+
+### OAuth 2.0
+
+Een **API** (Application Programming Interface) is een ingang waarlangs programma's met elkaar praten. Stel dat een planningsapp je agenda wil lezen. Je wil haar niet je wachtwoord geven. Met **OAuth 2.0** geef je toestemming, en de app krijgt een **access token**: een beperkt toegangsbewijs voor die ene API.
+
+| Rol | Wie |
+| --- | --- |
+| **resource owner** | meestal de gebruiker, die toestemming geeft |
+| **client** | de app die toegang vraagt |
+| **authorization server** | wie de tokens uitgeeft (de IdP) |
+| **resource server** | de API die je met het token aanspreekt |
+
+OAuth 2.0 is op zich **geen loginprotocol**: het access token zegt "de drager mag dit", niet "de drager is Sam".
+
+### OIDC
+
+**OIDC** (OpenID Connect) bouwt bovenop OAuth 2.0 en voegt het **ID token** toe: een ondertekend bericht voor de app dat zegt wie zich aanmeldde. Voor de login van een moderne webapp kies je OIDC.
 
 ### Test jezelf
 
@@ -835,32 +954,27 @@ Die geeft toestemming.
 
 ## 7. De OIDC authorization code flow
 
+De gebruikelijke manier van aanmelden met OIDC heet de **authorization code flow**. Een **flow** is de volgorde van stappen. Doorloop ze hieronder.
+
 <StappenSpeler reeks="oidc-login" />
 
-De browser ziet alleen een **korte, eenmalige code**. De tokens gaan rechtstreeks van server naar server.
+Het idee: de browser van de gebruiker ziet alleen een **korte, eenmalige code**, een soort afhaalbonnetje. De app ruilt die code zelf in, rechtstreeks van server naar server, aan het **token endpoint** van de IdP (het adres dat tokens uitdeelt). Daarbij toont ze haar client secret. De tokens komen zo niet in de adresbalk of de browsergeschiedenis terecht.
 
-| Controle van de app | Beschermt tegen |
-| --- | --- |
-| `state` | vervalste of verwisselde flows |
-| issuer | tokens van een andere IdP |
-| handtekening | zelfgemaakte tokens |
-| audience | token voor een andere app |
-| geldigheid | verlopen tokens |
-| `nonce` | hergebruik uit een andere login |
+### Client ID, secret en redirect URI
 
-### Redirect URI, client ID en secret
+Een app moet vooraf bij de IdP geregistreerd zijn. Ze krijgt een **client ID** (haar naam, niet geheim) en een **client secret** (haar wachtwoord, wel geheim). Het secret hoort niet in code in Git, in screenshots, in browsercode of in een mobiele app, want gebruikers kunnen die inspecteren. Het moet ook vervangbaar zijn.
+
+De **redirect URI** is het adres waar de IdP de browser met de code naartoe stuurt. De IdP aanvaardt alleen geregistreerde adressen, anders zou een aanvaller de code naar zich toe kunnen laten sturen.
 
 | Redirect URI | Oordeel |
 | --- | --- |
 | `https://portaal.vandaele.internal/callback` | goed: exact en HTTPS |
-| `https://portaal.vandaele.internal/*` | te breed |
+| `https://portaal.vandaele.internal/*` | te breed: elke pagina op die site kan de code ontvangen |
 | adres van een ander domein | fout |
-
-De **client ID** is niet geheim. Het **client secret** wel: niet in code, Git, screenshots of een app op het toestel van de gebruiker, en het moet vervangbaar zijn.
 
 ### Tokens
 
-Een **ID token** is meestal een **JWT**:
+Een **ID token** is meestal een **JWT** (JSON Web Token): drie stukken tekst met punten ertussen. **JSON** is een eenvoudig formaat met `naam: waarde`-paren.
 
 ```text
 header.payload.signature
@@ -868,27 +982,38 @@ header.payload.signature
 
 | Regel | Wat doet het? |
 | --- | --- |
-| `header` | welk type en welk algoritme |
-| `payload` | de claims |
+| `header` | welk type en welk ondertekeningsalgoritme |
+| `payload` | de **claims**: beweringen over de gebruiker en het token |
 | `signature` | bewijst dat de IdP het maakte en dat niets gewijzigd is |
 
-**Decoderen is niet valideren.** Iedereen kan zoiets maken; pas na controle mag je het vertrouwen.
+Header en payload zijn alleen gecodeerd, niet versleuteld: iedereen kan ze lezen, en iedereen kan zelf zoiets maken. **Decoderen is niet valideren.** Pas na controle mag je het vertrouwen.
 
 | Claim | Betekenis |
 | --- | --- |
-| `iss` | wie het uitgaf |
-| `sub` | vaste unieke sleutel van de gebruiker (beter dan e-mail) |
-| `aud` | voor welke app |
-| `exp`, `iat` | verval en uitgifte |
+| `iss` (issuer) | wie het uitgaf |
+| `sub` (subject) | vaste unieke sleutel van de gebruiker; beter dan e-mail, want een adres kan veranderen |
+| `aud` (audience) | voor welke app het bedoeld is |
+| `exp`, `iat` | wanneer het vervalt en wanneer het uitgegeven is |
 | `email`, `name`, `groups` | extra gegevens |
+
+| Controle van de app | Beschermt tegen |
+| --- | --- |
+| `state` terug gelijk aan wat ze meegaf | vervalste of verwisselde browserflows |
+| issuer | tokens van een andere IdP |
+| handtekening | zelfgemaakte of gewijzigde tokens |
+| audience | een token dat voor een andere app bedoeld was |
+| geldigheid | verlopen tokens |
+| `nonce` | hergebruik van een token uit een andere login |
+
+`state` en `nonce` zijn willekeurige waarden die de app bij de start bedenkt en onthoudt. `state` komt terug bij de redirect, `nonce` zit in het ID token.
 
 | Token | Voor wie |
 | --- | --- |
 | ID token | de app, om te weten wie je bent |
-| access token | een API; behandel het als geheim |
-| refresh token | nieuwe access tokens halen; extra beschermen |
+| access token | een API; behandel het als geheim, want wie het heeft, kan het gebruiken |
+| refresh token | om nieuwe access tokens te halen zonder opnieuw aan te melden; extra beschermen |
 
-**Scopes** vragen informatie: `openid` (verplicht), `profile`, `email`, `offline_access`. Vraag niet meer dan nodig.
+Met **scopes** zegt de app welke informatie of rechten ze vraagt: `openid` (verplicht, activeert OIDC), `profile`, `email`, `offline_access` (vraagt een refresh token). Vraag niet meer dan nodig.
 
 ### Test jezelf
 
@@ -1004,18 +1129,36 @@ Ze activeert OIDC.
 
 ## 8. Authentik: application en provider
 
+**Authentik** is de identity provider uit de cursus. Om een applicatie te koppelen, maak je er twee objecten aan, die elk een andere vraag beantwoorden.
+
 | | Application | Provider |
 | --- | --- | --- |
 | gaat over | welke app, en wie mag erin | met welk protocol en welke instellingen |
-| bevat | naam, launch URL, **bindings** | client ID en secret, redirect URI's, scopes, sleutel |
+| bevat | naam, launch URL, **bindings** | client ID en secret, redirect URI's, scopes, ondertekeningssleutel |
 
-| Probleem | Kijk bij |
-| --- | --- |
-| app onzichtbaar of toegang geweigerd | application en bindings |
-| redirect URI geweigerd | provider |
-| secret werkt niet of verkeerde claims | provider |
+De **application** is de app zoals gebruikers en beheerders haar zien. De **launch URL** is het adres dat opent als je in het portaal van Authentik (het overzicht met je apps) op de tegel klikt. De **provider** is de technische kant: hoe praat Authentik met die app. Voor OIDC staan daar de client ID, het secret, de toegelaten redirect URI's, de scopes en de sleutel waarmee tokens ondertekend worden. De application verwijst naar haar provider.
 
-Voorbeeld van een toegangsmatrix:
+```mermaid
+flowchart LR
+    G[Groep vdl-employees] -->|binding| A[Application: wie en wat] -->|gebruikt| P[Provider: hoe] --- APP[De applicatie]
+```
+
+Heb je wel een application maar geen provider, dan is er een tegel en eventueel een toegangsregel, maar de app kan niet via OIDC aanmelden: er is geen client ID, geen redirect URI, niets om mee te praten.
+
+Een **mapping** bij de provider bepaalt welke gegevens van de gebruiker als welke claim meegegeven worden.
+
+### Waar zoek je bij een probleem?
+
+| Probleem | Kijk bij | Waarom |
+| --- | --- | --- |
+| app onzichtbaar in het portaal of toegang geweigerd | application en bindings | daar staat wie erin mag |
+| redirect URI geweigerd | provider | daar is ze geregistreerd |
+| secret werkt niet | provider | daar hoort het secret |
+| verkeerde of ontbrekende claims | provider, scopes en mappings | daar wordt de tokeninhoud bepaald |
+
+### Een toegangsmatrix
+
+Schrijf vooraf op wie wel en niet binnen mag; dat is meteen je testplan.
 
 | Gebruiker | Groep | Portaal |
 | --- | --- | --- |
@@ -1024,7 +1167,9 @@ Voorbeeld van een toegangsmatrix:
 | externe Noa | `vdl-partners` | deny |
 | Sam, uitgeschakeld | `vdl-employees` | deny |
 
-Test **altijd** iemand die geweigerd moet worden: anders merk je niet dat iedereen binnen kan.
+Noa is geen lid van `vdl-employees` en het portaal is alleen aan die groep gebonden: **deny**. Een uitgeschakelde Sam zit nog in de juiste groep, maar kan zich niet meer aanmelden.
+
+Test **altijd** iemand die geweigerd moet worden. Een geslaagde login van Sam toont alleen dat het pad werkt. Als je de binding vergeten bent, slaagt Sam ook, en merk je niet dat iedereen binnen kan.
 
 ### Test jezelf
 
@@ -1142,20 +1287,24 @@ Lifecycle aantonen.
 
 ### Auditlogs
 
+Een **auditlog** is een logboek van wie wat deed en wanneer. Het **voorkomt** niets, maar je kan er misbruik mee opmerken en achteraf uitzoeken wat er gebeurde.
+
 | Gebeurtenis | Toont |
 | --- | --- |
-| geslaagde en mislukte logins | wie, wanneer, brute force |
+| geslaagde en mislukte logins | wie, wanneer; veel mislukkingen wijzen op **brute force** (wachtwoorden raden) |
 | MFA-controle | of de factor echt gevraagd werd |
 | groeps- en configuratiewijzigingen | waarom toegang veranderde |
-| policy deny | dat de grens werkt |
+| policy deny | dat de grens ook echt afgedwongen wordt |
 
-Kijk naar tijd, gebruiker, bronadres, app en resultaat. Zet nooit tokens of wachtwoorden in een verslag.
+Kijk naar tijd, gebruiker, bronadres, app en resultaat. Zet nooit volledige tokens of wachtwoorden in een verslag of screenshot: wie het leest, kan ze gebruiken.
 
 ### Service accounts
 
-Niet elke identiteit is een mens. Een back-up of pipeline krijgt een **eigen** account met eigenaar, beperkt doel, roteerbare sleutel en einddatum. Nooit een persoonlijk account voor automatisatie.
+Niet elke identiteit is een mens. Een back-up die 's nachts draait, of een **pipeline** (een reeks geautomatiseerde stappen, bijvoorbeeld om software uit te rollen), moet ook kunnen aanmelden. Daarvoor dient een **service account**: een identiteit voor een systeem. Het krijgt een eigen eigenaar, een beperkt doel, een **roteerbare** sleutel (die je kan vervangen) en liefst een einddatum.
 
-Interactieve MFA past meestal niet bij machine-to-machine; daarvoor bestaan andere flows.
+Gebruik nooit een persoonlijk account voor automatisatie. Vertrekt die persoon en wordt zijn account uitgeschakeld, dan stopt de back-up. Bovendien heeft een mens meestal veel meer rechten dan de taak nodig heeft.
+
+Een script kan geen code van een telefoon overtikken. Interactieve MFA past dus meestal niet bij **machine-to-machine**-verkeer (systeem praat met systeem); daarvoor bestaan andere flows met een geheim of certificaat.
 
 ### Plaatsing
 
@@ -1164,9 +1313,19 @@ flowchart TD
     A[Gebruikers] -->|HTTPS| B[Reverse proxy] --> C[Identity provider] --> D[Database en geheimen]
 ```
 
-Denk aan stabiele DNS-naam (de issuer), TLS, back-up, redundantie, **juiste tijd** (tokens en TOTP), bewaking van de signing keys en een afgeschermde beheerinterface.
+De IdP staat typisch achter een reverse proxy. Denk aan:
 
-Een labo gebruikt soms HTTP op localhost. In productie zouden wachtwoorden en tokens zo leesbaar zijn.
+| Aandachtspunt | Waarom |
+| --- | --- |
+| stabiele DNS-naam | die naam zit in de issuer van elk token |
+| TLS | wachtwoorden en tokens mogen niet leesbaar zijn |
+| back-up van database en configuratie | daarin zitten gebruikers, groepen en koppelingen; zonder herstel kan niemand aanmelden |
+| redundantie | een uitval raakt alle apps |
+| juiste tijd (met **NTP**, tijdsynchronisatie) | tokens vervallen op een tijdstip en TOTP rekent met de tijd |
+| bewaking van de signing keys | wie de ondertekeningssleutel heeft, kan zelf geldige tokens maken |
+| afgeschermde beheerinterface | alleen wie beheert, vanaf beperkte netwerken |
+
+Een labo gebruikt soms HTTP op **localhost** (je eigen toestel), omdat het verkeer de computer niet verlaat. In productie gaan wachtwoorden en tokens over een echt netwerk en zouden ze zonder TLS leesbaar zijn.
 
 ### Test jezelf
 
@@ -1293,6 +1452,11 @@ Een labkeuze.
 | OIDC | OpenID Connect | identiteit bovenop OAuth 2.0 |
 | JWT | JSON Web Token | ondertekend token |
 | RBAC | Role-Based Access Control | rechten via rollen |
+| API | Application Programming Interface | ingang waarlangs programma's praten |
+| XML, JSON | Extensible Markup Language, JavaScript Object Notation | tekstformaten voor gegevens |
+| SaaS | Software as a Service | software als onlinedienst |
+| TLS | Transport Layer Security | versleuteling van onder meer HTTPS |
+| NTP | Network Time Protocol | klokken gelijkzetten |
 
 ## Kort overzicht
 

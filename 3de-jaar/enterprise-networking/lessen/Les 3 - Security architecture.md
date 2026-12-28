@@ -1,6 +1,6 @@
 # Les 3: Security architecture
 
-Deze les legt uit hoe je een netwerk ontwerpt waarin alleen verantwoord verkeer mogelijk is. Ze is in eigen woorden geschreven bij de theorie van hoofdstuk 3 uit de [cursus Enterprise Networking van Mathieu Leroy](https://github.com/MathieuLeroy2/EnterpriseNetworking-Student/tree/main/Ch3). De workshops en opdrachten staan daar, niet hier.
+Deze les legt uit hoe je een netwerk ontwerpt waarin alleen verantwoord verkeer mogelijk is. Ze is in eigen woorden geschreven bij de theorie van hoofdstuk 3 uit de [cursus Enterprise Networking van Mathieu Leroy](https://github.com/MathieuLeroy2/EnterpriseNetworking-Student/tree/main/Ch3). De workshops en opdrachten staan daar, niet hier. Voor snel herhalen is er de [samenvatting van hoofdstuk 3](../samenvattingen/Hoofdstuk%203%20-%20Security%20architecture%20-%20samenvatting.md).
 
 > [!NOTE]
 > Blauwe blokken met **Extra** staan niet in de cursus. Het voorbeeldbedrijf **Vandaele Logistiek** en zijn adressen zijn verzonnen voor deze les.
@@ -33,6 +33,18 @@ flowchart TD
     A[Bedrijfseis] --> B[Noodzakelijke verkeersstroom] --> C[Zones en grens] --> D[Controlepunt en regel] --> E[Test dat het werkt en dat het geblokkeerd is]
 ```
 
+Wat woorden vooraf, want de les gebruikt ze overal:
+
+| Woord | Wat het is |
+| --- | --- |
+| **VLAN** en **subnet** | een apart virtueel netwerk op een switch, met zijn eigen blok IP-adressen |
+| **Routering** | verkeer van het ene subnet naar het andere sturen |
+| **ACL** (*Access Control List*) | lijst met regels op een router of switch die verkeer toelaat (*permit*) of weigert (*deny*) |
+| **Firewall** | toestel of software die verkeer tussen netwerken controleert volgens een beleid |
+| **Protocol en poort** | welke dienst het is, bijvoorbeeld HTTPS op TCP-poort 443 of SSH (beheer op afstand) op TCP 22 |
+
+**Security architecture** is het geheel: welke systemen samen horen, waar de grenzen liggen en welke maatregel op elke grens het beleid afdwingt.
+
 ### Drie niveaus
 
 | Niveau | Voorbeeld | Vraag |
@@ -43,13 +55,19 @@ flowchart TD
 
 Een regel zonder reden durft later niemand te verwijderen. Een reden zonder regel is alleen papier.
 
+Voorbeeld van boven naar onder: "medewerkers moeten verlof kunnen aanvragen" (bedrijf), dus "de zone Staff mag met HTTPS naar de intranetserver" (beleid), dus "permit TCP van `172.16.20.0/24` naar `172.16.40.10` poort 443" (techniek). Verandert het toestel of de syntax, dan blijven de twee bovenste niveaus gelijk.
+
 ### Default allow of default deny
 
 Wie eerst alles routeert en daarna enkele dingen blokkeert, werkt met **default allow**: elk nieuw VLAN is meteen overal bereikbaar. Beter is omgekeerd: niets mag, tenzij je het bewust toelaat.
 
+Bij **default allow** vergeet je iets en staat er te veel open, zonder dat iemand het merkt: alles werkt. Bij **default deny** vergeet je iets en werkt er iets niet, wat meteen gemeld wordt. De tweede fout is veel veiliger.
+
 ### Van asset naar stroom
 
 Een **asset** is iets dat waarde heeft: gegevens, een server, het netwerkbeheer. Beschrijf per behoefte:
+
+Een **verkeersstroom** is een gesprek tussen twee partijen. De **initiator** is de kant die het begint. Bij een website is dat de browser van de medewerker, niet de server: de server antwoordt alleen. In een regel schrijf je dus de initiator als bron.
 
 | Veld | Voorbeeld |
 | --- | --- |
@@ -61,6 +79,10 @@ Een **asset** is iets dat waarde heeft: gegevens, een server, het netwerkbeheer.
 | bewijs | browsertest en firewalllog |
 
 "Staff mag naar Servers" is te vaag: welke server, welke dienst, waarom?
+
+De **eigenaar** is de persoon of dienst die bevestigt dat de toegang nodig blijft, niet wie de apparatuur kocht. Stopt de verlofmodule, dan weet HR dat de regel weg mag.
+
+De volgorde van het hele ontwerp is dus: **eis**, **stroom**, **zone**, **regel**, **test**. Begin je bij de regel, dan weet je niet wat hij moet bereiken en kan je niet testen of hij goed is.
 
 ### Test jezelf
 
@@ -191,6 +213,13 @@ Vertrouw nooit op één maatregel. **Defense in depth** is werken in lagen, zoda
 | logging en monitoring | onopgemerkt misbruik |
 | back-up | blijvende schade |
 
+Geen enkele maatregel is perfect. Elke laag vangt iets anders op:
+
+- **Hardening** is een toestel strakker zetten: ongebruikte diensten uit en standaardwachtwoorden weg. **Patchen** is updates installeren die fouten dichten.
+- **MFA** (*Multi-Factor Authentication*) vraagt naast het wachtwoord een tweede bewijs, bijvoorbeeld een code op je gsm. Met een gestolen wachtwoord alleen raakt een aanvaller dan niet binnen.
+- **Segmentatie** is het netwerk in stukken verdelen, zodat een besmetting niet overal aankan.
+- Een **back-up** houdt niemand tegen, maar zorgt dat je kan herstellen als gegevens gewist of versleuteld zijn.
+
 Stel dat een medewerker een phishingbijlage opent:
 
 ```mermaid
@@ -199,6 +228,8 @@ flowchart LR
     B -->|nee| C[Scant alles, raakt beheer en servers]
     B -->|ja| D[Raakt alleen de toegelaten diensten en de scan staat in de logs]
 ```
+
+**Phishing** is een misleidende mail die iemand iets schadelijks laat openen. De eerste laag (de mail tegenhouden of niet klikken) faalde hier. De vraag is wat de volgende lagen nog redden.
 
 Twee lagen die allebei op dezelfde fout steunen, tellen als nul. Een apart VLAN met een router die alles doorlaat, is geen beveiliging.
 
@@ -216,6 +247,8 @@ Geef alleen de toegang die nodig is voor de taak, zolang die nodig is.
 
 Te streng is ook fout: als het bedrijfsproces stilvalt, is het geen goed ontwerp.
 
+**Voorbeeld:** de boekhouding gebruikt een webtoepassing. Te breed: "alle interne clients mogen met alles naar alle servers". Least privilege: "de zone Finance start TCP 443 naar de boekhoudserver". Een besmette laptop in een andere zone raakt die server dan niet, en zelfs een laptop van Finance kan er niet via SSH op.
+
 ### Waarom `permit ip any any` geen oplossing is
 
 ```text
@@ -225,6 +258,8 @@ permit ip any any
 | Regel | Wat doet het? |
 | --- | --- |
 | `permit ip any any` | laat elk IP-verkeer van elke bron naar elke bestemming door |
+
+Met zo'n regel weet je niet wie, niet waarheen en niet welke dienst. Ook beheerpoorten staan mee open, en later durft niemand de regel te verwijderen omdat niemand weet wat er dan breekt.
 
 Werkt een toepassing niet na een strengere regel, open dan niet alles. Zoek **welke stroom** faalt (bron, bestemming, poort, richting), voeg alleen die toe en test opnieuw, ook het verboden verkeer.
 
@@ -346,6 +381,8 @@ Zo blijft de rest onbereikbaar.
 
 Een **securityzone** is een groep systemen met hetzelfde beleid. Zo zeg je "Guests mogen niet naar intern" in plaats van honderden adressen op te sommen.
 
+Waarom niet gewoon per toestel? Met 200 gast-toestellen en 20 servers heb je duizenden combinaties. Met zones schrijf je een regel. De drie begrippen lijken op elkaar:
+
 | Begrip | Dient voor | Voorbeeld |
 | --- | --- | --- |
 | **VLAN** | broadcastdomein op laag 2 | VLAN 50 |
@@ -356,6 +393,8 @@ Vaak vallen ze samen, maar dat hoeft niet. Drie VLAN's van drie verdiepingen kun
 
 > [!IMPORTANT]
 > Twee toestellen in **hetzelfde VLAN** praten rechtstreeks op laag 2. Dat verkeer komt nooit langs de router, dus een ACL daar houdt het niet tegen.
+
+Wil je dat toch tegenhouden, dan moet dat op de switch of het accesspoint (bijvoorbeeld **client isolation** voor gasten) of met een **firewall op de host** zelf, dat is de computer of server.
 
 ### Hoe bepaal je een zone?
 
@@ -369,6 +408,8 @@ Vaak vallen ze samen, maar dat hoeft niet. Drie VLAN's van drie verdiepingen kun
 
 Vertrouwen is geen vaste rangorde. De zone Management maakt een beheer-pc niet vanzelf veilig. Juist omdat een inbraak daar de meeste schade geeft, bescherm je hem het strengst.
 
+**IoT** (*Internet of Things*) zijn toestellen zoals camera's en sensoren. Ze krijgen vaak weinig updates, je kan er zelden beveiligingssoftware op zetten en niemand volgt ze op. Een gehackte camera mag daarom niet bij de boekhouding kunnen. **Gasten** en privétoestellen staan apart omdat het bedrijf ze niet beheert en niet weet wat erop staat.
+
 ### Trust boundary
 
 Een **trust boundary** (vertrouwensgrens) is de plek waar verkeer van de ene zone naar de andere gaat.
@@ -381,6 +422,18 @@ flowchart LR
 ```
 
 Op zo'n grens beslis je: wat filteren we, moet de gebruiker zich aanmelden, wat loggen we, wie beheert de uitzonderingen en wat gebeurt er als het controlepunt uitvalt?
+
+Beschrijf elke zone kort in een **zonefiche**, dan kan een collega ze beheren en testen:
+
+| Veld | Voorbeeld voor Guests |
+| --- | --- |
+| inhoud | onbeheerde toestellen van bezoekers |
+| nodige toegang | DNS en web naar internet |
+| verboden | alle interne en beheernetwerken |
+| controlepunt | de gateway van VLAN 50 |
+| bewijs | internet werkt, intranet en beheer niet |
+
+**IPv6** is de nieuwere versie van IP. Staat ze aan en filter je enkel IPv4, dan kan een toestel langs de tweede weg toch bij de server.
 
 Controleer of er geen **omweg** is: een tweede route, wifi die elders uitkomt, of IPv6 terwijl je alleen IPv4 filtert.
 
@@ -500,6 +553,8 @@ Zo is de zone te beheren en te testen.
 
 Een **DMZ** (*demilitarized zone*) is een aparte zone voor systemen die vanaf internet bereikbaar moeten zijn. Je gaat ervan uit dat zo'n server ooit gehackt kan worden.
 
+Waarom? Een website moet voor iedereen open staan, en software bevat fouten. Staat die server tussen je interne servers, dan is een geslaagde aanval op de website meteen een aanvaller op je interne netwerk. De DMZ is een bufferzone met **twee** grenzen: een naar internet en een naar intern.
+
 ![DMZ tussen internet en het interne netwerk met twee grenzen](assets/security-dmz.svg)
 
 | Grens | Basisbeleid | Waarom |
@@ -509,9 +564,13 @@ Een **DMZ** (*demilitarized zone*) is een aparte zone voor systemen die vanaf in
 
 Zet je de webserver gewoon in het servernetwerk met port forwarding, dan staat een aanvaller na een inbraak meteen binnen.
 
+**Port forwarding** betekent dat de router wat op een publiek adres en poort binnenkomt, doorstuurt naar een intern toestel. Dat regelt enkel *waar* het verkeer terechtkomt, het zet er geen buffer tussen.
+
 ### Reverse proxy
 
 Een **reverse proxy** staat vóór de echte servers, ontvangt de aanvragen en stuurt ze door. Hij kan TLS afhandelen, loggen en per naam of pad naar de juiste server sturen.
+
+**TLS** (*Transport Layer Security*) versleutelt de verbinding (de S in HTTPS). Niemand onderweg kan meelezen of wijzigen. Maar een kwaadaardige invoer in een formulier komt even goed versleuteld aan. De proxy vraagt de echte server enkel wat jij hem toelaat te vragen:
 
 | Misvatting | Werkelijkheid |
 | --- | --- |
@@ -522,6 +581,10 @@ Een **reverse proxy** staat vóór de echte servers, ontvangt de aanvragen en st
 ### De DMZ-server heeft zelf ook behoeften
 
 DNS, tijd (NTP), updates, logs, back-up en beheer. Ontwerp elk van die stromen apart. Beheer gebeurt niet rechtstreeks vanaf internet, maar via een VPN of **jump host**: één goed beveiligde computer van waaruit beheerders verder werken.
+
+**DNS** (*Domain Name System*) zet namen om in IP-adressen en **NTP** (*Network Time Protocol*) houdt de klok juist. Een **VPN** (*Virtual Private Network*) is een versleutelde tunnel waarmee je van buiten veilig toegang krijgt, na aanmelding.
+
+Voorbeeld van stromen rond de webserver: internet mag met TCP 443 naar de webserver (allow), internet mag niet met SSH (deny), de webserver mag niet naar het beheernetwerk (deny). Heeft hij gegevens van binnen nodig, dan komt er een regel voor precies die ene server en poort, nooit "DMZ naar intern, alles".
 
 ### Test jezelf
 
@@ -644,6 +707,10 @@ flowchart TD
     A[Gast-pc] --> B[Accessswitch] --> C[Router: VLAN 50] --> D{Regel: mag dit?} --> E[Router: VLAN 40] --> F[Server]
 ```
 
+Volg het pad in het schema: de gast-pc stuurt naar haar gateway op de router, de router beslist, en pas dan gaat het pakket naar de server. Zet je de ACL op de internetpoort, dan komt dit verkeer daar nooit langs.
+
+Bij een ACL kies je ook de **richting**, bekeken vanuit de router. **Inbound** (`in`) controleert wat de interface binnenkomt, **outbound** (`out`) wat ze verlaat. Voor gastverkeer is inbound op de gast-interface logisch: je ziet het meteen, dicht bij de bron, ongeacht waar het naartoe wil.
+
 | Plaats | Controleert |
 | --- | --- |
 | rand naar internet | publicatie en uitgaand verkeer |
@@ -656,6 +723,8 @@ flowchart TD
 ### Stateless en stateful
 
 ![Een stateful firewall onthoudt de sessie en laat het antwoord door](assets/security-stateful.svg)
+
+Een verbinding bestaat uit verkeer in twee richtingen. Stel: de pc `172.16.20.50` poort 51514 vraagt een pagina aan `172.16.40.10` poort 443. Het antwoord gaat van poort 443 terug naar poort 51514. Een **stateless** ACL bekijkt elk pakket los en weet niet dat dit een antwoord is. Een **stateful** firewall noteert bij de eerste aanvraag de **sessie** in een tabel en laat het bijhorende antwoord automatisch door.
 
 | | Stateless ACL | Stateful firewall |
 | --- | --- | --- |
@@ -677,6 +746,8 @@ Bij **asymmetrische routing** gaat de aanvraag via firewall A en het antwoord vi
 | --- | --- |
 | `203.0.113.1:443 -> 172.16.70.10:443` | wat op het publieke adres op poort 443 aankomt, wordt naar de webserver in de DMZ vertaald |
 
+Private adressen zoals `172.16.x.x` zijn op internet niet bruikbaar. **Destination NAT** (port forwarding) vertaalt het *doel* van binnenkomend verkeer, hier van het publieke adres naar de webserver in de DMZ. **Source NAT** of **PAT** vertaalt de *afzender* van uitgaand verkeer, zodat veel pc's een publiek adres delen. Je hebt voor publicatie dus twee dingen nodig: de vertaling en een firewallregel die het verkeer toelaat.
+
 **NAT** vertaalt adressen. Of iets **mag**, beslist het firewallbeleid. Dat NAT interne adressen verbergt, maakt het nog geen beveiliging.
 
 ### North-south en east-west
@@ -685,6 +756,8 @@ Bij **asymmetrische routing** gaat de aanvraag via firewall A en het antwoord vi
 | --- | --- | --- |
 | **north-south** | tussen de organisatie en buiten | een klant op de website |
 | **east-west** | binnen de organisatie | Staff naar de fileserver |
+
+De namen komen van hoe men netwerkschema's vaak tekent: internet bovenaan, interne systemen naast elkaar. Waar iets getekend staat, doet niet ter zake; het gaat erom of het verkeer de buitenrand passeert.
 
 Veel bedrijven bouwen een sterke buitenmuur en vergeten binnen. Na één besmette laptop is dat precies waar de aanvaller zit.
 
@@ -816,6 +889,8 @@ Een **regelmatrix** beschrijft het gewenste verkeer in gewone woorden, vóór je
 
 Voeg voor beheer toe: **eigenaar**, **einddatum** bij tijdelijke regels, wat je logt en hoe je test.
 
+Lees een rij als een zin: "**Guests** naar **intern**, met **alle diensten**: **deny**, omdat het onbeheerde toestellen zijn." De matrix is leesbaar voor iemand die geen Cisco kent, en daarom kan de eigenaar ze nakijken. Een rij "DMZ naar intern: deny" is het uitgangspunt; een echte uitzondering krijgt een eigen rij erboven. Een **einddatum** voorkomt dat een tijdelijke regel, bijvoorbeeld voor een leverancier, voor altijd blijft staan.
+
 ### Volgorde en impliciete deny
 
 Een ACL wordt van boven naar beneden gelezen. **De eerste regel die past, beslist.**
@@ -844,6 +919,12 @@ permit ip 172.16.50.0 0.0.0.255 any
 
 Onder elke Cisco-ACL staat onzichtbaar `deny ip any any`: de **impliciete deny**. Alleen een deny schrijven blokkeert dus alles.
 
+In die regels is `172.16.50.0 0.0.0.255` het gastnetwerk. `0.0.0.255` is een **wildcardmasker**: waar een 0 staat moet het adres exact kloppen, waar 255 staat mag het alles zijn. `172.16.0.0 0.0.255.255` is dus elk adres dat met `172.16` begint.
+
+**Voorbeeld:** een gast (`172.16.50.20`) probeert `172.16.40.10`. De router leest de eerste regel, die past (intern doel), en het pakket wordt geweigerd. Gaat dezelfde gast naar een adres op internet, dan past de eerste regel niet, de tweede wel.
+
+Let op: deze eenvoudige lijst blokkeert ook een interne DNS-server en de eigen gateway (bijvoorbeeld een ping ernaar), want die vallen binnen `172.16`. Heeft een gast die nodig, dan komt de permit ervoor **boven** de deny.
+
 ### Voorbeeld: alleen IT naar beheer
 
 ```text
@@ -871,6 +952,18 @@ Eén webpagina openen kan DNS (53), de webserver (443) en een aanmelddienst (443
 | IP-adres werkt, naam niet | DNS |
 | aanmelden mislukt | de identity provider |
 | certificaatfout | juiste tijd of certificaatketen |
+
+Die extra stromen heten **afhankelijkheden**. De **identity provider** is de server die controleert wie je bent. Een **certificaat** is het digitale bewijs dat een server is wie hij zegt; het is maar een bepaalde periode geldig, dus met een verkeerde klok wordt het afgekeurd.
+
+**Default deny veilig invoeren** doe je niet in een keer:
+
+1. Breng in kaart welke stromen er nu zijn.
+2. Vraag de eigenaars welke echt nodig zijn (bestaand verkeer is niet vanzelf nodig).
+3. Schrijf de permit-regels en zet logging aan.
+4. Test, en volg daarna de geweigerde pakketten op.
+5. Voeg enkel toe wat aantoonbaar nodig blijkt.
+
+Blokkeer je alles ineens, dan vallen verborgen afhankelijkheden tegelijk uit.
 
 ### De levensloop van een regel
 
@@ -1001,11 +1094,15 @@ Security bewijs je in twee richtingen: **wat moet werken, werkt** en **wat niet 
 | **negatief** | faalt de verboden bron? | een gast bereikt het intranet niet |
 | **begrenzing** | is alleen deze dienst open? | HTTPS werkt, SSH naar dezelfde server niet |
 
+Alle drie zijn nodig. Alleen positieve tests tonen niets over de grens: met `permit ip any any` slagen ze ook. Alleen negatieve tests tonen niet dat het werk nog kan: met alles geblokkeerd slagen ze ook.
+
 Schrijf de verwachting op **vóór** je test, anders praat je elk resultaat goed.
 
 ### Ping is geen applicatietest
 
 `ping` test alleen ICMP. Een geslaagde ping zegt niets over poort 443, en een mislukte ping betekent niet dat de website weg is.
+
+**ICMP** (*Internet Control Message Protocol*) is het protocol voor controleberichten, zoals de vraag en het antwoord van ping. Het gebruikt geen poorten. Test daarom de dienst zelf: een browser voor HTTPS, een SSH-client voor SSH, een naamopzoeking voor DNS.
 
 | Wat je ziet | Mogelijke oorzaak |
 | --- | --- |
@@ -1013,6 +1110,8 @@ Schrijf de verwachting op **vóór** je test, anders praat je elk resultaat goed
 | connection refused | host bereikbaar, poort dicht of dienst gestopt |
 | naam onbekend | DNS |
 | login geweigerd | accounts of rechten |
+
+Een **timeout** betekent: je krijgt geen antwoord, en je weet niet waarom. **Connection refused** betekent: de host antwoordt zelf "hier luistert niemand". Je bent dus tot bij de host geraakt.
 
 Een mislukte verbinding bewijst je regel pas als je kan aantonen dat **die regel** de oorzaak is, bijvoorbeeld met een teller:
 
@@ -1025,6 +1124,8 @@ show ip interface GigabitEthernet0/0.50
 | --- | --- |
 | `show access-lists` | toont elke ACL met per regel het aantal treffers |
 | `show ip interface GigabitEthernet0/0.50` | toont welke ACL op deze interface staat, en in welke richting |
+
+Een **teller** (*hit counter*) telt hoeveel pakketten op een regel pasten. Noteer hem, voer de test uit en kijk opnieuw: stijgt de teller van de deny, dan besliste die regel.
 
 ### Als een test afwijkt
 
@@ -1148,9 +1249,13 @@ Dat heet een regressietest.
 
 </details>
 
+Wijzig bij het zoeken telkens maar een ding, anders weet je niet wat het effect veroorzaakte. Test daarna ook wat vroeger werkte opnieuw. Dat is een **regressietest**: een nieuwe regel kan ongemerkt een andere dienst gebroken hebben.
+
 ## 8. Logging en risico's
 
 ### Logging, monitoring, alerting
+
+Filteren bepaalt wat mag; logs tonen wat er werkelijk gebeurde. Zonder logs merk je niet dat iemand al dagen op de beheerpoort probeert aan te melden. Vier woorden die vaak door elkaar gebruikt worden:
 
 | Begrip | Betekenis |
 | --- | --- |
@@ -1160,6 +1265,10 @@ Dat heet een regressietest.
 | **auditing** | achteraf nagaan of beleid en praktijk kloppen |
 
 Een bruikbare logregel zegt wanneer, van waar, naar waar, op welke poort, welke regel besliste en welke actie volgde. Daarom moeten alle toestellen dezelfde **tijd** hebben (NTP).
+
+Voorbeeld van een regel: "14:03:12, van `172.16.50.20` naar `172.16.99.11`, TCP 22, regel GUEST-IN, deny". Stonden de klokken van firewall en server vijf minuten uit elkaar, dan kan je de gebeurtenissen niet meer op een **tijdlijn** leggen. Wachtwoorden horen nooit in een logregel of screenshot.
+
+Te veel logging geeft **ruis**: de belangrijke melding verdrinkt tussen duizenden gewone regels en de opslag loopt vol. Stem het detail dus af op het risico.
 
 Log niet alles even uitgebreid: pogingen naar beheer zijn een melding waard, gewoon intranetverkeer niet.
 
@@ -1176,7 +1285,11 @@ Niet "de firewall is slecht", wel:
 | maatregel | Guests naar intern blokkeren |
 | validatie | gast heeft internet, database faalt, teller stijgt |
 
+De **dreiging** is wat er kan gebeuren, de **impact** wat dat het bedrijf kost, de **validatie** de test die bewijst dat de maatregel werkt. Met een vage zin als "de firewall is slecht" weet niemand wat te herstellen of hoe te controleren of het hersteld is.
+
 Kies wat eerst komt op basis van kans, impact, blootstelling en hoe makkelijk misbruik is.
+
+**Voorbeeld:** gasten die bij de database kunnen (grote kans, grote impact, elke bezoeker kan het) pak je eerder aan dan een testserver zonder gegevens die enkel IT bereikt. **Blootstelling** zegt wie erbij kan: iets dat vanaf internet of het gastnet bereikbaar is, weegt zwaarder.
 
 ### Test jezelf
 
@@ -1302,6 +1415,11 @@ Noem concreet wat je zag.
 | NTP | Network Time Protocol | gelijke tijd op alle toestellen |
 | TLS | Transport Layer Security | versleutelt het transport |
 | VRF | Virtual Routing and Forwarding | gescheiden routingtabellen |
+| IoT | Internet of Things | toestellen zoals camera's en sensoren |
+| ICMP | Internet Control Message Protocol | protocol achter `ping` |
+| DNS | Domain Name System | vertaalt namen naar IP-adressen |
+| VPN | Virtual Private Network | versleutelde tunnel over een onveilig netwerk |
+| SSH | Secure Shell | versleuteld beheer op afstand |
 | SIEM | Security Information and Event Management | centraal verzamelen en analyseren van logs |
 
 ## Kort overzicht

@@ -1,6 +1,6 @@
 # Les 2: Switching en routing
 
-Deze les legt uit hoe je een netwerk bouwt dat blijft werken als er iets uitvalt. Ze is in eigen woorden geschreven bij de theorie van hoofdstuk 2 uit de [cursus Enterprise Networking van Mathieu Leroy](https://github.com/MathieuLeroy2/EnterpriseNetworking-Student/tree/main/Ch2). De workshops en opdrachten staan daar, niet hier.
+Deze les legt uit hoe je een netwerk bouwt dat blijft werken als er iets uitvalt. Ze is in eigen woorden geschreven bij de theorie van hoofdstuk 2 uit de [cursus Enterprise Networking van Mathieu Leroy](https://github.com/MathieuLeroy2/EnterpriseNetworking-Student/tree/main/Ch2). De workshops en opdrachten staan daar, niet hier. Voor snel herhalen is er de [samenvatting van hoofdstuk 2](../samenvattingen/Hoofdstuk%202%20-%20Switching%20en%20routing%20-%20samenvatting.md).
 
 > [!NOTE]
 > Blauwe blokken met **Extra** staan niet in de cursus. Het voorbeeldbedrijf **Vandaele Logistiek** en zijn adressen zijn verzonnen voor deze les.
@@ -26,6 +26,17 @@ flowchart TD
 
 Vandaele Logistiek scant elk pakket dat het magazijn verlaat. Valt het netwerk een uur uit, dan staan de vrachtwagens stil. Elk onderdeel waarvan de uitval alles platlegt, heet een **single point of failure**. Redundantie betekent dat er een tweede weg is.
 
+Eerst vier begrippen die de hele les terugkomen:
+
+- **Laag 2** is het niveau van switches: toestellen sturen **frames** door op basis van **MAC-adressen** (het vaste hardware-adres van een netwerkkaart).
+- **Laag 3** is het niveau van routers: **pakketten** worden doorgestuurd op basis van **IP-adressen**.
+- Een **VLAN** is een apart virtueel netwerk op een switch. Een **accesspoort** hoort bij een VLAN en dient voor een pc of printer. Een **trunk** vervoert meerdere VLAN's tussen netwerktoestellen.
+- Een **uplink** is de verbinding van een switch naar de laag erboven.
+
+Een groter netwerk wordt meestal in lagen getekend. De **accesslaag** zijn de switches waar de eindtoestellen aan hangen. De **distributielaag** verzamelt die accessswitches en doet meestal ook de routing tussen VLAN's.
+
+Stel dat SW-1 maar een kabel naar boven heeft en die breekt. De pc's zien nog altijd een brandend lampje op hun poort, maar ze bereiken geen server, geen internet en geen ander VLAN. Dat maakt zo'n storing ook verwarrend om te zoeken.
+
 Het verkeer van een pc naar een server legt een keten af. Elke schakel kan stuk:
 
 ```mermaid
@@ -43,11 +54,17 @@ Vier mechanismen, elk met een eigen taak:
 | **OSPF** | een andere route tussen routers vinden | de gateway van de pc |
 | **HSRP** | uitval van de default gateway | een fout in trunks of routing |
 
+De namen in de tabel worden verderop uitgelegd. Kort: de **default gateway** is het adres waar een pc alles naartoe stuurt dat buiten haar eigen netwerk ligt, en **OSPF** is een protocol waarmee routers zelf routes aan elkaar doorgeven. **Failover** is het moment waarop de reserve het overneemt.
+
 ![Redundant netwerk met twee distributieswitches, een EtherChannel en een geblokkeerde STP-poort](assets/netwerk-redundant.svg)
 
 In deze tekening heeft SW-1 twee uplinks. **MLS-1** en **MLS-2** zijn *multilayer switches*: ze kunnen schakelen en routeren.
 
 Een tweede kabel tekenen is nog geen redundantie. Ze is pas bewezen als je het eerste pad uitschakelt en de dienst blijft werken.
+
+Redundantie kost geld en maakt het netwerk ingewikkelder. Je voorziet ze daarom eerst waar uitval het meest pijn doet: bij het magazijn en de servers eerder dan in een vergaderzaal. Stel jezelf de vraag: "als deze kabel, poort of switch uitvalt, wie merkt dat dan?"
+
+Let ook op dat het hele pad telt. Kan de reserveswitch de gateway overnemen, maar heeft hij zelf geen route naar de server, dan werkt HSRP perfect en ligt de toepassing toch plat.
 
 ### Test jezelf
 
@@ -165,6 +182,8 @@ De keuze voor redundantie volgt uit de bedrijfsimpact.
 
 ### Waarom een lus zo erg is
 
+Een **lus** ontstaat als er tussen switches meer dan een weg is, bijvoorbeeld drie switches in een driehoek. Voor redundantie wil je die tweede weg, maar zonder bescherming is ze gevaarlijk. Een **broadcast** is een frame voor alle toestellen in het VLAN, zoals een **ARP**-vraag ("welk MAC-adres hoort bij dit IP-adres?") of een **DHCP**-vraag (een toestel zoekt een IP-adres). Een switch stuurt zo'n frame uit op alle poorten van dat VLAN, behalve waar het binnenkwam.
+
 Een IP-pakket heeft een **TTL**: elke router telt af en bij nul verdwijnt het. Een ethernetframe heeft dat niet. In een lus draait een broadcast dus eindeloos rond.
 
 | Gevolg | Wat gebeurt er? |
@@ -172,6 +191,8 @@ Een IP-pakket heeft een **TTL**: elke router telt af en bij nul verdwijnt het. E
 | **Broadcast storm** | broadcasts vermenigvuldigen zich en vullen alle links |
 | **MAC-tabel flapping** | een switch ziet hetzelfde MAC-adres telkens op een andere poort |
 | **Dienstuitval** | ARP, DHCP en al het andere raken verstopt |
+
+Een switch onthoudt in zijn **MAC-tabel** achter welke poort elk MAC-adres zit: hij kijkt van welke kant een frame binnenkomt. Komt hetzelfde frame door de lus eens links en eens rechts binnen, dan verandert die regel voortdurend (*flapping*) en gaan frames naar de verkeerde poort.
 
 ```mermaid
 flowchart LR
@@ -190,6 +211,16 @@ Het **Spanning Tree Protocol** (STP) zet in elke lus één poort stil. De kabel 
 
 De **root bridge** is de switch die STP als middelpunt neemt. Alle paden worden vanaf daar berekend.
 
+Zo werkt het, stap voor stap:
+
+1. De switches sturen elkaar **BPDU's** (*Bridge Protocol Data Units*), kleine berichten met wie zij denken dat de root is en hoe ver ze ervan staan.
+2. Ze kiezen samen een root bridge (zie punt 3).
+3. Elke andere switch zoekt zijn goedkoopste weg naar de root. Snellere links zijn goedkoper (lagere **kost**). Die poort wordt de root port.
+4. Op elke kabel wordt een kant de designated port: die mag doorsturen. Op de root bridge zelf zijn dat normaal alle poorten. Ook root ports sturen door.
+5. Wat overblijft, wordt geblokkeerd. Zo is er naar elk toestel precies een weg.
+
+Voorbeeld: MLS-1 is root, SW-1 hangt met een kabel aan MLS-1 en met een aan MLS-2. De poort naar MLS-1 is de root port van SW-1. De poort naar MLS-2 wordt alternate. Breekt de eerste kabel, dan wordt de alternate port de nieuwe root port.
+
 Een geblokkeerde poort is dus **niet defect**. Ze doet precies wat ze moet doen.
 
 ### Varianten
@@ -200,12 +231,16 @@ Een geblokkeerde poort is dus **niet defect**. Ze doet precies wat ze moet doen.
 | **RSTP** (802.1w) | veel sneller, de toestand van een stille poort heet *discarding* |
 | **Rapid PVST+** | Cisco: RSTP met een aparte boom **per VLAN** |
 
+De nummers zoals **802.1D** zijn standaarden van de IEEE, de organisatie die onder meer ethernet vastlegt. **Discarding** betekent: de poort gooit gewone frames weg en leert geen MAC-adressen, maar luistert wel naar BPDU's. Verwar de **rol** (root, designated, alternate) niet met de **toestand** (*forwarding* = doorsturen, *blocking* of *discarding* = tegenhouden).
+
 > [!NOTE]
 > **Extra** (niet uit de cursus): de 50 seconden komen van de klassieke timers: 20 seconden wachten (*max age*), 15 seconden *listening* en 15 seconden *learning*.
 
 ### PortFast en BPDU Guard
 
 Een poort naar een pc kan geen lus maken. Met **PortFast** gaat ze meteen open. **BPDU Guard** sluit zo'n poort als er toch STP-berichten (**BPDU's**) binnenkomen, want dan hangt er een switch aan.
+
+Waarom PortFast? Een gewone poort wacht eerst tot STP zeker is dat ze geen lus maakt. Een pc die intussen via DHCP een adres vraagt, krijgt dan soms geen antwoord.
 
 ```text
 interface FastEthernet0/5
@@ -232,6 +267,9 @@ show spanning-tree vlan 20
 | Regel | Wat doet het? |
 | --- | --- |
 | `show spanning-tree vlan 20` | toont voor VLAN 20 wie de root is en welke rol en toestand elke poort heeft |
+
+> [!NOTE]
+> **Extra** (niet uit de cursus): In de uitvoer zoek je bovenaan het **Root ID** (wie is root) en de **Bridge ID** (wie ben ik). Staat er `This bridge is the root`, dan kijk je naar de root zelf. Onderaan staat per poort de rol (`Root`, `Desg`, `Altn`) en de toestand (`FWD` of `BLK`).
 
 ### Test jezelf
 
@@ -351,6 +389,21 @@ De uitvoer toont root, rollen en toestanden.
 
 Elke switch heeft een **bridge ID**: een *priority*, het VLAN-nummer en het MAC-adres. **De laagste waarde wint.**
 
+De priority is een getal dat je zelf kan instellen. Het **MAC-adres** is uniek en beslist als laatste.
+
+> [!NOTE]
+> **Extra** (niet uit de cursus): de priority stel je in stappen van 4096 in (0, 4096, 8192, ... tot 61440). Het VLAN-nummer wordt erbij geteld: bij VLAN 20 toont de switch dus 32768 + 20 = 32788.
+
+**Rekenvoorbeeld.** Drie switches in VLAN 20:
+
+| Switch | Priority | MAC-adres | Uitkomst |
+| --- | --- | --- | --- |
+| MLS-1 | 32768 | `00:1A:...:50` | |
+| MLS-2 | 32768 | `00:1A:...:90` | |
+| SW-oud | 32768 | `00:05:...:10` | **root**, want het laagste MAC-adres |
+
+Zet je MLS-1 op 4096, dan wint MLS-1, wat zijn MAC-adres ook is.
+
 ```mermaid
 flowchart TD
     A[Vergelijk de priority] --> B{Gelijk?}
@@ -369,6 +422,10 @@ Zet de root in de **distributielaag**, waar het verkeer toch naartoe moet. Kies 
 | MLS-1 | 4096 | primary root |
 | MLS-2 | 8192 | secondary root |
 | SW-1 | 32768 | gewone switch |
+
+De **secondary root** heeft de op een na laagste waarde. Zonder secondary kiest STP bij uitval van de primary opnieuw onder de overblijvers, en dan kan het weer de oude accessswitch zijn.
+
+Omdat Rapid PVST+ per VLAN een aparte boom maakt, heeft elk VLAN zijn eigen root. Een poort kan voor VLAN 20 doorsturen en voor VLAN 40 geblokkeerd zijn. Kijk dus altijd eerst **over welk VLAN** het gaat.
 
 Op MLS-1:
 
@@ -401,6 +458,8 @@ spanning-tree vlan 20 root secondary
 flowchart TD
     A[Kies een VLAN] --> B[Wie is de root?] --> C[Root ports] --> D[Designated en alternate] --> E[Past dit bij het ontwerp?]
 ```
+
+De stappen in het schema, in woorden: kies het VLAN, zoek wie root is met `show spanning-tree vlan 20`, ga na welke poort elke andere switch als root port gebruikt, welke poorten designated en alternate zijn, en vergelijk dat met wat je ontworpen had. Een netwerk kan perfect pingen en toch de verkeerde root hebben.
 
 ### Test jezelf
 
@@ -536,6 +595,8 @@ Eén kabel stuk? De Port-channel blijft bestaan, met minder capaciteit.
 > [!IMPORTANT]
 > Twee links van 1 Gbit/s maken geen verbinding van 2 Gbit/s voor één download. Elke **stroom** wordt op basis van MAC- of IP-adressen aan één kabel toegewezen. Veel stromen samen benutten wel beide kabels.
 
+Voor elke kabel die je bundelt, gelden dan twee voordelen tegelijk: **meer capaciteit** (alle kabels sturen door) en **redundantie** (valt er een uit, dan blijven de andere over). De fysieke kabels in de bundel heten de **leden** (*members*).
+
 ### LACP
 
 Het **Link Aggregation Control Protocol** (LACP) laat de twee switches afspreken welke poorten in de bundel horen.
@@ -546,7 +607,13 @@ Het **Link Aggregation Control Protocol** (LACP) laat de twee switches afspreken
 | active | passive | ja |
 | passive | passive | **nee**, niemand begint |
 
+Een **protocol** is een afspraak over welke berichten toestellen elkaar sturen. LACP is een open standaard. Een poort in mode **active** begint zelf met LACP-berichten, een poort in mode **passive** antwoordt enkel. Staan beide op passive, dan wachten ze eeuwig op elkaar.
+
+Zonder afspraak zou de ene kant twee kabels als een bundel kunnen zien en de andere kant als twee losse links, en dat geeft net de lus die je wilde vermijden.
+
 Alle leden moeten gelijk ingesteld zijn: snelheid en duplex, laag 2 of laag 3, trunkmodus, native VLAN en toegelaten VLAN's.
+
+**Duplex** zegt of een link tegelijk kan zenden en ontvangen (*full*) of om beurten (*half*). Het **native VLAN** is het VLAN waarvan de frames zonder label (**tag**) over de trunk gaan; **802.1Q** (*dot1q*) is de standaard die aan de andere frames een VLAN-label toevoegt. Een frame kan op elk lid terechtkomen, dus moet elk lid het op dezelfde manier behandelen.
 
 ### Configuratie
 
@@ -566,6 +633,8 @@ interface Port-channel1
 | `switchport mode trunk` | de bundel draagt meerdere VLAN's |
 | `switchport trunk allowed vlan 20,30,40,50,99` | alleen deze VLAN's mogen over de trunk |
 
+Doe dit aan **beide** kanten. Trunkinstellingen zet je op de Port-channel, zodat ze voor alle leden gelijk zijn.
+
 > [!NOTE]
 > **Extra** (niet uit de cursus): op sommige toestellen moet je eerst `switchport trunk encapsulation dot1q` geven voor `switchport mode trunk` aanvaard wordt.
 
@@ -579,11 +648,18 @@ show interfaces trunk
 | `show etherchannel summary` | toont de bundels en welke poorten echt meedoen (vlag `P`) |
 | `show interfaces trunk` | toont welke VLAN's over elke trunk gaan |
 
+> [!NOTE]
+> **Extra** (niet uit de cursus): In `show etherchannel summary` zie je bijvoorbeeld `Po1(SU)` met daarachter `Gi0/1(P) Gi0/2(P)`. `S` betekent laag 2, `U` in gebruik en `P` gebundeld. Staat een poort er zonder `P`, dan doet de kabel niet mee, ook al is de link up.
+
 ### De grens
 
 Een gewone EtherChannel eindigt aan elke kant in **één logische switch**. SW-1 kan dus niet één bundel maken met een kabel naar MLS-1 en een naar MLS-2. Dat kan alleen als die twee zich als één toestel gedragen (stacking, virtual switching of MLAG).
 
 Let ook op een **gedegradeerde** bundel: valt één kabel uit, dan merkt geen gebruiker iets. Zonder monitoring ontdek je het pas als de tweede uitvalt.
+
+**Stacking**, *virtual switching* en **MLAG** (*Multi-chassis Link Aggregation*) zijn technieken waarmee twee fysieke switches zich naar buiten gedragen als een. Heb je die niet, dan blijven de twee uplinks van SW-1 losse links en kiest STP het actieve pad.
+
+Waarom monitoren? Met twee leden daalt de capaciteit van 2 naar 1 Gbit/s zodra er een uitvalt, en de pings blijven gewoon slagen. **Monitoring** is software die de toestand van toestellen voortdurend controleert en je waarschuwt.
 
 ### Test jezelf
 
@@ -703,6 +779,12 @@ Bij de volgende uitval is er wel impact.
 
 **OSPF** is een routeringsprotocol. Routers worden **neighbors**, wisselen informatie over hun links uit en berekenen elk de beste weg. Valt een link weg, dan rekenen ze opnieuw.
 
+Een router kan enkel doorsturen naar netwerken waarvoor hij een **route** kent. Die staan in de **routingtabel**. Je kan routes met de hand invoeren (statisch), maar dan past niets zich vanzelf aan. OSPF (*Open Shortest Path First*) doet dat wel:
+
+1. Routers sturen kleine **hello**-berichten op hun links. Antwoordt er een router met passende instellingen (onder meer dezelfde area), dan worden ze **neighbors**.
+2. Ze wisselen uit welke links en netwerken ze hebben. Zo krijgt iedereen hetzelfde overzicht.
+3. Elke router berekent zelf de weg met de laagste **kost**. Snellere links hebben een lagere kost.
+
 ### Waarom areas?
 
 In één groot netwerk kent elke router elk detail, en elke wijziging laat iedereen herrekenen. **Areas** verdelen het netwerk in stukken.
@@ -720,9 +802,15 @@ In één groot netwerk kent elke router elk detail, en elke wijziging laat ieder
 
 Een area is geen VLAN en geen subnet: het is een grens voor de routeringsinformatie.
 
+Binnen een area kent elke router alle details. Over de grens heen krijgt hij enkel te horen welke netwerken er zijn en hoe ver ze liggen. Verkeer van area 10 naar area 20 loopt via area 0.
+
+Een **AS** (*Autonomous System*) is hier het geheel dat onder een beheer valt, het OSPF-domein. Een route van daarbuiten, bijvoorbeeld "alles naar internet", komt binnen via de ASBR.
+
 ### Samenvatten
 
 Een ABR kan meerdere subnetten als één route doorgeven (**summarization**). Vier subnetten `172.20.4.0/24` tot `172.20.7.0/24` passen samen in `172.20.4.0/22`.
+
+Het voordeel: andere routers bewaren een route in plaats van vier, en als een van de vier netten even wegvalt, hoeven zij niet te herrekenen. Een **/22** telt 1024 adressen, precies vier keer 256.
 
 > [!NOTE]
 > **Extra** (niet uit de cursus): reken het na in het derde octet. 4, 5, 6 en 7 zijn binair `000001xx`. De eerste 6 bits zijn gelijk, dus 16 + 6 = `/22`.
@@ -730,6 +818,9 @@ Een ABR kan meerdere subnetten als één route doorgeven (**summarization**). Vi
 Dit lukt alleen met een logisch adresplan. Vat je te ruim samen, dan trek je verkeer aan voor netwerken die je niet hebt: het verdwijnt in een **black hole**.
 
 ### Configuratie
+
+ router-id 1.1.1.1
+Een **black hole** ontstaat zo: je adverteert `172.20.0.0/16`, maar je hebt maar vier netten daarin. Anderen sturen dan ook verkeer voor `172.20.9.0` naar jou, en je gooit het weg.
 
 Op MLS-1:
 
@@ -755,6 +846,8 @@ Een **passive interface** adverteert haar netwerk nog wel, maar zoekt daar geen 
 
 `0.0.0.255` is een **wildcardmasker**: het omgekeerde van `255.255.255.0`.
 
+Een `0` in het wildcardmasker betekent "dit moet exact kloppen", een `255` betekent "maakt niet uit". `network 172.16.20.0 0.0.0.255` past dus op elke interface met een adres dat begint met `172.16.20`. Een **/30** (masker `255.255.255.252`) heeft twee bruikbare adressen, ideaal voor een link tussen twee routers; het wildcardmasker is `0.0.0.3`. De **router-id** ziet eruit als een IP-adres, maar is enkel een unieke naam.
+
 ### De routingtabel lezen
 
 ```text
@@ -768,11 +861,16 @@ O IA  172.20.4.0/24 [110/3] via 10.0.0.2
 | `[110/3]` | administratieve afstand 110, kost 3 |
 | `via 10.0.0.2` | de volgende router |
 
+> [!NOTE]
+> **Extra** (niet uit de cursus): De **administratieve afstand** zegt hoe betrouwbaar de router de bron van een route vindt; lager wint. Rechtstreeks verbonden is 0, statisch 1, OSPF 110. De **kost** vergelijkt daarna wegen binnen OSPF.
+
 | Code | Betekenis |
 | --- | --- |
 | `O` | route uit de eigen area |
 | `O IA` | route uit een andere area |
 | `O*E2` | externe default route |
+
+De **default route** (`0.0.0.0/0`) is de route voor alles waarvoor geen specifiekere bestaat. De **rand** (*edge*) is de router die met het internet verbonden is.
 
 De default route deelt de router aan de rand uit met:
 
@@ -796,6 +894,8 @@ router ospf 1
 | `show ip route ospf` | toont de routes die OSPF heeft geleerd |
 
 Zitten de twee kanten van een link in een **verschillende area**, dan worden ze geen neighbors, ook al lukt een ping.
+
+Bij een probleem werk je van neighbor naar route. Geen neighbor: controleer of de link up is, of beide kanten dezelfde area gebruiken en of de interface niet passive staat. Wel `FULL` maar geen route: kijk of de andere router dat netwerk in een `network`-regel heeft staan.
 
 ### Test jezelf
 
@@ -915,9 +1015,13 @@ Zonder extra optie moet de router zelf een default route hebben.
 
 Een pc stuurt alles buiten haar eigen subnet naar de **default gateway**. Valt die uit, dan is de pc nog verbonden, maar ze raakt niet buiten haar VLAN. Dat er een tweede router staat, helpt niet: de pc kent zijn adres niet.
 
+Voorbeeld: een pc heeft adres `172.16.20.50`, masker `255.255.255.0` en gateway `172.16.20.2` (MLS-1 zelf). Valt MLS-1 uit, dan bereikt ze de printer in VLAN 20 nog, maar de server in VLAN 40 niet. MLS-2 zou kunnen routeren, maar de pc blijft naar `.2` sturen. Alle pc's met de hand aanpassen is geen oplossing.
+
 ### De oplossing: een virtueel adres
 
 Protocollen voor de eerste routerhop heten **FHRP** (First Hop Redundancy Protocol). Twee toestellen delen één **virtueel IP-adres** en één virtueel MAC-adres.
+
+Een **hop** is een stap langs een router; de eerste hop is dus de gateway. **Virtueel** wil zeggen dat het adres niet aan een vast toestel hangt: de **active** switch antwoordt erop. De **standby** luistert mee. Blijven de berichten van de active uit, dan neemt de standby het virtuele IP- en MAC-adres over. De pc merkt hooguit een korte onderbreking en moet niets aanpassen.
 
 ![HSRP: de pc gebruikt een virtueel adres dat door de active switch wordt beantwoord](assets/netwerk-hsrp.svg)
 
@@ -946,6 +1050,8 @@ Drie adressen die je niet mag verwarren:
 
 Let op de richting: bij STP wint de **laagste** priority, bij HSRP de **hoogste**.
 
+**Tracking** is nodig omdat HSRP zelf enkel over het VLAN praat. Breekt de uplink van MLS-1 naar de rest van het netwerk, dan blijft MLS-1 anders gewoon active en loopt al het verkeer daar dood. Met tracking zakt zijn priority van 110 met 20 naar 90, en MLS-2 (100) heeft nu de hoogste. Daarvoor moet MLS-2 ook `preempt` hebben, anders neemt hij de rol niet af van een switch die nog werkt.
+
 Op MLS-1:
 
 ```text
@@ -957,6 +1063,8 @@ interface Vlan20
  standby 20 preempt
  standby 20 track 1 decrement 20
 ```
+
+Een **SVI** (*Switch Virtual Interface*) is de virtuele interface waarmee een multilayer switch in een VLAN een IP-adres heeft en kan routeren.
 
 | Regel | Wat doet het? |
 | --- | --- |
@@ -979,6 +1087,8 @@ show standby brief
 | `show standby brief` | toont per groep wie active en standby is, de priority en het virtuele adres |
 
 HSRP beschermt alleen de eerste hop. Het vervangt STP, EtherChannel en OSPF niet. En je stelt het **per VLAN** in: vergeet je VLAN 99, dan blijft het beheernetwerk kwetsbaar.
+
+**VRRP** (*Virtual Router Redundancy Protocol*) doet hetzelfde als HSRP (*Hot Standby Router Protocol*), maar werkt ook op toestellen van andere merken.
 
 ### Test jezelf
 
@@ -1096,6 +1206,8 @@ Ook priority en virtueel adres staan erin.
 
 ### STP-root en HSRP-active uitlijnen
 
+STP bepaalt langs welke weg een **frame** door het VLAN reist: richting de root. HSRP bepaalt welke switch de **gateway** is. Die twee protocollen weten niets van elkaar.
+
 Maak per VLAN dezelfde switch root **en** active. Anders maakt het verkeer een omweg:
 
 ```mermaid
@@ -1115,6 +1227,12 @@ Het werkt, dus een ping verraadt niets. Een goed gespreid ontwerp ziet er zo uit
 
 Zo werken beide switches, en elk is reserve voor de andere.
 
+Dit heet **load sharing**: de last verdelen. Het werkt per VLAN, omdat zowel Rapid PVST+ als HSRP per VLAN ingesteld worden. Noteer per VLAN wie **primary** en wie **secondary** is. Zonder die tabel weet je bij een test niet wat had moeten gebeuren, en zie je een afwijking niet. Let ook op de link tussen MLS-1 en MLS-2: daarover moeten alle VLAN's kunnen die aan beide kanten nodig zijn.
+
+**Voorbeeld van de omweg:** een pc in VLAN 20 stuurt een pakket naar een server. STP brengt het frame naar de root, MLS-1. Maar de virtuele gateway hoort bij MLS-2, dus MLS-1 schakelt het frame door over de onderlinge link naar MLS-2, en pas daar wordt het gerouteerd. Die link krijgt zo al het verkeer van het VLAN te dragen. Zijn root en active dezelfde switch, dan wordt het pakket meteen bij aankomst gerouteerd.
+
+Je ontdekt dit enkel door twee uitvoeren naast elkaar te leggen: `show spanning-tree vlan 20` (wie is root) en `show standby brief` (wie is active).
+
 ### Foutdomeinen
 
 Twee onderdelen zijn pas redundant als **dezelfde storing** ze niet samen uitschakelt. Een **foutdomein** is alles wat door één storing geraakt wordt.
@@ -1125,6 +1243,8 @@ Twee onderdelen zijn pas redundant als **dezelfde storing** ze niet samen uitsch
 | twee switches op dezelfde stekkerdoos | één stroomuitval |
 | twee uplinks op dezelfde lijnkaart | één defecte kaart |
 | HSRP met maar één route naar buiten | de router erachter |
+
+Vraag je bij elk reserveonderdeel dus af: welke storing treft het origineel, en treft die ook de reserve? Hetzelfde geldt verder op het pad: twee gateways die allebei via dezelfde ene router naar buiten gaan, zijn samen nog altijd afhankelijk van die router.
 
 ### Test jezelf
 
@@ -1244,6 +1364,8 @@ Zonder verwachting zie je geen afwijking.
 
 Zoek de **eerste** schakel die niet klopt. Heeft een VLAN geen trunk, dan hoef je niet naar OSPF te kijken.
 
+Werk van onder naar boven: kabel, VLAN, STP of bundel, gateway, routing, dienst. Elke laag steunt op de vorige. **Troubleshooten** is de oorzaak van een storing zoeken.
+
 | Vraag | Bewijs |
 | --- | --- |
 | Zijn de interfaces up? | `show ip interface brief` |
@@ -1253,6 +1375,10 @@ Zoek de **eerste** schakel die niet klopt. Heeft een VLAN geen trunk, dan hoef j
 | Wie is de gateway? | `show standby brief` |
 | Zijn er neighbors en routes? | `show ip ospf neighbor`, `show ip route` |
 | Werkt de dienst? | ping, traceroute en de toepassing zelf |
+
+**Ping** test of een adres antwoordt. **Traceroute** (`tracert` op Windows) toont elke router onderweg, zodat je ziet tot waar het pakket geraakt.
+
+Voorbeeld: een pc in VLAN 20 bereikt de server niet. De ping naar de gateway `172.16.20.1` lukt, dus accesspoort, trunk en gateway zijn in orde. `show ip route` op de active switch toont geen route naar het servernetwerk. Je zoekt dus verder bij OSPF, niet bij STP.
 
 ### Control plane en data plane
 
@@ -1264,6 +1390,8 @@ De **control plane** is het overleg tussen toestellen (STP-rollen, neighbors, ro
 flowchart TD
     A[Baseline: noteer rollen en routes] --> B[Schakel precies één ding uit] --> C[Kijk wat overneemt] --> D[Herstel en kijk opnieuw]
 ```
+
+De **baseline** is de nulmeting: wie root en active is, welke routes er zijn en welke test slaagt, voor je iets doet. Schakel daarna precies een ding uit. Doe je er twee tegelijk, dan weet je niet welk van de twee het gevolg veroorzaakte. Test na het herstel opnieuw: een teruggekeerde switch met `preempt` neemt de rol weer af, en neighbors moeten opnieuw opgebouwd worden. Ook daar kan iets misgaan.
 
 | Test | Actie | Verwacht |
 | --- | --- | --- |
@@ -1282,6 +1410,8 @@ flowchart TD
 | risico en impact | valt MLS-1 uit, dan kan IT niets herstellen op afstand |
 | maatregel | HSRP op VLAN 99 en het virtuele adres op de pc |
 | acceptatietest | schakel MLS-1 uit en bereik een switch in VLAN 99 |
+
+Lees de tabel van boven naar onder: wat moest (de **requirement**, de eis), wat zag je, waarom is dat een probleem, wat stel je voor en met welke **acceptatietest** bewijs je dat het opgelost is. Enkel commando's of een screenshot sturen is geen advies: de lezer weet dan niet wat er fout is en wat hij moet beslissen.
 
 In een labo test je met enkele pings. In productie horen daar monitoring, een herstelplan en gemeten hersteltijden bij.
 
@@ -1415,6 +1545,11 @@ Zo kan iemand anders beslissen en controleren.
 | VRRP | Virtual Router Redundancy Protocol | open FHRP |
 | SVI | Switch Virtual Interface | routerinterface van een VLAN |
 | TTL | Time To Live | teller die rondlopende pakketten stopt |
+| ARP | Address Resolution Protocol | zoekt het MAC-adres bij een IP-adres |
+| DHCP | Dynamic Host Configuration Protocol | deelt automatisch IP-adressen uit |
+| AS | Autonomous System | netwerk onder een beheer |
+| MAC | Media Access Control | hardware-adres op laag 2 |
+| VLAN | Virtual LAN | apart virtueel netwerk op een switch |
 
 ## Kort overzicht
 
