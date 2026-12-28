@@ -15,6 +15,6 @@ test('een README-link wordt de map zelf', () => {
 });
 
 test('een bestand dat geen pagina is opent op GitHub', () => {
-  const doel = linkDoel('./IoT%20Systems%20-%20volledige%20samenvatting.pdf', '3de-jaar/iot-systems/README.md', wortel);
-  assert.match(doel, /github\.com\/.+\/blob\/main\/3de-jaar\/iot-systems\/IoT%20Systems/);
+  const doel = linkDoel('./IoT%20Systems%20-%20volledige%20samenvatting.pdf', '3de-jaar/iot-systems/samenvattingen/README.md', wortel);
+  assert.match(doel, /github\.com\/.+\/blob\/main\/3de-jaar\/iot-systems\/samenvattingen\/IoT%20Systems/);
 });

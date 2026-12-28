@@ -1,6 +1,6 @@
 # Les 2: Bluetooth
 
-Deze les legt Bluetooth, en vooral BLE, stap voor stap uit. Voor snel herhalen is er de [samenvatting van hoofdstuk 2](../Hoofdstuk%202%20-%20Bluetooth%20-%20samenvatting.md).
+Deze les legt Bluetooth, en vooral BLE, stap voor stap uit. Voor snel herhalen is er de [samenvatting van hoofdstuk 2](../samenvattingen/Hoofdstuk%202%20-%20Bluetooth%20-%20samenvatting.md).
 
 Blauwe blokken met **Extra** staan niet in de slides.
 
@@ -1531,4 +1531,4 @@ Zo weet je dat de waarde geschreven is.
 | Pairing of bonding? | Bonding bewaart de sleutels. |
 | GAP of GATT? | Vinden tegenover data uitwisselen. |
 
-Test jezelf verder met de [tien vragen in de samenvatting](../Hoofdstuk%202%20-%20Bluetooth%20-%20samenvatting.md) of in de oefenmodus van de site.
+Test jezelf verder met de [tien vragen in de samenvatting](../samenvattingen/Hoofdstuk%202%20-%20Bluetooth%20-%20samenvatting.md) of in de oefenmodus van de site.

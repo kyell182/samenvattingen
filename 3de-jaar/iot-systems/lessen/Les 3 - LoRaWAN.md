@@ -1,6 +1,6 @@
 # Les 3: LoRaWAN
 
-Deze les legt LoRaWAN stap voor stap uit. Voor snel herhalen is er de [samenvatting van hoofdstuk 3](../Hoofdstuk%203%20-%20LoRaWAN%20-%20samenvatting.md).
+Deze les legt LoRaWAN stap voor stap uit. Voor snel herhalen is er de [samenvatting van hoofdstuk 3](../samenvattingen/Hoofdstuk%203%20-%20LoRaWAN%20-%20samenvatting.md).
 
 Blauwe blokken met **Extra** staan niet in de slides. Ze helpen om de rest te begrijpen, maar horen niet tot de cursus.
 
@@ -31,12 +31,12 @@ Stel: een stad wil weten welke vuilnisbakken vol zijn. In honderden bakken komt 
 
 Zo'n toestel stelt vier eisen:
 
-| Eis | Waarom |
-| --- | --- |
-| Extreem weinig verbruik | Batterijen vervangen in honderden bakken is duur. |
+| Eis                                  | Waarom                                                    |
+| ------------------------------------ | --------------------------------------------------------- |
+| Extreem weinig verbruik              | Batterijen vervangen in honderden bakken is duur.         |
 | Kleine hoeveelheden data, sporadisch | Een vulgraad is maar enkele bytes, een paar keer per dag. |
-| Groot bereik | Je wil niet in elke straat een toegangspunt hangen. |
-| Lage kost | Alles wordt vermenigvuldigd met het aantal toestellen. |
+| Groot bereik                         | Je wil niet in elke straat een toegangspunt hangen.       |
+| Lage kost                            | Alles wordt vermenigvuldigd met het aantal toestellen.    |
 
 Dezelfde eisen zie je bij parkeerplaatsen (vrij of bezet), luchtkwaliteit, lekdetectie in leidingen en bodemsensoren.
 
@@ -46,14 +46,14 @@ Een toestel met sensor dat op het netwerk zit, heet een **end device** (ook: end
 
 Elke draadloze technologie maakt een afweging tussen bereik, snelheid, verbruik en kost. Je kan ze niet alle vier tegelijk winnen.
 
-| Technologie | Bereik | Verbruik | Kost | Waarom wel of niet voor de vuilnisbak |
-| --- | --- | --- | --- | --- |
-| Wifi | redelijk klein | hoog | laag | De batterij is snel leeg en je hebt overal toegangspunten nodig. |
-| BLE | zeer klein | laag | laag | Zuinig, maar het bereik is veel te klein. |
-| Zigbee | redelijk klein | laag | laag | Zelfde probleem: te kort bereik. |
-| 4G/5G | groot | hoog | hoog (abonnement) | Ver genoeg, maar te veel verbruik en een abonnement per toestel. |
-| NB-IoT | groot | extreem laag | hoog (abonnement) | Technisch geschikt, maar je betaalt een abonnement. |
-| LoRaWAN | groot | extreem laag | laag | Voldoet aan alle vier de eisen. |
+| Technologie | Bereik         | Verbruik     | Kost              | Waarom wel of niet voor de vuilnisbak                            |
+| ----------- | -------------- | ------------ | ----------------- | ---------------------------------------------------------------- |
+| Wifi        | redelijk klein | hoog         | laag              | De batterij is snel leeg en je hebt overal toegangspunten nodig. |
+| BLE         | zeer klein     | laag         | laag              | Zuinig, maar het bereik is veel te klein.                        |
+| Zigbee      | redelijk klein | laag         | laag              | Zelfde probleem: te kort bereik.                                 |
+| 4G/5G       | groot          | hoog         | hoog (abonnement) | Ver genoeg, maar te veel verbruik en een abonnement per toestel. |
+| NB-IoT      | groot          | extreem laag | hoog (abonnement) | Technisch geschikt, maar je betaalt een abonnement.              |
+| LoRaWAN     | groot          | extreem laag | laag              | Voldoet aan alle vier de eisen.                                  |
 
 De prijs die LoRaWAN daarvoor betaalt, is **snelheid**. Video of spraak versturen kan niet.
 
@@ -356,13 +356,13 @@ De **spreidingsfactor** bepaalt **hoe lang één chirp duurt**. Ze loopt van SF7
 
 Vergelijk het met praten. Dichtbij kan je snel praten (SF7). Naar iemand aan de overkant van een veld roep je traag en duidelijk (SF12): je wordt beter verstaan, maar één zin duurt veel langer.
 
-| | Lage SF (SF7) | Hoge SF (SF12) |
-| --- | --- | --- |
-| Duur van een chirp | kort | lang |
-| Datasnelheid | hoger | lager |
-| Zendtijd (airtime) | kort | lang |
-| Bereik en gevoeligheid | kleiner | groter |
-| Verbruik per bericht | lager | hoger |
+|                        | Lage SF (SF7) | Hoge SF (SF12) |
+| ---------------------- | ------------- | -------------- |
+| Duur van een chirp     | kort          | lang           |
+| Datasnelheid           | hoger         | lager          |
+| Zendtijd (airtime)     | kort          | lang           |
+| Bereik en gevoeligheid | kleiner       | groter         |
+| Verbruik per bericht   | lager         | hoger          |
 
 Het verbruik volgt uit de zendtijd: hoe langer de zender aanstaat, hoe meer de batterij levert.
 
@@ -375,14 +375,14 @@ Als vuistregel **halveert de datasnelheid bijna** bij elke stap SF omhoog, bij g
 
 Je stuurt 10 bytes meetdata bij 125 kHz. Met de 13 bytes die LoRaWAN eraan toevoegt, gaan er 23 bytes de lucht in.
 
-| SF | Datasnelheid | Zendtijd | Berichten per dag bij 1 % |
-| --- | --- | --- | --- |
-| SF7 | 5469 bit/s | 62 ms | 14 004 |
-| SF8 | 3125 bit/s | 113 ms | 7635 |
-| SF9 | 1758 bit/s | 206 ms | 4197 |
-| SF10 | 977 bit/s | 371 ms | 2330 |
-| SF11 | 537 bit/s | 823 ms | 1049 |
-| SF12 | 293 bit/s | 1483 ms | 582 |
+| SF   | Datasnelheid | Zendtijd | Berichten per dag bij 1 % |
+| ---- | ------------ | -------- | ------------------------- |
+| SF7  | 5469 bit/s   | 62 ms    | 14 004                    |
+| SF8  | 3125 bit/s   | 113 ms   | 7635                      |
+| SF9  | 1758 bit/s   | 206 ms   | 4197                      |
+| SF10 | 977 bit/s    | 371 ms   | 2330                      |
+| SF11 | 537 bit/s    | 823 ms   | 1049                      |
+| SF12 | 293 bit/s    | 1483 ms  | 582                       |
 
 Hetzelfde bericht duurt bij SF12 ongeveer **24 keer langer** dan bij SF7. In een grafiek zie je hoe snel de zendtijd oploopt:
 
@@ -551,12 +551,12 @@ flowchart LR
     classDef rad fill:#ffedd5,stroke:#ea580c,color:#111
 ```
 
-| Onderdeel | Taak |
-| --- | --- |
-| **End device** | Meet en zendt. Slaapt de rest van de tijd. |
-| **Gateway** (concentrator) | Vangt radioberichten op en stuurt ze door over IP (ethernet, wifi of 4G). |
-| **Netwerkserver** | Beheert het netwerk: controleert of een bericht echt is en stuurt het naar de juiste applicatie. |
-| **Applicatieserver** | Ontsleutelt de data en doet er iets mee: tonen, opslaan, een melding sturen. |
+| Onderdeel                  | Taak                                                                                             |
+| -------------------------- | ------------------------------------------------------------------------------------------------ |
+| **End device**             | Meet en zendt. Slaapt de rest van de tijd.                                                       |
+| **Gateway** (concentrator) | Vangt radioberichten op en stuurt ze door over IP (ethernet, wifi of 4G).                        |
+| **Netwerkserver**          | Beheert het netwerk: controleert of een bericht echt is en stuurt het naar de juiste applicatie. |
+| **Applicatieserver**       | Ontsleutelt de data en doet er iets mee: tonen, opslaan, een melding sturen.                     |
 
 De **gateway** heeft drie taken:
 
@@ -709,10 +709,10 @@ De **duty cycle** is het percentage van de tijd dat een toestel mag zenden. In d
 `maximale zendtijd per dag = 86 400 s x duty cycle`
 
 | Duty cycle | Zendtijd per dag |
-| --- | --- |
-| 0,1 % | 86 s |
-| 1 % | 864 s |
-| 10 % | 8640 s |
+| ---------- | ---------------- |
+| 0,1 %      | 86 s             |
+| 1 %        | 864 s            |
+| 10 %       | 8640 s           |
 
 **Rekenvoorbeeld.** Een bericht is 2 s in de lucht, de duty cycle is 1 %.
 
@@ -748,13 +748,13 @@ De **dwell time** beperkt hoe lang je **na elkaar** op één kanaal mag zenden: 
 
 ### De belangrijkste EU868-waarden
 
-| Parameter | Waarde |
-| --- | --- |
-| Frequentieband | 863 tot 870 MHz |
-| Verplichte join-kanalen | 868,10 / 868,30 / 868,50 MHz |
-| Verplichte data rates | DR0 tot DR5 |
-| Maximaal vermogen | +16 dBm EIRP (40 mW) of +14 dBm ERP (25 mW) |
-| Standaard RX2 | 869,525 MHz op DR0 (SF12, 125 kHz) |
+| Parameter               | Waarde                                      |
+| ----------------------- | ------------------------------------------- |
+| Frequentieband          | 863 tot 870 MHz                             |
+| Verplichte join-kanalen | 868,10 / 868,30 / 868,50 MHz                |
+| Verplichte data rates   | DR0 tot DR5                                 |
+| Maximaal vermogen       | +16 dBm EIRP (40 mW) of +14 dBm ERP (25 mW) |
+| Standaard RX2           | 869,525 MHz op DR0 (SF12, 125 kHz)          |
 
 Een **data rate (DR)** is een vaste combinatie van spreidingsfactor en bandbreedte.
 
@@ -880,10 +880,10 @@ Een hoger DR-nummer is een lagere SF.
 
 ### Uplink en downlink
 
-| Richting | Van en naar | Via |
-| --- | --- | --- |
-| **Uplink** | end device naar netwerkserver | één of meerdere gateways |
-| **Downlink** | netwerkserver naar één end device | één gateway |
+| Richting     | Van en naar                       | Via                      |
+| ------------ | --------------------------------- | ------------------------ |
+| **Uplink**   | end device naar netwerkserver     | één of meerdere gateways |
+| **Downlink** | netwerkserver naar één end device | één gateway              |
 
 Uplink is de normale richting. LoRaWAN is **asynchroon** verdeeld: een toestel heeft veel meer uplink- dan downlinkcapaciteit.
 
@@ -905,14 +905,14 @@ flowchart TB
 
 De getallen tussen haakjes zijn bytes.
 
-| Veld | Betekenis |
-| --- | --- |
-| **MHDR** | header die zegt welk soort bericht het is |
-| **DevAddr** | adres van het toestel in het netwerk |
-| **FCnt** | teller van de berichten |
-| **FPort** | poort: voor welk deel van de applicatie de data is |
-| **FRMPayload** | jouw eigen data, versleuteld |
-| **MIC** | *Message Integrity Code*, om te controleren dat niets gewijzigd is |
+| Veld           | Betekenis                                                          |
+| -------------- | ------------------------------------------------------------------ |
+| **MHDR**       | header die zegt welk soort bericht het is                          |
+| **DevAddr**    | adres van het toestel in het netwerk                               |
+| **FCnt**       | teller van de berichten                                            |
+| **FPort**      | poort: voor welk deel van de applicatie de data is                 |
+| **FRMPayload** | jouw eigen data, versleuteld                                       |
+| **MIC**        | *Message Integrity Code*, om te controleren dat niets gewijzigd is |
 
 **Rekenvoorbeeld.** Tel de vaste velden op zonder FOpts: MHDR 1 + DevAddr 4 + FCtrl 1 + FCnt 2 + FPort 1 + MIC 4 = **13 bytes**. Bij 10 bytes meetdata verstuur je dus 23 bytes. Meer dan de helft is verpakking. Bundel metingen daarom liever in één bericht dan er veel kleine te sturen.
 
@@ -1120,12 +1120,12 @@ gantt
 
 ### Vergelijking
 
-| | Klasse A | Klasse B | Klasse C |
-| --- | --- | --- | --- |
-| Luistert | na eigen uplink | ook in ping slots | altijd, behalve tijdens zenden |
-| Verbruik | laagst | middel | hoogst |
-| Wachttijd downlink | tot de volgende uplink | voorspelbaar | bijna geen |
-| Voorbeeld | bodemsensor op batterij | klep die op vaste momenten bediend wordt | straatlamp op netstroom |
+|                    | Klasse A                | Klasse B                                 | Klasse C                       |
+| ------------------ | ----------------------- | ---------------------------------------- | ------------------------------ |
+| Luistert           | na eigen uplink         | ook in ping slots                        | altijd, behalve tijdens zenden |
+| Verbruik           | laagst                  | middel                                   | hoogst                         |
+| Wachttijd downlink | tot de volgende uplink  | voorspelbaar                             | bijna geen                     |
+| Voorbeeld          | bodemsensor op batterij | klep die op vaste momenten bediend wordt | straatlamp op netstroom        |
 
 Welke klasse kies je?
 
@@ -1265,11 +1265,11 @@ Zo slaapt hij het langst.
 
 Alle sleutels zijn **128 bit** (AES). Er zijn twee verschillende taken, met elk een eigen **sessiesleutel**:
 
-| Sleutel | Tussen | Taak |
-| --- | --- | --- |
-| **NwkSKey** (*Network Session Key*) | toestel en netwerkserver | nagaan dat het bericht echt en ongewijzigd is, via de MIC |
-| **AppSKey** (*Application Session Key*) | toestel en applicatieserver | de data versleutelen |
-| **AppKey** (*Application Key*) | vaste sleutel van het toestel | bij OTAA de twee sessiesleutels afleiden |
+| Sleutel                                 | Tussen                        | Taak                                                      |
+| --------------------------------------- | ----------------------------- | --------------------------------------------------------- |
+| **NwkSKey** (*Network Session Key*)     | toestel en netwerkserver      | nagaan dat het bericht echt en ongewijzigd is, via de MIC |
+| **AppSKey** (*Application Session Key*) | toestel en applicatieserver   | de data versleutelen                                      |
+| **AppKey** (*Application Key*)          | vaste sleutel van het toestel | bij OTAA de twee sessiesleutels afleiden                  |
 
 Sessiesleutels zijn **uniek per toestel en per sessie**.
 
@@ -1419,11 +1419,11 @@ Tussenschakels zien de inhoud niet.
 - **ABP** (*Activation By Personalization*): je zet NwkSKey en AppSKey **vooraf vast** in het toestel. Het kan meteen zenden.
 - **OTAA** (*Over-The-Air Activation*): het toestel voert eerst een **join** uit. Bij elke nieuwe verbinding ontstaan **nieuwe** sessiesleutels.
 
-| | ABP | OTAA |
-| --- | --- | --- |
+|                | ABP                 | OTAA                |
+| -------------- | ------------------- | ------------------- |
 | Sessiesleutels | vast in het toestel | nieuw bij elke join |
-| Join nodig | nee | ja |
-| Veiligheid | lager | hoger |
+| Join nodig     | nee                 | ja                  |
+| Veiligheid     | lager               | hoger               |
 
 Bij ABP blijft een gelekte sleutel bruikbaar tot je het toestel zelf aanpast. Daarom kies je normaal **OTAA**.
 
@@ -1609,11 +1609,11 @@ Die cijfers gelden niet tegelijk. Tien jaar batterij haal je met weinig en korte
 
 ### Openbaar of privaat netwerk
 
-| Netwerk | Kenmerk |
-| --- | --- |
-| **The Things Network (TTN)** | publiek, door de community beheerd, gratis |
-| **The Things Industries (TTI)** | privaat, voor bedrijven, betalend |
-| **ChirpStack** | je host alles zelf |
+| Netwerk                         | Kenmerk                                    |
+| ------------------------------- | ------------------------------------------ |
+| **The Things Network (TTN)**    | publiek, door de community beheerd, gratis |
+| **The Things Industries (TTI)** | privaat, voor bedrijven, betalend          |
+| **ChirpStack**                  | je host alles zelf                         |
 
 ```mermaid
 flowchart TB
@@ -1772,23 +1772,32 @@ De shield past op de Arduino-connectoren. De STM32 geeft door wat de PC typt, en
 
 Problemen met de seriële verbinding:
 
-| Probleem | Oorzaak | Oplossing |
-| --- | --- | --- |
-| Loopt vast bij `AT+VER` | *overrun*: tekens komen sneller binnen dan ze gelezen worden | overrun-controle uitzetten in CubeMX |
-| Tekens gaan verloren met een RTOS | een andere thread is bezig | ontvangen met **interrupts** |
-| Tegelijk zenden en ontvangen met interrupts loopt fout | | rechtstreeks naar het register **TDR** schrijven |
+| Probleem                                               | Oorzaak                                                      | Oplossing                                        |
+| ------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------ |
+| Loopt vast bij `AT+VER`                                | *overrun*: tekens komen sneller binnen dan ze gelezen worden | overrun-controle uitzetten in CubeMX             |
+| Tekens gaan verloren met een RTOS                      | een andere thread is bezig                                   | ontvangen met **interrupts**                     |
+| Tegelijk zenden en ontvangen met interrupts loopt fout |                                                              | rechtstreeks naar het register **TDR** schrijven |
 
 ### Stap 1: de radio testen zonder netwerk
 
 Twee bordjes sturen rechtstreeks LoRa naar elkaar, dus zonder LoRaWAN. Beide krijgen dezelfde radio-instellingen (onder andere 868 MHz en SF7).
 
-| Ontvanger | Zender |
-| --- | --- |
-| `ATZ` | `ATZ` |
-| `AT+DEFMODE=0` | `AT+DEFMODE=0` |
+| Ontvanger                        | Zender                           |
+| -------------------------------- | -------------------------------- |
+| `ATZ`                            | `ATZ`                            |
+| `AT+DEFMODE=0`                   | `AT+DEFMODE=0`                   |
 | `AT+RF=20,868000000,7,0,1,1,8,0` | `AT+RF=20,868000000,7,0,1,1,8,0` |
-| `AT+DEFMODE=5` (luisteren) | `AT+DEFMODE=4` (pakket testen) |
-| | `AT+TXT=1,01FEDCA987` |
+| `AT+DEFMODE=5` (luisteren)       | `AT+DEFMODE=4` (pakket testen)   |
+|                                  | `AT+TXT=1,01FEDCA987`            |
+
+| Commando                   | Wat doet het?                                                                                                                                                                                           |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ATZ`                      | herstart de module.                                                                                                                                                                                     |
+| `AT+DEFMODE=0`             | de gewone stand, voor je de radio instelt.                                                                                                                                                              |
+| `AT+RF=20,868000000,7,...` | stelt de radio in: zendvermogen 20, frequentie 868000000 Hz (868 MHz), spreidingsfactor 7. De overige getallen staan in de AT-handleiding van de module; zender en ontvanger moeten dezelfde gebruiken. |
+| `AT+DEFMODE=5`             | zet de ontvanger in luisterstand.                                                                                                                                                                       |
+| `AT+DEFMODE=4`             | zet de zender in de teststand voor losse pakketten.                                                                                                                                                     |
+| `AT+TXT=1,01FEDCA987`      | verstuurt de bytes `01 FE DC A9 87`.                                                                                                                                                                    |
 
 De ontvanger toont dan `+RCV=0,5,01FEDCA987`: 5 bytes ontvangen.
 
@@ -1822,13 +1831,15 @@ AT+AK=<AppKey uit TTN>
 AT+JOIN=1
 ```
 
-| Commando | Betekenis |
-| --- | --- |
-| `AT+NTYP` | type netwerk instellen |
-| `AT+DR=3` | data rate 3 (SF9) |
-| `AT+RX2DR=3` | data rate van het venster RX2 |
-| `AT+DC=0` | duty cycle-controle uitschakelen |
-| `AT+JOIN=1` | joinen |
+| Commando        | Betekenis                                         |
+| --------------- | ------------------------------------------------- |
+| `AT+NTYP`       | type netwerk instellen                            |
+| `AT+DR=3`       | data rate 3 (SF9)                                 |
+| `AT+RX2DR=3`    | data rate van het venster RX2                     |
+| `AT+DC=0`       | duty cycle-controle uitschakelen                  |
+| `AT+APPEUI=...` | de JoinEUI van de applicatie instellen            |
+| `AT+AK=...`     | de AppKey instellen, de geheime sleutel voor OTAA |
+| `AT+JOIN=1`     | joinen                                            |
 
 Lukt het, dan verschijnt `+JoinAccepted` en zie je in de console de join-request en join-accept.
 
@@ -1845,11 +1856,11 @@ Lukt het, dan verschijnt `+JoinAccepted` en zie je in de console de join-request
 
 Via **MQTT** krijg je de berichten in je eigen programma:
 
-| Doel | Topic |
-| --- | --- |
-| Alles ontvangen | `#` |
-| Uplinks van één toestel | `v3/{application_id}/devices/{device_id}/up` |
-| Downlink versturen | `v3/{application_id}/devices/{device_id}/down/push` |
+| Doel                    | Topic                                               |
+| ----------------------- | --------------------------------------------------- |
+| Alles ontvangen         | `#`                                                 |
+| Uplinks van één toestel | `v3/{application_id}/devices/{device_id}/up`        |
+| Downlink versturen      | `v3/{application_id}/devices/{device_id}/down/push` |
 
 Je verbindt met `eu1.cloud.thethings.network` op poort 1883, met de gebruikersnaam `<applicatie>@ttn` en een **API key** als wachtwoord.
 
@@ -1877,6 +1888,13 @@ In de MQTT-berichten staat de payload (`frm_payload`) in **Base64**, niet in hex
   }]
 }
 ```
+
+| Veld          | Wat doet het?                                                    |
+| ------------- | ---------------------------------------------------------------- |
+| `downlinks`   | een lijst, zodat je meerdere berichten tegelijk kan klaarzetten. |
+| `f_port`      | de poort (FPort) waarop het bord het bericht krijgt.             |
+| `frm_payload` | de data in Base64.                                               |
+| `priority`    | hoe dringend TTN het bericht behandelt.                          |
 
 `ChD/` is Base64 voor de bytes `0A 10 FF`. Het bord toont dan `+RCV=15,3,0A10FF`: poort 15, 3 bytes.
 
@@ -1996,45 +2014,45 @@ De wettelijke limiet blijft gelden.
 
 ## Begrippen en afkortingen
 
-| Afkorting | Voluit | Betekenis |
-| --- | --- | --- |
-| IoT | Internet of Things | apparaten en sensoren op een netwerk |
-| LoRa | Long Range | de radiotechniek |
-| LoRaWAN | Long Range Wide Area Network | het netwerkprotocol bovenop LoRa |
-| NB-IoT | Narrowband IoT | zuinig netwerk met groot bereik via een operator, met abonnement |
-| BLE | Bluetooth Low Energy | zuinige Bluetooth met klein bereik |
-| Zigbee |  | zuinig netwerk met klein bereik, onder andere voor domotica |
-| 4G / 5G | vierde en vijfde generatie mobiel netwerk | snel en ver, maar veel verbruik |
-| CSS | Chirp Spread Spectrum | modulatie met stijgende en dalende frequentie |
-| SF | Spreading Factor | bepaalt hoe lang een chirp duurt |
-| ADR | Adaptive Data Rate | past de snelheid aan de verbinding aan |
-| DR | Data Rate | vaste combinatie van SF en bandbreedte |
-| ISM-band | Industrial, Scientific and Medical | frequentieband zonder licentie |
-| MAC | Medium Access Control | laag die regelt wie wanneer zendt |
-| PHY | Physical Layer | de radio zelf |
-| RF | Radio Frequency | radiosignaal |
-| EIRP / ERP | Effective (Isotropic) Radiated Power | uitgestraald vermogen van zender en antenne samen |
-| RX / TX | Receive / Transmit | ontvangen / zenden |
-| MIC | Message Integrity Code | controle dat een bericht niet gewijzigd is |
-| NwkSKey | Network Session Key | sleutel voor de integriteit |
-| AppSKey | Application Session Key | sleutel om de data te versleutelen |
-| AppKey | Application Key | vaste sleutel om bij OTAA de sessiesleutels af te leiden |
-| AES | Advanced Encryption Standard | versleutelingsmethode |
-| ABP | Activation By Personalization | sleutels vooraf in het toestel |
-| OTAA | Over-The-Air Activation | nieuwe sleutels via een join |
-| DevEUI / AppEUI | Extended Unique Identifier | code van 64 bit voor het toestel en de applicatie |
-| TTN / TTI | The Things Network / The Things Industries | gratis publiek / betalend privaat netwerk |
-| MQTT | Message Queuing Telemetry Transport | licht protocol met publiceren en abonneren |
+| Afkorting       | Voluit                                     | Betekenis                                                        |
+| --------------- | ------------------------------------------ | ---------------------------------------------------------------- |
+| IoT             | Internet of Things                         | apparaten en sensoren op een netwerk                             |
+| LoRa            | Long Range                                 | de radiotechniek                                                 |
+| LoRaWAN         | Long Range Wide Area Network               | het netwerkprotocol bovenop LoRa                                 |
+| NB-IoT          | Narrowband IoT                             | zuinig netwerk met groot bereik via een operator, met abonnement |
+| BLE             | Bluetooth Low Energy                       | zuinige Bluetooth met klein bereik                               |
+| Zigbee          |                                            | zuinig netwerk met klein bereik, onder andere voor domotica      |
+| 4G / 5G         | vierde en vijfde generatie mobiel netwerk  | snel en ver, maar veel verbruik                                  |
+| CSS             | Chirp Spread Spectrum                      | modulatie met stijgende en dalende frequentie                    |
+| SF              | Spreading Factor                           | bepaalt hoe lang een chirp duurt                                 |
+| ADR             | Adaptive Data Rate                         | past de snelheid aan de verbinding aan                           |
+| DR              | Data Rate                                  | vaste combinatie van SF en bandbreedte                           |
+| ISM-band        | Industrial, Scientific and Medical         | frequentieband zonder licentie                                   |
+| MAC             | Medium Access Control                      | laag die regelt wie wanneer zendt                                |
+| PHY             | Physical Layer                             | de radio zelf                                                    |
+| RF              | Radio Frequency                            | radiosignaal                                                     |
+| EIRP / ERP      | Effective (Isotropic) Radiated Power       | uitgestraald vermogen van zender en antenne samen                |
+| RX / TX         | Receive / Transmit                         | ontvangen / zenden                                               |
+| MIC             | Message Integrity Code                     | controle dat een bericht niet gewijzigd is                       |
+| NwkSKey         | Network Session Key                        | sleutel voor de integriteit                                      |
+| AppSKey         | Application Session Key                    | sleutel om de data te versleutelen                               |
+| AppKey          | Application Key                            | vaste sleutel om bij OTAA de sessiesleutels af te leiden         |
+| AES             | Advanced Encryption Standard               | versleutelingsmethode                                            |
+| ABP             | Activation By Personalization              | sleutels vooraf in het toestel                                   |
+| OTAA            | Over-The-Air Activation                    | nieuwe sleutels via een join                                     |
+| DevEUI / AppEUI | Extended Unique Identifier                 | code van 64 bit voor het toestel en de applicatie                |
+| TTN / TTI       | The Things Network / The Things Industries | gratis publiek / betalend privaat netwerk                        |
+| MQTT            | Message Queuing Telemetry Transport        | licht protocol met publiceren en abonneren                       |
 
 ## Kort overzicht
 
-| Vraag | Antwoord in één zin |
-| --- | --- |
-| LoRa of LoRaWAN? | LoRa is de radio, LoRaWAN het protocol erboven. |
-| Wat doet de SF? | Hoger is verder, maar trager en meer verbruik. |
-| Hoeveel mag ik zenden? | 86 400 s x duty cycle per dag. |
-| Wie luistert wanneer? | A na zelf zenden, B ook op vaste momenten, C altijd. |
-| Welke sleutel doet wat? | NwkSKey controleert, AppSKey versleutelt. |
-| ABP of OTAA? | ABP heeft vaste sleutels, OTAA maakt er nieuwe bij elke join. |
+| Vraag                   | Antwoord in één zin                                           |
+| ----------------------- | ------------------------------------------------------------- |
+| LoRa of LoRaWAN?        | LoRa is de radio, LoRaWAN het protocol erboven.               |
+| Wat doet de SF?         | Hoger is verder, maar trager en meer verbruik.                |
+| Hoeveel mag ik zenden?  | 86 400 s x duty cycle per dag.                                |
+| Wie luistert wanneer?   | A na zelf zenden, B ook op vaste momenten, C altijd.          |
+| Welke sleutel doet wat? | NwkSKey controleert, AppSKey versleutelt.                     |
+| ABP of OTAA?            | ABP heeft vaste sleutels, OTAA maakt er nieuwe bij elke join. |
 
-Test jezelf verder met de [tien vragen in de samenvatting](../Hoofdstuk%203%20-%20LoRaWAN%20-%20samenvatting.md) of in de oefenmodus van de site.
+Test jezelf verder met de [tien vragen in de samenvatting](../samenvattingen/Hoofdstuk%203%20-%20LoRaWAN%20-%20samenvatting.md) of in de oefenmodus van de site.

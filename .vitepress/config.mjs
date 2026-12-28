@@ -12,7 +12,7 @@ const wortel = fs.realpathSync.native(fileURLToPath(new URL('..', import.meta.ur
 export default withMermaid({
   lang: 'nl-BE',
   title: 'Samenvattingen',
-  description: 'Samenvattingen ICT en Elektronica',
+  description: 'Samenvattingen ICT en netwerken',
   base: basisPad,
   srcDir: wortel,
   cleanUrls: true,
@@ -20,6 +20,9 @@ export default withMermaid({
   srcExclude: uitgeslotenPaginas,
   ignoreDeadLinks: 'localhostLinks',
   rewrites: paginaPad,
+  // Mermaid herkent bij sommige zoomniveaus niet dat een label moet afbreken en de tekst loopt dan uit het vak.
+  // Met een ruime breedte blijft elk label op een regel en klopt het vak altijd.
+  mermaid: { flowchart: { wrappingWidth: 600 } },
   // Zonder dit laadt de ontwikkelserver de afhankelijkheden van Mermaid niet.
   vite: { optimizeDeps: { include: ['mermaid', 'fastdom'] } },
   markdown: {

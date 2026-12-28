@@ -14,6 +14,8 @@
   .kolom-knoppen button:hover { border-color: var(--vp-c-brand-2); }
 
   .zijbalk-dicht .VPSidebar { display: none; }
+  /* Zonder zijbalk ligt er niets meer achter de titel, dus krijgt de hele balk een achtergrond. */
+  .zijbalk-dicht .VPNavBar.has-sidebar { background-color: var(--vp-nav-bg-color) !important; }
   .zijbalk-dicht .VPContent.has-sidebar { padding-left: 0 !important; margin: 0 !important; }
   .zijbalk-dicht .VPNavBar.has-sidebar .title { position: static !important; width: auto !important; padding: 0 !important; }
   .zijbalk-dicht .VPNavBar.has-sidebar .content { padding-left: 0 !important; padding-right: 32px !important; }

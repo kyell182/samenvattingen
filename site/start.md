@@ -4,7 +4,7 @@ title: Home
 
 hero:
   name: Samenvattingen
-  text: ICT en Elektronica
+  text: ICT en netwerken
   tagline: Zoeken, lezen en jezelf testen. Studiemateriaal uit de opleiding aan VIVES.
   actions:
     - theme: brand
