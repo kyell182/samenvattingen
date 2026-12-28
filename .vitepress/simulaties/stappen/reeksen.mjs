@@ -1,8 +1,11 @@
 // Processen die je in een les stap voor stap kan doorklikken. Elke stap: [van, naar, bericht, uitleg].
+import { NETWERK_REEKSEN } from './netwerkReeksen.mjs';
+
 const HOST = 0;
 const DEVICE = 1;
 
 export const REEKSEN = {
+  ...NETWERK_REEKSEN,
   'ble-verbinding': {
     titel: 'Klik door een BLE-verbinding: van adverteren tot data',
     partijen: ['Smartphone (central)', 'Sensor (peripheral)'],

@@ -36,7 +36,7 @@
 .vp-doc .join-bericht { text-align: center; font-family: var(--vp-font-family-mono); font-size: 0.8rem; color: var(--vp-c-brand-1); }
 .simulatie-keuzes button:disabled { opacity: 0.4; }
 
-.speler-partijen { display: flex; justify-content: space-between; gap: 12px; }
+.speler-partijen { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 .speler-partijen strong { padding: 8px 14px; border: 2px solid var(--vp-c-divider); border-radius: 12px; background: var(--vp-c-bg); font-size: 0.85rem; }
 .speler-partijen strong.zendt { border-color: var(--vp-c-brand-1); }
 .vp-doc .speler-bericht { position: relative; margin: 14px 0; padding: 6px 0; border-bottom: 2px solid var(--vp-c-brand-1); text-align: center; font-family: var(--vp-font-family-mono); font-size: 0.85rem; }
@@ -106,3 +106,12 @@
 .vp-doc .enumeratie-toestand { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 0; list-style: none; text-align: center; font-size: 0.8rem; }
 .enumeratie-toestand li { margin: 0 !important; padding: 6px 2px; border: 1px solid var(--vp-c-divider); border-radius: 10px; }
 .enumeratie-toestand li.actief { border-color: #16a34a; background: rgba(34, 197, 94, 0.2); font-weight: 700; }
+
+.zonetest .simulatie-keuzes button.actief { border-color: var(--vp-c-brand-1); font-weight: 600; }
+.vp-doc ol.zonetest-regels { padding-left: 24px; font-size: 0.8rem; overflow-x: auto; }
+.zonetest-regels li.los { opacity: 0.45; }
+.vp-doc ul.zonetest-testen { padding: 0; list-style: none; }
+.zonetest-testen li { display: flex; flex-wrap: wrap; gap: 2px 14px; padding: 8px 12px; border-left: 6px solid; border-radius: 10px; font-size: 0.85rem; }
+.zonetest-testen strong { flex-basis: 100%; }
+.zonetest-testen .geslaagd { border-color: #16a34a; background: rgba(22, 163, 74, 0.16); }
+.zonetest-testen .gezakt { border-color: #dc2626; background: rgba(220, 38, 38, 0.16); }

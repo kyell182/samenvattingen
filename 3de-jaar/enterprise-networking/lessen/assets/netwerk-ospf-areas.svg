@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 195" width="720" height="195" font-family="sans-serif" font-size="14" role="img" aria-label="Drie OSPF-areas: area 0 verbindt de andere areas">
+<rect width="720" height="195" fill="#fff"/>
+<rect x="20" y="30" width="200" height="150" rx="12" fill="#ffedd5" opacity="0.6" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="120.0" y="50" text-anchor="middle" fill="#111" font-size="12" font-weight="700">area 10: hoofdgebouw</text>
+<rect x="260" y="30" width="200" height="150" rx="12" fill="#f1f5f9" opacity="0.6" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="360.0" y="50" text-anchor="middle" fill="#111" font-size="12" font-weight="700">area 0: backbone</text>
+<rect x="500" y="30" width="200" height="150" rx="12" fill="#dcfce7" opacity="0.6" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="600.0" y="50" text-anchor="middle" fill="#111" font-size="12" font-weight="700">area 20: magazijn</text>
+<path d="M180 110H300" fill="none" stroke="#111" stroke-width="2.5"/>
+<path d="M420 110H540" fill="none" stroke="#111" stroke-width="2.5"/>
+<rect x="60" y="85" width="120" height="50" rx="8" fill="#e2e8f0" stroke="#111" stroke-width="2"/>
+<text x="120.0" y="106.0" text-anchor="middle" fill="#111" font-size="14" font-weight="700">MLS-1</text>
+<text x="120.0" y="124.0" text-anchor="middle" fill="#111" font-size="12">ABR</text>
+<rect x="300" y="85" width="120" height="50" rx="8" fill="#e2e8f0" stroke="#111" stroke-width="2"/>
+<text x="360.0" y="106.0" text-anchor="middle" fill="#111" font-size="14" font-weight="700">R-CORE</text>
+<text x="360.0" y="124.0" text-anchor="middle" fill="#111" font-size="12">backbone</text>
+<rect x="540" y="85" width="120" height="50" rx="8" fill="#e2e8f0" stroke="#111" stroke-width="2"/>
+<text x="600.0" y="106.0" text-anchor="middle" fill="#111" font-size="14" font-weight="700">R-MAG</text>
+<text x="600.0" y="124.0" text-anchor="middle" fill="#111" font-size="12">ABR</text>
+<text x="120" y="160" text-anchor="middle" fill="#111" font-size="12">VLAN's van kantoor</text>
+<text x="360" y="160" text-anchor="middle" fill="#111" font-size="12">links tussen gebouwen</text>
+<text x="600" y="160" text-anchor="middle" fill="#111" font-size="12">scanners en servers</text>
+</svg>

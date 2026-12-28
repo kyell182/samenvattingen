@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 355" width="720" height="355" font-family="sans-serif" font-size="14" role="img" aria-label="Redundant netwerk met twee distributieswitches, een EtherChannel en een geblokkeerde STP-poort">
+<rect width="720" height="355" fill="#fff"/>
+<path d="M330 75L180 150" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<path d="M390 75L540 150" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<path d="M230 165H490" fill="none" stroke="#16a34a" stroke-width="3"/>
+<path d="M230 185H490" fill="none" stroke="#16a34a" stroke-width="3"/>
+<ellipse cx="360" cy="175" rx="12" ry="24" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+<path d="M180 200L340 290" fill="none" stroke="#16a34a" stroke-width="3"/>
+<path d="M540 200L380 290" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="8 6"/>
+<rect x="290" y="25" width="140" height="50" rx="8" fill="#e2e8f0" stroke="#111" stroke-width="2"/>
+<text x="360.0" y="46.0" text-anchor="middle" fill="#111" font-size="14" font-weight="700">R-CORE</text>
+<text x="360.0" y="64.0" text-anchor="middle" fill="#111" font-size="12">OSPF area 0</text>
+<rect x="90" y="150" width="140" height="50" rx="8" fill="#dbeafe" stroke="#111" stroke-width="2"/>
+<text x="160.0" y="171.0" text-anchor="middle" fill="#111" font-size="14" font-weight="700">MLS-1</text>
+<text x="160.0" y="189.0" text-anchor="middle" fill="#111" font-size="12">root + active</text>
+<rect x="490" y="150" width="140" height="50" rx="8" fill="#ede9fe" stroke="#111" stroke-width="2"/>
+<text x="560.0" y="171.0" text-anchor="middle" fill="#111" font-size="14" font-weight="700">MLS-2</text>
+<text x="560.0" y="189.0" text-anchor="middle" fill="#111" font-size="12">secondary + standby</text>
+<rect x="290" y="290" width="140" height="50" rx="8" fill="#e2e8f0" stroke="#111" stroke-width="2"/>
+<text x="360.0" y="311.0" text-anchor="middle" fill="#111" font-size="14" font-weight="700">SW-1</text>
+<text x="360.0" y="329.0" text-anchor="middle" fill="#111" font-size="12">access switch</text>
+<text x="360" y="140" text-anchor="middle" fill="#16a34a" font-size="12" font-weight="700">Po1: EtherChannel</text>
+<text x="228" y="260" text-anchor="middle" fill="#16a34a" font-size="12" font-weight="700">forwarding</text>
+<text x="555" y="280" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="700">geblokkeerd door STP</text>
+<text x="215" y="105" text-anchor="middle" fill="#2563eb" font-size="12">routed link</text>
+<text x="505" y="105" text-anchor="middle" fill="#2563eb" font-size="12">routed link</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 155" width="720" height="155" font-family="sans-serif" font-size="14" role="img" aria-label="RPO kijkt terug naar de laatste back-up, RTO kijkt vooruit naar het herstel">
+<rect width="720" height="155" fill="#fff"/>
+<path d="M40 80H680" fill="none" stroke="#111" stroke-width="2.5"/>
+<circle cx="130" cy="80" r="8" fill="#2563eb"/>
+<text x="130" y="55" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="700">laatste back-up</text>
+<circle cx="340" cy="80" r="8" fill="#dc2626"/>
+<text x="340" y="55" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="700">storing</text>
+<circle cx="590" cy="80" r="8" fill="#16a34a"/>
+<text x="590" y="55" text-anchor="middle" fill="#16a34a" font-size="12" font-weight="700">dienst hersteld</text>
+<path d="M130 110H340" fill="none" stroke="#2563eb" stroke-width="3"/>
+<path d="M340 110H590" fill="none" stroke="#16a34a" stroke-width="3"/>
+<text x="235" y="135" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="700">RPO: wat je kwijt mag zijn</text>
+<text x="465" y="135" text-anchor="middle" fill="#16a34a" font-size="12" font-weight="700">RTO: hoe lang herstel mag duren</text>
+<text x="660" y="100" text-anchor="middle" fill="#111" font-size="12">tijd</text>
+</svg>
