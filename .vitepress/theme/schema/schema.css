@@ -30,3 +30,5 @@
 
 /* Mermaid meet tekst met een lagere regelhoogte dan die van de pagina; zonder dit vallen regels buiten het blok. */
 .vp-doc .mermaid foreignObject p { margin: 0; line-height: 1.5; }
+/* Mermaid berekent een tekstvak soms net te smal (andere zoom of lettertype); toon de rest dan toch. */
+.mermaid foreignObject { overflow: visible; }
