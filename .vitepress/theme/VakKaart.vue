@@ -1,5 +1,6 @@
 <script setup>
 import { withBase } from 'vitepress';
+import { vakInitialen } from './vakInitialen.mjs';
 
 defineProps({ vak: { type: Object, required: true }, voortgang: { type: Object, default: null } });
 
@@ -13,7 +14,7 @@ function volgMuis(event) {
 
 <template>
   <a class="vak-kaart" :href="withBase(vak.link)" @pointermove="volgMuis">
-    <span class="vak-icoon" aria-hidden="true">{{ vak.titel.slice(0, 2) }}</span>
+    <span class="vak-icoon" aria-hidden="true">{{ vakInitialen(vak.titel) }}</span>
     <strong>{{ vak.titel }}</strong>
     <span class="vak-tekst">{{ vak.tekst }}</span>
     <span v-if="voortgang" class="vak-voortgang">
