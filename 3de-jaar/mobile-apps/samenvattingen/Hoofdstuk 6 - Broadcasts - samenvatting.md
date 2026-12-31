@@ -1,37 +1,157 @@
 # Hoofdstuk 6: Broadcasts
 
-## Broadcasts
+> **In gewone woorden:** Een broadcast is de omroepinstallatie van het toestel: er wordt iets afgeroepen, en alleen wie meeluistert reageert. De zender weet niet wie dat is.
 
-Berichten (Intent met actie) van systeem of apps; ontvangen met `BroadcastReceiver.onReceive`.
+Android stuurt berichten (intents) over gebeurtenissen; apps abonneren zich met een **BroadcastReceiver** (publish/subscribe).
+
+```mermaid
+flowchart LR
+    Z["Zender"]:::app --> S["Broadcast-systeem"]:::sleutel
+    S --> R1["receiver 1"]:::ok
+    S --> R2["receiver 2"]:::ok
+    classDef app fill:#dbeafe,stroke:#2563eb,color:#111
+    classDef ok fill:#dcfce7,stroke:#16a34a,color:#111
+    classDef sleutel fill:#f3e8ff,stroke:#9333ea,color:#111
+```
+
+Systeembroadcasts: `ACTION_TIME_TICK`, `ACTION_BATTERY_LOW`, `ACTION_AIRPLANE_MODE_CHANGED`, `ACTION_BOOT_COMPLETED`.
+
+## Normaal of geordend
 
 | | Normaal | Geordend |
 |---|---|---|
-| Verzending | `sendBroadcast` | `sendOrderedBroadcast` |
-| Aflevering | tegelijk, asynchroon | na elkaar volgens prioriteit |
+| Sturen | `sendBroadcast` | `sendOrderedBroadcast(intent, null)` |
+| Aflevering | asynchroon, tegelijk | een na een |
+| Volgorde | onbepaald | `android:priority`, hoger eerst |
 | Tegenhouden | nee | `abortBroadcast()` |
+
+## Receiver
+
+```kotlin
+class MijnReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        Toast.makeText(context, intent.action, Toast.LENGTH_SHORT).show()
+    }
+}
+```
+
+**Uitleg**
+
+- **Reageren:** `onReceive` loopt als er een passend bericht binnenkomt.
+- **Wat was het:** `intent.action` zegt welke gebeurtenis het is.
+
+`onReceive` draait op de **main thread** en moet kort zijn: geen lang werk, geen threads.
+
+## Dynamisch registreren
+
+```kotlin
+private val receiver = MijnReceiver()
+
+override fun onStart() {
+    super.onStart()
+    registerReceiver(receiver, IntentFilter(Intent.ACTION_TIME_TICK))
+}
+override fun onStop() {
+    super.onStop()
+    unregisterReceiver(receiver)      // anders geheugenlek
+}
+```
+
+**Uitleg**
+
+- **Aanmelden:** in `onStart` met een `IntentFilter` die zegt wat je wil horen.
+- **Afmelden:** in `onStop`, het spiegelbeeld van aanmelden.
+
+## Statisch registreren
+
+```xml
+<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+<receiver android:name=".BootReceiver" android:exported="false">
+    <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+    </intent-filter>
+</receiver>
+```
+
+**Uitleg**
+
+- **Toestemming:** zonder deze permissie krijg je het opstartsignaal niet.
+- **Inschrijven:** het manifest koppelt `BootReceiver` aan `BOOT_COMPLETED`, ook als je app niet draait.
 
 | | Dynamisch | Statisch |
 |---|---|---|
-| Registreren | `registerReceiver` in code | `<receiver>` in manifest |
-| Actief | zolang de app draait | ook zonder draaiende app |
-| Beperking | zelf `unregisterReceiver` | geen impliciete broadcasts sinds Android 8 (uitz. `BOOT_COMPLETED`) |
+| Waar | code | manifest |
+| App moet draaien | ja | nee |
+| Impliciete broadcasts | alle | sinds Android 8 enkel uitzonderingen |
 
-`onReceive` draait op de main thread: kort houden, geen threads starten.
+Waarom beperkt: anders worden bij elke gebeurtenis alle apps wakker (batterij, misbruik).
 
-Eigen broadcast: `sendBroadcast(Intent("com.example.MIJN_ACTIE").setPackage(packageName))`.
+## Zelf sturen
 
-## Force logout (best practice)
+```kotlin
+val intent = Intent("be.vives.demo.NIEUW").apply {
+    setPackage(packageName)          // gericht: enkel mijn app
+    putExtra("tekst", "Hallo")
+}
+sendBroadcast(intent)
+```
 
-Alle activities bijhouden in een lijst, een `BaseActivity` registreert in `onResume` een receiver en meldt ze af in `onPause`; bij de broadcast: dialoog, alles `finish()`, loginscherm starten.
+**Uitleg**
+
+- **Eigen bericht:** de action is een zelfgekozen, unieke naam.
+- **Gericht:** `setPackage` zorgt dat alleen jouw app het ontvangt.
+- **Versturen:** `putExtra` geeft gegevens mee, `sendBroadcast` verzendt.
+
+Vanaf Android 14 bij dynamisch registreren van eigen broadcasts: `ContextCompat.registerReceiver(..., ContextCompat.RECEIVER_NOT_EXPORTED)`.
+
+## Overal uitloggen (voorbeeld uit het boek)
+
+```mermaid
+flowchart LR
+    B["FORCE_OFFLINE"]:::app --> R["receiver in BaseActivity"]:::ok --> D["dialoog, niet wegklikbaar"]:::let --> F["alle activities sluiten"]:::fout --> L["LoginActivity"]:::app
+    classDef app fill:#dbeafe,stroke:#2563eb,color:#111
+    classDef ok fill:#dcfce7,stroke:#16a34a,color:#111
+    classDef let fill:#ffedd5,stroke:#ea580c,color:#111
+    classDef fout fill:#fee2e2,stroke:#dc2626,color:#111
+```
+
+- `BaseActivity` registreert in `onResume`, meldt af in `onPause`: enkel het zichtbare scherm reageert.
+- Alle activities erven van `BaseActivity`.
 
 ## Higher-order functions
 
+Een functie die een functie als parameter krijgt of teruggeeft. Functietype: `(Int, Int) -> Int`.
+
 ```kotlin
 fun bereken(a: Int, b: Int, op: (Int, Int) -> Int) = op(a, b)
-bereken(1, 2, ::plus)
-bereken(1, 2) { x, y -> x + y }
+fun plus(a: Int, b: Int) = a + b
+
+bereken(100, 80, ::plus)             // referentie
+bereken(100, 80) { x, y -> x - y }   // lambda
 ```
 
-`inline`: code van de lambda wordt op de plaats van aanroep ingevoegd.
+**Uitleg**
 
-Niet te kennen: 6.5.3 (noinline, crossinline) en 6.6 (Git).
+- **Functie als parameter:** `op: (Int, Int) -> Int` is "iets dat twee getallen neemt en er een geeft".
+- **Bestaande functie:** `::plus` geeft ze door zonder ze uit te voeren.
+- **Ter plekke:** de lambda doet hetzelfde voor aftrekken.
+
+Functietype met ontvanger: `StringBuilder.() -> Unit` (binnen de lambda is `this` de StringBuilder), zo werkt `apply`.
+
+```kotlin
+inline fun meet(blok: () -> Unit) { blok() }
+```
+
+**Uitleg**
+
+- **Inplakken:** door `inline` komt de inhoud van `blok` rechtstreeks op de plaats van de oproep te staan, zonder extra object in het geheugen.
+
+`inline` kopieert de code naar de oproepplaats: geen extra lambda-object.
+
+Niet te kennen: 6.5.3 en 6.6.
+
+## Typische fouten
+
+- Niet afmelden.
+- Zwaar werk in `onReceive`.
+- Statische receiver voor een impliciete broadcast die niet meer mag.
