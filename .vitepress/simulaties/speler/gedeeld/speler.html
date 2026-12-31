@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: light dark;
+    --vlak: light-dark(#eef0fb, #0d0f17); --paneel: light-dark(#ffffff, #171a26);
+    --inkt: light-dark(#141733, #e8eaf6); --zacht: light-dark(#4b5173, #a9b0cf); --rand: light-dark(#d5d9ee, #2e3450);
+    --accent: light-dark(#4338ca, #a5b4fc); --op-accent: light-dark(#ffffff, #12142a);
+    --goed: light-dark(#15803d, #4ade80); --fout: light-dark(#b91c1c, #f87171); --bericht: #d97706;
+    --schaduw: 0 1px 2px rgb(15 18 50 / .06), 0 8px 24px -12px rgb(15 18 50 / .25); }
+  * { box-sizing: border-box; }
+  body { font: 1rem/1.55 system-ui, sans-serif; background: var(--vlak); color: var(--inkt); margin: 0; }
+  ::selection { background: var(--accent); color: var(--op-accent); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  header, main { max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
+  header { padding-top: 1rem; }
+  h1 { font-size: clamp(1.4rem, 3.5vw, 1.9rem); line-height: 1.2; margin: 0; letter-spacing: -.02em; }
+  h2 { font-size: 1.1rem; margin: .25rem 0; text-wrap: balance; }
+  p { margin: .4rem 0; max-width: 70ch; }
+  header p, small { color: var(--zacht); }
+  a { color: var(--accent); }
+  button, select { font: inherit; color: var(--inkt); background: var(--paneel); border: 1px solid var(--rand); border-radius: .6rem; padding: .45rem .85rem; min-height: 2.6rem; cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  button.hoofd, [aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--op-accent); font-weight: 600; }
+  .balk { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .75rem 0; }
+  .balk .modus { margin-left: auto; display: flex; gap: .25rem; }
+  .werk { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 58rem) { .werk { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; } .kaart.zij { position: sticky; top: 1rem; } }
+  .kaart { background: var(--paneel); border-radius: 1rem; box-shadow: var(--schaduw); padding: 1rem; min-width: 0; }
+  #tekening { display: block; width: 100%; height: auto; max-height: max(24rem, calc(100vh - 15rem)); }
+  #tekening .icoon { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+/*STIJL*/
+  .knoppen { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+  #keuzes { display: grid; gap: .5rem; margin-top: .5rem; }
+  #keuzes button { text-align: left; }
+  #oordeel { font-weight: 600; min-height: 1.5rem; } #oordeel.goed { color: var(--goed); } #oordeel.fout { color: var(--fout); }
+  #lijst { padding-left: 1.5rem; margin: .75rem 0 0; }
+  #lijst button { border: 0; background: none; min-height: 0; padding: .15rem .35rem; text-align: left; }
+  #lijst [aria-current] button { font-weight: 700; color: var(--accent); }
+  details { margin: 1rem 0 2rem; } summary { cursor: pointer; font-weight: 600; }
+  #eigen label { display: grid; font-size: .9rem; color: var(--zacht); }
+  #eigen input { font: inherit; color: var(--inkt); background: var(--paneel); border: 1px solid var(--rand); border-radius: .6rem; padding: .45rem .7rem; min-height: 2.6rem; width: 9rem; }
+  #eigen button { align-self: end; }
+  #eigenMelding { color: var(--fout); font-weight: 600; flex-basis: 100%; }
+  [hidden] { display: none !important; }
+</style>
+
+<header><h1 id="titel"></h1><p id="intro"></p><p id="bronnen">Meer uitleg: </p></header>
+<main>
+  <div class="balk">
+    <div id="scenarios" class="knoppen" role="group" aria-label="Kies een scenario" style="margin:0"></div>
+    <div class="modus" role="group" aria-label="Modus"><button id="bekijk">Bekijken</button><button id="probeer">Zelf proberen</button></div>
+  </div>
+  <form id="eigen" class="balk" hidden><button class="hoofd">Bereken met deze waarden</button><span id="eigenMelding" role="alert"></span></form>
+  <div class="werk">
+    <section class="kaart"><svg id="tekening" role="img"></svg><div id="extra"></div></section>
+    <section class="kaart zij">
+      <p><b id="scenarioNaam"></b><br><small id="doel"></small></p>
+      <small id="teller"></small>
+      <div aria-live="polite"><h2 id="kop"></h2><p id="uitleg"></p></div>
+      <div id="bediening">
+        <div class="knoppen"><button id="terug">Vorige</button><button id="speel">Afspelen</button><button id="verder" class="hoofd">Volgende stap</button></div>
+        <p><label>Tempo <select id="tempo"><option value="2200">traag</option><option value="1100" selected>normaal</option><option value="450">snel</option></select></label></p>
+        <ol id="lijst"></ol>
+      </div>
+      <div id="quiz" hidden>
+        <h2 id="vraag"></h2>
+        <div id="keuzes"></div>
+        <p id="oordeel" aria-live="polite"></p>
+        <button id="opnieuw">Opnieuw</button>
+      </div>
+    </section>
+  </div>
+  <details><summary>Theorie: wat moet je weten?</summary><div id="theorie"></div></details>
+</main>
+
+<script>
+/*SYMBOLEN*/
+const MODEL = (() => {
+/*MODEL*/
+return MODEL;
+})();
+
+const $ = (id) => document.getElementById(id);
+const stil = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let scenario = 0, stap = 0, proberen = false, fouten = 0, speler = null;
+
+const stappen = () => MODEL.scenarios[scenario].stappen;
+/*ICONEN*/
+/*WEERGAVE*/
+/*EIGEN*/
+
+const titelVan = (s) => s.titel || WEERGAVE.titel(s);
+
+// De tekening en het voorwerp ernaast volgen volledig uit het type en de huidige stap.
+function teken() {
+  WEERGAVE.teken($('tekening'), $('extra'), MODEL.scenarios[scenario], stap);
+}
+
+function animeer(duur) {
+  if (!stil) WEERGAVE.animeer($('tekening'), duur * 0.7);
+}
+
+function tekenUitleg() {
+  const nu = stappen()[stap - 1];
+  const { naam, doel } = MODEL.scenarios[scenario];
+  $('scenarioNaam').textContent = naam;
+  $('doel').textContent = doel;
+  $('teller').textContent = `Stap ${stap} van ${stappen().length}`;
+  $('kop').textContent = nu ? titelVan(nu) : 'Klaar om te beginnen';
+  $('uitleg').textContent = nu ? nu.uitleg : proberen ? 'Kies zelf wat er als eerste gebeurt.' : 'Klik op "Volgende stap" of op "Afspelen".';
+}
+
+function knop(tekst, actie) {
+  const el = document.createElement('button');
+  el.textContent = tekst;
+  el.onclick = actie;
+  return el;
+}
+
+function tekenLijst() {
+  $('lijst').replaceChildren(...stappen().map((s, i) => {
+    const regel = document.createElement('li');
+    if (i === stap - 1) regel.setAttribute('aria-current', 'step');
+    regel.append(knop(titelVan(s), () => { pauzeer(); ga(i + 1); }));
+    return regel;
+  }));
+}
+
+// Vaste, herhaalbare volgorde: een vraag ziet er bij elke poging hetzelfde uit.
+const husselen = (lijst, zaad) => lijst.map((w, i) => [w, Math.sin((i + 1) * 97 + zaad * 13)]).sort((a, b) => a[1] - b[1]).map(([w]) => w);
+
+// Waaraan een keuze herkend wordt: meestal de titel, soms de vorm (signaal) of de rekenregel.
+const sleutelVan = (s) => WEERGAVE.sleutel?.(s) ?? titelVan(s);
+
+// Een stap kan eigen foute antwoorden geven; anders komen ze uit de andere stappen.
+function keuzesVoor(i) {
+  const juist = stappen()[i];
+  const eigen = juist.fouten?.map((tekst) => ({ sleutel: tekst }));
+  const andere = MODEL.scenarios.flatMap((s) => s.stappen)
+    .filter((s) => !s.gegeven && sleutelVan(s) !== sleutelVan(juist))
+    .map((s) => ({ sleutel: sleutelVan(s), stap: s }));
+  const uniek = [...new Map(andere.map((k) => [k.sleutel, k])).values()];
+  const fout = eigen || husselen(uniek, i + scenario * 7).slice(0, 3);
+  return husselen([{ sleutel: sleutelVan(juist), stap: juist }, ...fout], i + 1);
+}
+
+function keuzeKnop({ sleutel, stap: keuze }) {
+  const el = knop(sleutel, () => antwoord(sleutel));
+  el.dataset.sleutel = sleutel;
+  if (keuze && WEERGAVE.knopInhoud) {
+    el.innerHTML = WEERGAVE.knopInhoud(keuze);
+    el.setAttribute('aria-label', titelVan(keuze));
+  }
+  return el;
+}
+
+function tekenQuiz() {
+  const volgende = stappen()[stap];
+  const klaar = `Gelukt, met ${fouten} ${fouten === 1 ? 'fout' : 'fouten'}.`;
+  $('vraag').textContent = volgende ? WEERGAVE.vraag?.(volgende) ?? 'Wat gebeurt er nu?' : klaar;
+  $('keuzes').replaceChildren(...(volgende ? keuzesVoor(stap).map(keuzeKnop) : []));
+}
+
+function antwoord(sleutel) {
+  const juist = stappen()[stap];
+  const klopt = sleutel === sleutelVan(juist);
+  $('oordeel').className = klopt ? 'goed' : 'fout';
+  $('oordeel').textContent = klopt ? 'Juist.' : `Niet dit. ${juist.hint || 'Kijk naar de huidige toestand: wat kan hierop volgen?'}`;
+  if (!klopt) return fouten++;
+  ga(stap + 1);
+  slaGegevenOver();
+}
+
+// Wat de gebruiker in het verhaal doet, hoeft de lezer niet te raden: dat gebeurt vanzelf.
+function slaGegevenOver() {
+  while (proberen && stappen()[stap]?.gegeven) ga(stap + 1);
+}
+
+function toon() {
+  teken();
+  tekenUitleg();
+  tekenLijst();
+  if (proberen) tekenQuiz();
+  $('terug').disabled = stap === 0;
+  $('verder').disabled = stap === stappen().length;
+  $('bediening').hidden = proberen;
+  $('quiz').hidden = !proberen;
+  $('bekijk').setAttribute('aria-pressed', !proberen);
+  $('probeer').setAttribute('aria-pressed', proberen);
+  $('eigen').hidden = !MODEL.eigen || scenario !== MODEL.scenarios.length - 1;
+  [...$('scenarios').children].forEach((k, i) => k.setAttribute('aria-pressed', i === scenario));
+}
+
+function ga(naar) {
+  const vooruit = naar > stap;
+  stap = Math.max(0, Math.min(stappen().length, naar));
+  toon();
+  if (vooruit) animeer(Number($('tempo').value));
+}
+
+function pauzeer() {
+  clearInterval(speler);
+  speler = null;
+  $('speel').textContent = 'Afspelen';
+}
+
+function speel() {
+  if (speler) return pauzeer();
+  if (stap === stappen().length) ga(0);
+  $('speel').textContent = 'Pauze';
+  ga(stap + 1);
+  speler = setInterval(() => (stap < stappen().length ? ga(stap + 1) : pauzeer()), Number($('tempo').value));
+}
+
+function herstart(nieuwScenario = scenario, modus = proberen) {
+  pauzeer();
+  [scenario, proberen, stap, fouten] = [nieuwScenario, modus, 0, 0];
+  $('oordeel').textContent = '';
+  toon();
+  slaGegevenOver();
+}
+
+document.title = $('titel').textContent = MODEL.titel;
+$('intro').textContent = MODEL.intro;
+for (const { naam, url } of MODEL.bronnen) $('bronnen').insertAdjacentHTML('beforeend', `<a href="${url}" target="_blank" rel="noopener">${naam}</a> `);
+$('theorie').innerHTML = MODEL.theorie.map((t) => `<h2>${t.kop}</h2><p>${t.tekst}</p>`).join('');
+zetEigenKlaar();
+$('scenarios').append(...MODEL.scenarios.map((s, i) => knop(s.naam, () => herstart(i))));
+$('bekijk').onclick = () => herstart(scenario, false);
+$('probeer').onclick = () => herstart(scenario, true);
+$('terug').onclick = () => { pauzeer(); ga(stap - 1); };
+$('verder').onclick = () => { pauzeer(); ga(stap + 1); };
+$('speel').onclick = speel;
+$('tempo').onchange = () => speler && (pauzeer(), speel());
+$('opnieuw').onclick = () => herstart();
+addEventListener('keydown', (e) => {
+  if (proberen || ['SELECT', 'INPUT'].includes(e.target.tagName)) return;
+  if (e.key === 'ArrowRight') $('verder').click();
+  if (e.key === 'ArrowLeft') $('terug').click();
+});
+herstart();
+</script>

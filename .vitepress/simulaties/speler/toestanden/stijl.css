@@ -1,0 +1,21 @@
+  #tekening { max-height: max(20rem, calc(100vh - 24rem)); }
+  #tekening text { fill: var(--inkt); font-size: 13px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+  #tekening g { --kleur: var(--accent); }
+  #tekening .soort-op { --kleur: #15803d; } #tekening .soort-af { --kleur: #b45309; }
+  #tekening .soort-einde { --kleur: #b91c1c; } #tekening .soort-zij { --kleur: #6d28d9; }
+  #tekening rect { fill: var(--paneel); stroke: var(--kleur); stroke-width: 2; }
+  #tekening .nu rect { fill: var(--kleur); stroke-width: 6; stroke-opacity: .45; }
+  #tekening .nu text { fill: #fff; }
+  #tekening g .icoon { stroke: var(--kleur); }
+  #tekening .nu .icoon { stroke: #fff; }
+  #tekening .pijl { fill: none; stroke: var(--zacht); stroke-width: 1.5; stroke-opacity: .55; marker-end: url(#punt); }
+  #tekening .pijl.stippel { stroke-dasharray: 5 4; }
+  #tekening .pijl.gelopen { stroke: #f59e0b; stroke-width: 3.5; stroke-opacity: 1; marker-end: url(#puntAan); }
+  #tekening .notitie { fill: var(--zacht); font-size: 11px; font-weight: 400; }
+  #tekening .volgnummer circle { fill: #f59e0b; }
+  #tekening .volgnummer text { fill: #1e1b4b; font-size: 11px; font-weight: 800; }
+  #extra { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: center; margin-top: .75rem; }
+  #extra svg { max-width: 100%; height: auto; }
+  .waarde { border: 2px solid var(--rand); border-radius: .65rem; padding: .35rem .8rem; text-align: center; }
+  .waarde b { display: block; font-size: 1.05rem; }
+  .waarde.anders { border-color: #f59e0b; }
