@@ -282,6 +282,10 @@ De service bestaat al na de eerste keer.
 
 </details>
 
+**Probeer zelf.** Op de site volg je dit hieronder stap voor stap, en speel je het daarna zelf na.
+
+<SpelerSimulatie naam="service-lifecycle" />
+
 ## 8. Foreground service en IntentService
 
 Achtergrondservices worden sinds Android 8 snel gestopt. Een **foreground service** toont een blijvende melding en mag doorwerken, omdat de gebruiker het ziet.

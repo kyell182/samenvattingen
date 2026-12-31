@@ -1,0 +1,13 @@
+  #tekening text { fill: currentColor; font-size: 14px; text-anchor: middle; }
+  #tekening .rondje { fill: var(--accent); fill-opacity: .14; }
+  #tekening .naam { font-size: 17px; font-weight: 800; }
+  #tekening .pil { fill: #4f46e5; } #tekening .pil.dicht { fill: #64748b; } #tekening .pil.klaar { fill: #15803d; }
+  #tekening .piltekst { fill: #fff; font-size: 12px; font-weight: 700; }
+  #tekening .lijn { stroke: currentColor; stroke-opacity: .3; stroke-width: 2; }
+  #tekening .nummer { fill: var(--zacht); font-size: 12px; }
+  #tekening .nuband { fill: var(--accent); opacity: .12; }
+  #tekening .pijl { stroke: var(--bericht); stroke-width: 3; fill: none; }
+  #tekening .kop { fill: var(--bericht); }
+  #tekening .kwijt { stroke: var(--fout); }
+  #tekening .detail { fill: var(--zacht); font-size: 12px; }
+  #tekening .vak { fill: var(--paneel); stroke: var(--accent); stroke-width: 2; }

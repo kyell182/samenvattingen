@@ -265,6 +265,10 @@ Drukt de gebruiker in B op terug zonder te bevestigen, dan is `resultCode` `RESU
 > [!NOTE]
 > **Extra:** het oude `startActivityForResult` met `onActivityResult` en een `requestCode` is verouderd. Met een launcher per vraag heb je die codes niet meer nodig.
 
+**Probeer zelf.** Op de site volg je dit hieronder stap voor stap, en speel je het daarna zelf na.
+
+<SpelerSimulatie naam="intent-resultaat" />
+
 ## 5. De back stack
 
 Activities van een **task** liggen op een stapel. **LIFO**: last in, first out.
@@ -341,6 +345,10 @@ Merk op dat `A.onPause` **eerst** klaar moet zijn voor B verschijnt. Daarom mag 
 A bleef deels zichtbaar.
 
 </details>
+
+**Probeer zelf.** Op de site volg je dit hieronder stap voor stap, en speel je het daarna zelf na.
+
+<SpelerSimulatie naam="activity-lifecycle" />
 
 ## 7. Draaien en opruimen: gegevens bewaren
 

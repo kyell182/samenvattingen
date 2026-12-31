@@ -3,8 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vitepress dev .",
-    "build": "vitepress build .",
+    "simulaties": "node .vitepress/simulaties/speler/bouwAlle.mjs",
+    "dev": "npm run simulaties && vitepress dev .",
+    "build": "npm run simulaties && vitepress build .",
     "preview": "vitepress preview .",
     "test": "node --test \".vitepress/**/*.test.mjs\""
   },

@@ -9,10 +9,11 @@ import UsbSnelheid from './usbsnelheid/UsbSnelheid.vue';
 import UsbTekenen from './usbsnelheid/UsbTekenen.vue';
 import EnumeratieSimulatie from './enumeratie/EnumeratieSimulatie.vue';
 import ZoneSimulatie from './zonetest/ZoneSimulatie.vue';
+import SpelerSimulatie from './speler/SpelerSimulatie.vue';
 import './simulaties.css';
 import './onderdelen.css';
 
-const onderdelen = { NrziSimulatie, LoraSimulatie, QuizVraag, KlassenSimulatie, BerichtOntleden, JoinStappen, StappenSpeler, UsbSnelheid, UsbTekenen, EnumeratieSimulatie, ZoneSimulatie };
+const onderdelen = { NrziSimulatie, LoraSimulatie, QuizVraag, KlassenSimulatie, BerichtOntleden, JoinStappen, StappenSpeler, UsbSnelheid, UsbTekenen, EnumeratieSimulatie, ZoneSimulatie, SpelerSimulatie };
 
 export function registreerSimulaties(app) {
   for (const [naam, onderdeel] of Object.entries(onderdelen)) app.component(naam, onderdeel);

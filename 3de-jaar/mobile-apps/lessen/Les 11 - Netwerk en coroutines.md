@@ -364,6 +364,10 @@ flowchart TB
     classDef sleutel fill:#f3e8ff,stroke:#9333ea,color:#111
 ```
 
+**Probeer zelf.** Op de site volg je dit hieronder stap voor stap, en speel je het daarna zelf na.
+
+<SpelerSimulatie naam="coroutine-netwerk" />
+
 ## 8. Rekenvoorbeeld: na elkaar of tegelijk
 
 Drie verzoeken van elk 1 seconde:
