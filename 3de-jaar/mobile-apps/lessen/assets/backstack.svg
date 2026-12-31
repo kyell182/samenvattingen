@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 235" width="690" height="235" font-family="sans-serif" font-size="14">
+<defs><marker id="p-zwart" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="p-blauw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="p-groen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker><marker id="p-rood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="690" height="235" fill="#fff"/>
+<text x="90" y="20" text-anchor="middle" fill="#111" font-size="13">A gestart</text>
+<text x="270" y="20" text-anchor="middle" fill="#111" font-size="13">A start B</text>
+<text x="450" y="20" text-anchor="middle" fill="#111" font-size="13">B start C</text>
+<text x="610" y="20" text-anchor="middle" fill="#111" font-size="13">terugknop</text>
+<rect x="30" y="150" width="120" height="42" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="90.0" y="176.0" text-anchor="middle" fill="#111" font-weight="700">A</text>
+<rect x="210" y="150" width="120" height="42" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="270.0" y="176.0" text-anchor="middle" fill="#111" font-weight="700">A</text>
+<rect x="210" y="100" width="120" height="42" rx="8" fill="#dcfce7" stroke="#111" stroke-width="1.5"/><text x="270.0" y="126.0" text-anchor="middle" fill="#111" font-weight="700">B</text>
+<rect x="390" y="150" width="120" height="42" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="450.0" y="176.0" text-anchor="middle" fill="#111" font-weight="700">A</text>
+<rect x="390" y="100" width="120" height="42" rx="8" fill="#dcfce7" stroke="#111" stroke-width="1.5"/><text x="450.0" y="126.0" text-anchor="middle" fill="#111" font-weight="700">B</text>
+<rect x="390" y="50" width="120" height="42" rx="8" fill="#ffedd5" stroke="#111" stroke-width="1.5"/><text x="450.0" y="76.0" text-anchor="middle" fill="#111" font-weight="700">C</text>
+<rect x="550" y="150" width="120" height="42" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="610.0" y="176.0" text-anchor="middle" fill="#111" font-weight="700">A</text>
+<rect x="550" y="100" width="120" height="42" rx="8" fill="#dcfce7" stroke="#111" stroke-width="1.5"/><text x="610.0" y="126.0" text-anchor="middle" fill="#111" font-weight="700">B</text>
+<path d="M155 170H205" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#p-zwart)"/>
+<path d="M335 170H385" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#p-zwart)"/>
+<path d="M515 170H545" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#p-zwart)"/>
+<text x="340" y="220" text-anchor="middle" fill="#111" font-size="13">bovenaan = zichtbaar; push bij starten, pop bij terug (LIFO)</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 190" width="540" height="190" font-family="sans-serif" font-size="14">
+<defs><marker id="p-zwart" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="p-blauw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="p-groen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker><marker id="p-rood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="540" height="190" fill="#fff"/>
+<text x="10" y="22" text-anchor="start" fill="#111" font-size="13">Thread die blokkeert</text>
+<rect x="10" y="32" width="130" height="40" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="75.0" y="57.0" text-anchor="middle" fill="#111" font-weight="700">taak A</text>
+<rect x="140" y="32" width="260" height="40" rx="8" fill="#fee2e2" stroke="#111" stroke-width="1.5"/><text x="270.0" y="57.0" text-anchor="middle" fill="#111" font-weight="700">wacht op netwerk</text>
+<rect x="400" y="32" width="130" height="40" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="465.0" y="57.0" text-anchor="middle" fill="#111" font-weight="700">taak A</text>
+<text x="10" y="100" text-anchor="start" fill="#111" font-size="13">Coroutines: thread blijft bezig</text>
+<rect x="10" y="112" width="130" height="40" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="75.0" y="137.0" text-anchor="middle" fill="#111" font-weight="700">A</text>
+<rect x="140" y="112" width="130" height="40" rx="8" fill="#dcfce7" stroke="#111" stroke-width="1.5"/><text x="205.0" y="137.0" text-anchor="middle" fill="#111" font-weight="700">B</text>
+<rect x="270" y="112" width="130" height="40" rx="8" fill="#ffedd5" stroke="#111" stroke-width="1.5"/><text x="335.0" y="137.0" text-anchor="middle" fill="#111" font-weight="700">C</text>
+<rect x="400" y="112" width="130" height="40" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="465.0" y="137.0" text-anchor="middle" fill="#111" font-weight="700">A hervat</text>
+<text x="270" y="178" text-anchor="middle" fill="#111" font-size="13">A suspendeert tijdens het wachten; B en C gebruiken dezelfde thread</text>
+</svg>

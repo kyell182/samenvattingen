@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 185" width="650" height="185" font-family="sans-serif" font-size="14">
+<defs><marker id="p-zwart" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="p-blauw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="p-groen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker><marker id="p-rood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="650" height="185" fill="#fff"/>
+<rect x="10" y="60" width="150" height="70" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="85.0" y="91.0" text-anchor="middle" fill="#111" font-weight="700">View</text><text x="85.0" y="109.0" text-anchor="middle" fill="#111" font-size="12">Activity, Compose</text>
+<rect x="250" y="60" width="150" height="70" rx="8" fill="#ffedd5" stroke="#111" stroke-width="1.5"/><text x="325.0" y="91.0" text-anchor="middle" fill="#111" font-weight="700">ViewModel</text><text x="325.0" y="109.0" text-anchor="middle" fill="#111" font-size="12">UI-toestand</text>
+<rect x="490" y="60" width="150" height="70" rx="8" fill="#dcfce7" stroke="#111" stroke-width="1.5"/><text x="565.0" y="91.0" text-anchor="middle" fill="#111" font-weight="700">Model</text><text x="565.0" y="109.0" text-anchor="middle" fill="#111" font-size="12">repository, Room</text>
+<path d="M160 78H250" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#p-blauw)"/>
+<text x="205" y="68" text-anchor="middle" fill="#2563eb" font-size="13">actie</text>
+<path d="M250 112H160" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#p-groen)"/>
+<text x="205" y="132" text-anchor="middle" fill="#16a34a" font-size="13">observeert</text>
+<path d="M400 78H490" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#p-blauw)"/>
+<text x="445" y="68" text-anchor="middle" fill="#2563eb" font-size="13">vraagt</text>
+<path d="M490 112H400" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#p-groen)"/>
+<text x="445" y="132" text-anchor="middle" fill="#16a34a" font-size="13">data</text>
+<text x="325" y="170" text-anchor="middle" fill="#111" font-size="13">de ViewModel kent de View niet; het Model kent geen van beide</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" width="640" height="560" font-family="sans-serif" font-size="14">
+<defs><marker id="p-zwart" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="p-blauw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="p-groen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker><marker id="p-rood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="640" height="560" fill="#fff"/>
+<rect x="200" y="10" width="200" height="56" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="300.0" y="34.0" text-anchor="middle" fill="#111" font-weight="700">onCreate</text><text x="300.0" y="52.0" text-anchor="middle" fill="#111" font-size="12">layout laden</text>
+<path d="M300 66V90" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#p-zwart)"/>
+<rect x="200" y="90" width="200" height="56" rx="8" fill="#dcfce7" stroke="#111" stroke-width="1.5"/><text x="300.0" y="114.0" text-anchor="middle" fill="#111" font-weight="700">onStart</text><text x="300.0" y="132.0" text-anchor="middle" fill="#111" font-size="12">zichtbaar</text>
+<path d="M300 146V170" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#p-zwart)"/>
+<rect x="200" y="170" width="200" height="56" rx="8" fill="#dcfce7" stroke="#111" stroke-width="1.5"/><text x="300.0" y="194.0" text-anchor="middle" fill="#111" font-weight="700">onResume</text><text x="300.0" y="212.0" text-anchor="middle" fill="#111" font-size="12">klaar voor invoer</text>
+<path d="M300 226V250" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#p-zwart)"/>
+<rect x="200" y="250" width="200" height="56" rx="8" fill="#ffedd5" stroke="#111" stroke-width="1.5"/><text x="300.0" y="274.0" text-anchor="middle" fill="#111" font-weight="700">Running</text><text x="300.0" y="292.0" text-anchor="middle" fill="#111" font-size="12">bovenaan de stapel</text>
+<path d="M300 306V330" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#p-zwart)"/>
+<rect x="200" y="330" width="200" height="56" rx="8" fill="#f1f5f9" stroke="#111" stroke-width="1.5"/><text x="300.0" y="354.0" text-anchor="middle" fill="#111" font-weight="700">onPause</text><text x="300.0" y="372.0" text-anchor="middle" fill="#111" font-size="12">andere komt voor</text>
+<path d="M300 386V410" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#p-zwart)"/>
+<rect x="200" y="410" width="200" height="56" rx="8" fill="#f1f5f9" stroke="#111" stroke-width="1.5"/><text x="300.0" y="434.0" text-anchor="middle" fill="#111" font-weight="700">onStop</text><text x="300.0" y="452.0" text-anchor="middle" fill="#111" font-size="12">onzichtbaar</text>
+<path d="M300 466V490" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#p-zwart)"/>
+<rect x="200" y="490" width="200" height="56" rx="8" fill="#fee2e2" stroke="#111" stroke-width="1.5"/><text x="300.0" y="514.0" text-anchor="middle" fill="#111" font-weight="700">onDestroy</text><text x="300.0" y="532.0" text-anchor="middle" fill="#111" font-size="12">weg</text>
+<path d="M200 358H120V198H200" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#p-groen)"/>
+<text x="112" y="322" text-anchor="end" fill="#16a34a" font-size="13">terug vooraan</text>
+<path d="M400 438H470V118H400" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#p-blauw)"/>
+<rect x="478" y="250" width="140" height="50" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="548.0" y="271.0" text-anchor="middle" fill="#111" font-weight="700">onRestart</text><text x="548.0" y="289.0" text-anchor="middle" fill="#111" font-size="12">terug zichtbaar</text>
+<path d="M200 438H40V38H200" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#p-rood)"/>
+<text x="46" y="200" text-anchor="start" fill="#dc2626" font-size="13">proces gestopt:</text>
+<text x="46" y="218" text-anchor="start" fill="#dc2626" font-size="13">opnieuw onCreate</text>
+</svg>

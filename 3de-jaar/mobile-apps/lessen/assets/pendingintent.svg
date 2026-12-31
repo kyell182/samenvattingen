@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 135" width="650" height="135" font-family="sans-serif" font-size="14">
+<defs><marker id="p-zwart" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="p-blauw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="p-groen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker><marker id="p-rood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="650" height="135" fill="#fff"/>
+<rect x="10" y="30" width="150" height="60" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="85.0" y="56.0" text-anchor="middle" fill="#111" font-weight="700">Jouw app</text><text x="85.0" y="74.0" text-anchor="middle" fill="#111" font-size="12">maakt PendingIntent</text>
+<rect x="250" y="30" width="160" height="60" rx="8" fill="#f1f5f9" stroke="#111" stroke-width="1.5"/><text x="330.0" y="56.0" text-anchor="middle" fill="#111" font-weight="700">Systeem</text><text x="330.0" y="74.0" text-anchor="middle" fill="#111" font-size="12">toont notificatie</text>
+<rect x="500" y="30" width="140" height="60" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="570.0" y="56.0" text-anchor="middle" fill="#111" font-weight="700">Activity</text><text x="570.0" y="74.0" text-anchor="middle" fill="#111" font-size="12">van jouw app</text>
+<path d="M160 60H250" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#p-blauw)"/>
+<path d="M410 60H500" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#p-groen)"/>
+<text x="205" y="50" text-anchor="middle" fill="#2563eb" font-size="13">nu</text>
+<text x="455" y="50" text-anchor="middle" fill="#16a34a" font-size="13">later, bij tik</text>
+<text x="325" y="120" text-anchor="middle" fill="#111" font-size="13">het systeem voert ze uit met de rechten van jouw app</text>
+</svg>

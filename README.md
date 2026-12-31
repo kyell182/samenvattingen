@@ -38,6 +38,7 @@ Studiemateriaal uit mijn opleiding ICT, richting netwerken, aan VIVES: samenvatt
 | [AI operations](3de-jaar/ai-operations/AI-Operations-samenvatting.md)                     | Werken met AI-agents: harness, context, skills, deployen en testen |
 | [IoT Systems](3de-jaar/iot-systems/)                            | USB, Bluetooth, LoRaWAN, sockets en HTTP |
 | [Enterprise Networking](3de-jaar/enterprise-networking/)        | Netwerkontwerp, zones, VPN, reverse proxies en identiteit |
+| [Mobile apps](3de-jaar/mobile-apps/)                            | Android met Kotlin: activities, UI, data, netwerk en Jetpack |
 
 ## Structuur
 
