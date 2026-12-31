@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 315" width="650" height="315" font-family="sans-serif" font-size="14">
+<defs><marker id="p-zwart" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="p-blauw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="p-groen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker><marker id="p-rood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="650" height="315" fill="#fff"/>
+<rect x="10" y="20" width="170" height="60" rx="8" fill="#ffedd5" stroke="#111" stroke-width="1.5"/><text x="95.0" y="46.0" text-anchor="middle" fill="#111" font-weight="700">Worker thread</text><text x="95.0" y="64.0" text-anchor="middle" fill="#111" font-size="12">zwaar werk</text>
+<rect x="10" y="180" width="170" height="60" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="95.0" y="206.0" text-anchor="middle" fill="#111" font-weight="700">Handler</text><text x="95.0" y="224.0" text-anchor="middle" fill="#111" font-size="12">handleMessage()</text>
+<rect x="250" y="100" width="170" height="60" rx="8" fill="#f1f5f9" stroke="#111" stroke-width="1.5"/><text x="335.0" y="126.0" text-anchor="middle" fill="#111" font-weight="700">MessageQueue</text><text x="335.0" y="144.0" text-anchor="middle" fill="#111" font-size="12">wachtrij</text>
+<rect x="470" y="100" width="160" height="60" rx="8" fill="#dcfce7" stroke="#111" stroke-width="1.5"/><text x="550.0" y="126.0" text-anchor="middle" fill="#111" font-weight="700">Looper</text><text x="550.0" y="144.0" text-anchor="middle" fill="#111" font-size="12">haalt in een lus</text>
+<path d="M180 50H335V100" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#p-blauw)"/>
+<text x="260" y="40" text-anchor="middle" fill="#2563eb" font-size="13">1. sendMessage(msg)</text>
+<path d="M420 130H470" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#p-zwart)"/>
+<text x="445" y="90" text-anchor="middle" fill="#111" font-size="13">2.</text>
+<path d="M550 160V210H180" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#p-groen)"/>
+<text x="365" y="200" text-anchor="middle" fill="#16a34a" font-size="13">3. levert af op de main thread</text>
+<path d="M95 240V270H330" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#p-zwart)"/>
+<rect x="330" y="250" width="150" height="40" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="405.0" y="275.0" text-anchor="middle" fill="#111" font-weight="700">UI aanpassen</text>
+<text x="95" y="300" text-anchor="middle" fill="#2563eb" font-size="13">blauw = main thread</text>
+</svg>

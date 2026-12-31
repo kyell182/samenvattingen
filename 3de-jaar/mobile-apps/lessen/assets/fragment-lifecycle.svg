@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 505" width="700" height="505" font-family="sans-serif" font-size="14">
+<defs><marker id="p-zwart" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="p-blauw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="p-groen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker><marker id="p-rood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="700" height="505" fill="#fff"/>
+<text x="120" y="22" text-anchor="middle" fill="#111" font-size="13">Activity</text>
+<text x="440" y="22" text-anchor="middle" fill="#111" font-size="13">Fragment (oranje = extra)</text>
+<rect x="350" y="34" width="180" height="32" rx="8" fill="#ffedd5" stroke="#111" stroke-width="1.5"/><text x="440.0" y="55.0" text-anchor="middle" fill="#111" font-weight="700">onAttach</text>
+<path d="M440 66V76" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#p-zwart)"/>
+<rect x="350" y="76" width="180" height="32" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="440.0" y="97.0" text-anchor="middle" fill="#111" font-weight="700">onCreate</text>
+<path d="M440 108V118" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#p-zwart)"/>
+<rect x="350" y="118" width="180" height="32" rx="8" fill="#ffedd5" stroke="#111" stroke-width="1.5"/><text x="440.0" y="139.0" text-anchor="middle" fill="#111" font-weight="700">onCreateView</text>
+<path d="M440 150V160" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#p-zwart)"/>
+<rect x="350" y="160" width="180" height="32" rx="8" fill="#ffedd5" stroke="#111" stroke-width="1.5"/><text x="440.0" y="181.0" text-anchor="middle" fill="#111" font-weight="700">onViewCreated</text>
+<path d="M440 192V202" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#p-zwart)"/>
+<rect x="350" y="202" width="180" height="32" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="440.0" y="223.0" text-anchor="middle" fill="#111" font-weight="700">onStart</text>
+<path d="M440 234V244" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#p-zwart)"/>
+<rect x="350" y="244" width="180" height="32" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="440.0" y="265.0" text-anchor="middle" fill="#111" font-weight="700">onResume</text>
+<path d="M440 276V286" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#p-zwart)"/>
+<rect x="350" y="286" width="180" height="32" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="440.0" y="307.0" text-anchor="middle" fill="#111" font-weight="700">onPause</text>
+<path d="M440 318V328" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#p-zwart)"/>
+<rect x="350" y="328" width="180" height="32" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="440.0" y="349.0" text-anchor="middle" fill="#111" font-weight="700">onStop</text>
+<path d="M440 360V370" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#p-zwart)"/>
+<rect x="350" y="370" width="180" height="32" rx="8" fill="#ffedd5" stroke="#111" stroke-width="1.5"/><text x="440.0" y="391.0" text-anchor="middle" fill="#111" font-weight="700">onDestroyView</text>
+<path d="M440 402V412" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#p-zwart)"/>
+<rect x="350" y="412" width="180" height="32" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="440.0" y="433.0" text-anchor="middle" fill="#111" font-weight="700">onDestroy</text>
+<path d="M440 444V454" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#p-zwart)"/>
+<rect x="350" y="454" width="180" height="32" rx="8" fill="#ffedd5" stroke="#111" stroke-width="1.5"/><text x="440.0" y="475.0" text-anchor="middle" fill="#111" font-weight="700">onDetach</text>
+<rect x="30" y="76" width="180" height="32" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="120.0" y="97.0" text-anchor="middle" fill="#111" font-weight="700">onCreate</text>
+<path d="M210 92H350" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#p-groen)"/>
+<rect x="30" y="202" width="180" height="32" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="120.0" y="223.0" text-anchor="middle" fill="#111" font-weight="700">onStart</text>
+<path d="M210 218H350" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#p-groen)"/>
+<rect x="30" y="244" width="180" height="32" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="120.0" y="265.0" text-anchor="middle" fill="#111" font-weight="700">onResume</text>
+<path d="M210 260H350" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#p-groen)"/>
+<rect x="30" y="286" width="180" height="32" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="120.0" y="307.0" text-anchor="middle" fill="#111" font-weight="700">onPause</text>
+<path d="M210 302H350" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#p-groen)"/>
+<rect x="30" y="328" width="180" height="32" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="120.0" y="349.0" text-anchor="middle" fill="#111" font-weight="700">onStop</text>
+<path d="M210 344H350" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#p-groen)"/>
+<rect x="30" y="412" width="180" height="32" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="120.0" y="433.0" text-anchor="middle" fill="#111" font-weight="700">onDestroy</text>
+<path d="M210 428H350" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#p-groen)"/>
+<path d="M530 386H590V134H530" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#p-rood)"/>
+<text x="598" y="250" text-anchor="start" fill="#dc2626" font-size="13">back stack:</text>
+<text x="598" y="268" text-anchor="start" fill="#dc2626" font-size="13">view opnieuw</text>
+</svg>

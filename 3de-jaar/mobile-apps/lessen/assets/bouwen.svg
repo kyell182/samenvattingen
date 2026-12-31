@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 215" width="640" height="215" font-family="sans-serif" font-size="14">
+<defs><marker id="p-zwart" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="p-blauw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="p-groen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker><marker id="p-rood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="640" height="215" fill="#fff"/>
+<rect x="10" y="30" width="130" height="60" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="75.0" y="56.0" text-anchor="middle" fill="#111" font-weight="700">.kt en .java</text><text x="75.0" y="74.0" text-anchor="middle" fill="#111" font-size="12">broncode</text>
+<rect x="180" y="30" width="130" height="60" rx="8" fill="#f1f5f9" stroke="#111" stroke-width="1.5"/><text x="245.0" y="56.0" text-anchor="middle" fill="#111" font-weight="700">.class</text><text x="245.0" y="74.0" text-anchor="middle" fill="#111" font-size="12">Java-bytecode</text>
+<rect x="350" y="30" width="130" height="60" rx="8" fill="#ffedd5" stroke="#111" stroke-width="1.5"/><text x="415.0" y="56.0" text-anchor="middle" fill="#111" font-weight="700">classes.dex</text><text x="415.0" y="74.0" text-anchor="middle" fill="#111" font-size="12">DEX-bytecode</text>
+<rect x="520" y="30" width="110" height="60" rx="8" fill="#dcfce7" stroke="#111" stroke-width="1.5"/><text x="575.0" y="56.0" text-anchor="middle" fill="#111" font-weight="700">APK</text><text x="575.0" y="74.0" text-anchor="middle" fill="#111" font-size="12">+ res, manifest</text>
+<path d="M140 60H180" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#p-zwart)"/>
+<path d="M310 60H350" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#p-zwart)"/>
+<path d="M480 60H520" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#p-zwart)"/>
+<rect x="420" y="140" width="210" height="60" rx="8" fill="#dcfce7" stroke="#111" stroke-width="1.5"/><text x="525.0" y="166.0" text-anchor="middle" fill="#111" font-weight="700">ART op het toestel</text><text x="525.0" y="184.0" text-anchor="middle" fill="#111" font-size="12">maakt machinecode</text>
+<path d="M575 90V140" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#p-groen)"/>
+<text x="160" y="120" text-anchor="middle" fill="#111" font-size="13">compiler</text>
+<text x="330" y="120" text-anchor="middle" fill="#111" font-size="13">dexer</text>
+<text x="500" y="120" text-anchor="middle" fill="#111" font-size="13">inpakken</text>
+</svg>

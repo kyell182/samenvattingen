@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 155" width="650" height="155" font-family="sans-serif" font-size="14">
+<defs><marker id="p-zwart" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="p-blauw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="p-groen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker><marker id="p-rood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="650" height="155" fill="#fff"/>
+<rect x="10" y="40" width="150" height="70" rx="8" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="85.0" y="71.0" text-anchor="middle" fill="#111" font-weight="700">App B</text><text x="85.0" y="89.0" text-anchor="middle" fill="#111" font-size="12">ContentResolver</text>
+<rect x="300" y="40" width="170" height="70" rx="8" fill="#dcfce7" stroke="#111" stroke-width="1.5"/><text x="385.0" y="71.0" text-anchor="middle" fill="#111" font-weight="700">App A</text><text x="385.0" y="89.0" text-anchor="middle" fill="#111" font-size="12">ContentProvider</text>
+<rect x="540" y="40" width="100" height="70" rx="8" fill="#f1f5f9" stroke="#111" stroke-width="1.5"/><text x="590.0" y="71.0" text-anchor="middle" fill="#111" font-weight="700">Data</text><text x="590.0" y="89.0" text-anchor="middle" fill="#111" font-size="12">SQLite</text>
+<path d="M160 60H300" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#p-blauw)"/>
+<text x="230" y="50" text-anchor="middle" fill="#2563eb" font-size="13">content://</text>
+<path d="M300 90H160" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#p-groen)"/>
+<text x="230" y="110" text-anchor="middle" fill="#16a34a" font-size="13">Cursor</text>
+<path d="M470 75H540" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#p-zwart)"/>
+<text x="325" y="140" text-anchor="middle" fill="#dc2626" font-size="13">App B raakt de database van app A nooit rechtstreeks aan</text>
+</svg>
