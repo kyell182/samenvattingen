@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { withMermaid } from 'vitepress-plugin-mermaid';
+import { withPwa } from '@vite-pwa/vitepress';
+import { pwaKoppen, pwaOpties } from './pwa.mjs';
 import { basisPad, repoUrl, jaren, uitgeslotenPaginas } from './instellingen.mjs';
 import { maakZijbalk } from './navigatie/zijbalk.mjs';
 import { studieMarkdown } from './markdown/plugin.mjs';
@@ -9,11 +11,13 @@ import { zoekOpties } from './zoeken.mjs';
 // Op Windows kan de stationsletter klein binnenkomen; dan vindt VitePress bij het bouwen zijn pagina's niet.
 const wortel = fs.realpathSync.native(fileURLToPath(new URL('..', import.meta.url)));
 
-export default withMermaid({
+export default withPwa(withMermaid({
   lang: 'nl-BE',
   title: 'Samenvattingen',
   description: 'Samenvattingen ICT en netwerken',
   base: basisPad,
+  head: pwaKoppen,
+  pwa: pwaOpties,
   srcDir: wortel,
   cleanUrls: true,
   lastUpdated: true,
@@ -46,7 +50,7 @@ export default withMermaid({
     returnToTopLabel: 'Naar boven',
     darkModeSwitchLabel: 'Weergave',
   },
-});
+}));
 
 function paginaPad(pad) {
   if (pad === 'site/start.md') return 'index.md';

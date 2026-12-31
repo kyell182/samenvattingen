@@ -9,8 +9,10 @@
     "test": "node --test \".vitepress/**/*.test.mjs\""
   },
   "devDependencies": {
+    "@vite-pwa/vitepress": "^1.1.0",
     "markdown-it-mathjax3": "^4.3.2",
     "mermaid": "^11.17.2",
+    "vite-plugin-pwa": "^1.3.0",
     "vitepress": "^1.6.4",
     "vitepress-plugin-mermaid": "^2.0.17"
   }
