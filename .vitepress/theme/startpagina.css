@@ -13,7 +13,7 @@
   border: 1px solid var(--vp-c-divider);
   border-radius: 16px;
 }
-.cijfers dd { margin: 0; font-size: 2rem; font-weight: 800; line-height: 1.2; color: var(--vp-c-brand-1); }
+.cijfers dd { margin: 0; font-variant-numeric: tabular-nums; font-size: 2rem; font-weight: 800; line-height: 1.2; color: var(--vp-c-brand-1); }
 .cijfers dt { font-size: 0.85rem; color: var(--vp-c-text-2); }
 
 .vak-filter { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 32px; }
@@ -29,7 +29,8 @@
 .chips button:hover { border-color: var(--vp-c-brand-2); }
 .chips button.actief { background: var(--vp-c-brand-3); border-color: transparent; color: #fff; }
 .vak-filter input {
-  min-width: 240px;
+  flex: 0 1 260px;
+  min-width: 0;
   padding: 8px 16px;
   border: 1px solid var(--vp-c-divider);
   border-radius: 999px;
@@ -37,3 +38,10 @@
 }
 .vak-filter input:focus { border-color: var(--vp-c-brand-2); }
 .geen-vakken { margin-top: 32px; color: var(--vp-c-text-2); }
+.vak-filter input::placeholder { color: var(--vp-c-text-2); }
+
+@media (max-width: 639px) {
+  .vak-filter input { flex-basis: 100%; }
+  .chips { flex-wrap: nowrap; }
+  .chips button { min-height: 40px; padding: 6px 14px; white-space: nowrap; }
+}

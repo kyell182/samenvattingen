@@ -1,5 +1,6 @@
 .quiz-voortgang {
-  margin: 0 0 24px;
+  margin: 16px 0 24px;
+  font-variant-numeric: tabular-nums;
   padding: 10px 14px;
   border-radius: 10px;
   font-size: 0.85rem;
@@ -14,8 +15,8 @@
   font-weight: 600;
 }
 .quiz-knoppen button:hover, .oefen-toon:hover { border-color: var(--vp-c-brand-2); }
-details[data-quiz='gekend'] { border-left: 4px solid #10b981 !important; }
-details[data-quiz='niet-gekend'] { border-left: 4px solid #f59e0b !important; }
+details[data-quiz='gekend'] { border-color: #10b981 !important; background: rgba(16, 185, 129, 0.1) !important; }
+details[data-quiz='niet-gekend'] { border-color: #f59e0b !important; background: rgba(245, 158, 11, 0.1) !important; }
 details[data-quiz='gekend'] button.gekend { background: #10b981; color: #fff; }
 details[data-quiz='niet-gekend'] button.niet-gekend { background: #f59e0b; color: #111; }
 .oefen-filters { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin: 24px 0; }
@@ -34,7 +35,7 @@ details[data-quiz='niet-gekend'] button.niet-gekend { background: #f59e0b; color
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
 }
 .oefen-meta { color: var(--vp-c-text-2); font-size: 0.8rem; }
-.oefen-vraag { font-size: 1.25rem; font-weight: 600; }
+.oefen-vraag { margin-bottom: 20px; font-size: 1.25rem; font-weight: 600; text-wrap: pretty; }
 .ronde-balk { display: block; width: 100%; height: 6px; margin-bottom: 16px; appearance: none; }
 .ronde-balk::-webkit-progress-bar { border-radius: 6px; background: var(--vp-c-divider); }
 .ronde-balk::-webkit-progress-value { border-radius: 6px; background: linear-gradient(90deg, #4f46e5, #06b6d4); transition: width 0.3s; }

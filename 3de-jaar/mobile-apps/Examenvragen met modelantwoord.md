@@ -11,6 +11,8 @@ Hoofdstuk 12 en 14 hebben geen theorievragen.
 <details>
 <summary>Leg uit wat het verschil is tussen een native app en een hybride app.</summary>
 
+![Native tegenover hybride](./lessen/assets/native-hybride.svg)
+
 - **Native app:** geschreven in de taal van het platform (Kotlin of Java voor Android, Swift of Objective-C voor iOS). Voor elk platform bouw je een aparte app. Voordeel: betere prestaties bij tekenen en animaties, en rechtstreekse toegang tot het besturingssysteem. Nadeel: twee keer het werk, dus duur.
 - **Hybride app:** een webapplicatie (HTML, CSS, JavaScript) die in een **webview** draait, met een native schil errond. Via plugins bereikt ze toestelfuncties zoals camera en gps. Voordeel: een codebase voor Android en iOS. Nadeel: meestal trager en minder "eigen" aan het platform. Voorbeelden: Ionic met Capacitor, Cordova/PhoneGap.
 
@@ -29,6 +31,8 @@ Voorbeeld: `AppCompatActivity` uit AndroidX zorgt dat je activity er op oude en 
 
 <details>
 <summary>Waarvoor dienen de minimum SDK, target SDK en compile SDK versies?</summary>
+
+![De drie SDK-versies op een tijdlijn](./lessen/assets/sdk-versies.svg)
 
 | Instelling | Betekenis |
 | :-- | :-- |
@@ -58,6 +62,14 @@ Voorbeeld: `minSdk = 28`, `targetSdk = 35`, `compileSdk = 35`. De app installeer
 <details>
 <summary>Variatie: uit welke vier lagen bestaat de Android-architectuur?</summary>
 
+```mermaid
+flowchart TB
+    A[Applications]:::app --> B[Application framework]:::ok --> C[System libraries en ART]:::let --> D[Linux kernel]:::let
+    classDef app fill:#dbeafe,stroke:#2563eb,color:#111
+    classDef ok fill:#dcfce7,stroke:#16a34a,color:#111
+    classDef let fill:#ffedd5,stroke:#ea580c,color:#111
+```
+
 Van onder naar boven: **Linux kernel** (drivers, geheugen, processen), **system libraries** en de Android runtime (ART), **application framework** (de API's waarmee je apps bouwt) en **applications** (de apps zelf).
 
 </details>
@@ -80,6 +92,8 @@ Teksten staan dan op een plaats, los van de code. Je kan de app vertalen door pe
 
 <details>
 <summary>Wat gebeurt er met Java en Kotlin na het bouwen van een app? Bevat de gebouwde APK machinetaalinstructies?</summary>
+
+![Van broncode naar APK](./lessen/assets/bouwen.svg)
 
 1. De Kotlin- en Java-compiler zetten de broncode om naar **Java-bytecode** (`.class`).
 2. Die wordt omgezet naar **DEX-bytecode** (`classes.dex`).
@@ -227,6 +241,8 @@ val lang = listOf("kiwi", "banaan").filter { it.length > 4 }.map { it.uppercase(
 <details>
 <summary>Wat is een intent? Bespreek ook kort de twee types.</summary>
 
+![Expliciete en impliciete intent](./lessen/assets/intents.svg)
+
 Een **Intent** is een boodschap waarmee je aan het systeem vraagt iets te doen. Ze dient om te communiceren tussen componenten (activities, services, broadcast receivers) en kan gegevens meenemen.
 
 - **Expliciet:** je noemt de component die moet starten. Vooral binnen je eigen app.
@@ -239,6 +255,8 @@ Een **Intent** is een boodschap waarmee je aan het systeem vraagt iets te doen. 
 <details>
 <summary>Wat is de Backstack?</summary>
 
+![Back stack](./lessen/assets/backstack.svg)
+
 De **stapel van activities** van een taak (task), volgens het principe **LIFO** (last in, first out). Een nieuwe activity komt bovenop (push) en is zichtbaar. Bij de terugknop of `finish()` gaat de bovenste eraf (pop) en wordt de activity eronder weer zichtbaar.
 
 Voorbeeld: A start B, B start C. Stapel van onder naar boven: A, B, C. Een keer terug: A, B.
@@ -247,6 +265,8 @@ Voorbeeld: A start B, B start C. Stapel van onder naar boven: A, B, C. Een keer 
 
 <details>
 <summary>Geef en bespreek de lifecycle van een Activity.</summary>
+
+![Lifecycle van een activity](./lessen/assets/activity-lifecycle.svg)
 
 | Callback | Wanneer | Typisch gebruik |
 | :-- | :-- | :-- |
@@ -329,6 +349,8 @@ View binding genereert per layout een klasse met een eigenschap per view met een
 <details>
 <summary>Leg de functionaliteit van FrameLayout, LinearLayout, RelativeLayout en ConstraintLayout uit.</summary>
 
+![De vier layouts](./lessen/assets/layouts.svg)
+
 | Layout | Werking | Wanneer |
 | :-- | :-- | :-- |
 | `FrameLayout` | alle kinderen liggen **op elkaar**, standaard linksboven; het laatste ligt bovenaan | een enkele view, overlappen, plaats voor een fragment |
@@ -340,6 +362,8 @@ View binding genereert per layout een klasse met een eigenschap per view met een
 
 <details>
 <summary>Waarvoor dient de adapter bij een ListView en RecyclerView?</summary>
+
+![Adapter tussen data en RecyclerView](./lessen/assets/adapter.svg)
 
 De adapter is de **brug tussen de gegevens en de weergave**. De lijstview weet niets van je data; de adapter vertelt hoeveel items er zijn, maakt de view voor een item (uit een layoutbestand) en vult die met de gegevens van een bepaalde positie.
 
@@ -415,6 +439,8 @@ Statisch: rechtstreeks in de layout met `<fragment>` of `FragmentContainerView`.
 
 <details>
 <summary>Welke verschillen zijn er in de lifecycle van een fragment t.o.v. een Activity?</summary>
+
+![Lifecycle van een fragment naast een activity](./lessen/assets/fragment-lifecycle.svg)
 
 Een fragment heeft dezelfde callbacks als een activity, **plus extra** omdat het aan een activity hangt en zijn view apart aangemaakt wordt:
 
@@ -495,6 +521,8 @@ Met **qualifiers** in de mapnaam: `layout/` voor standaard, `layout-sw600dp/` vo
 <details>
 <summary>Bespreek het Broadcast-systeem van Android.</summary>
 
+![Normale en geordende broadcast](./lessen/assets/broadcast.svg)
+
 Een publish/subscribe-mechanisme: het systeem of een app **stuurt een broadcast** (een Intent met een actie), apps die daarin geinteresseerd zijn **ontvangen** ze met een `BroadcastReceiver` (methode `onReceive`). Voorbeelden: toestel opgestart, batterijniveau, tijd gewijzigd, sms, netwerk veranderd.
 
 **Twee soorten broadcasts**
@@ -554,6 +582,8 @@ Vroeger werden bij bv. het opstarten alle apps met zo'n receiver gestart, ook ov
 <details>
 <summary>Geef de drie methoden waarmee een app data persistent kan bewaren.</summary>
 
+![Drie manieren om data te bewaren](./lessen/assets/persistentie.svg)
+
 **Persistentie:** data uit het werkgeheugen (vluchtig) naar opslag schrijven, zodat ze na het afsluiten van app of toestel blijft bestaan.
 
 1. **Bestanden:** `openFileOutput` en `openFileInput`; ruwe tekst of bytes in de privemap van de app. Voor grotere of vrije inhoud (notities, afbeeldingen).
@@ -590,6 +620,8 @@ Highscorelijst: database (sorteren en filteren). Instelling: SharedPreferences. 
 <details>
 <summary>Hoe kunnen verschillende apps data met elkaar delen?</summary>
 
+![Data delen via een ContentProvider](./lessen/assets/contentprovider.svg)
+
 De standaardmanier is een **ContentProvider**. Elke app draait afgeschermd (sandbox) en kan niet zomaar in de bestanden of database van een andere app. De app die data deelt, biedt ze aan via een ContentProvider; de andere app vraagt ze op via een **ContentResolver** met een **content URI**:
 
 `content://com.example.app.provider/boek/1` (schema, authority, pad, eventueel id)
@@ -607,6 +639,19 @@ Een van de vier basiscomponenten van Android. Hij biedt **gecontroleerde toegang
 
 <details>
 <summary>Bespreek het verschil tussen permissies bij installatie en runtime permissies.</summary>
+
+```mermaid
+flowchart TB
+    M[Permissie in het manifest]:::app --> S{Soort?}
+    S -->|normal| I[Automatisch bij installatie]:::ok
+    S -->|dangerous| R[App vraagt tijdens gebruik]:::let
+    R --> G{Toegestaan?}
+    G -->|ja| O[Functie gebruiken]:::ok
+    G -->|nee| N[Verder zonder]:::let
+    classDef app fill:#dbeafe,stroke:#2563eb,color:#111
+    classDef ok fill:#dcfce7,stroke:#16a34a,color:#111
+    classDef let fill:#ffedd5,stroke:#ea580c,color:#111
+```
 
 | | Bij installatie (normal) | Runtime (dangerous) |
 | :-- | :-- | :-- |
@@ -657,6 +702,8 @@ De **provider** zit in de app die de data **aanbiedt**. De **resolver** (`conten
 
 <details>
 <summary>Wat is een pending intent?</summary>
+
+![PendingIntent](./lessen/assets/pendingintent.svg)
 
 Een **Intent die nog niet uitgevoerd wordt, maar later**, wanneer een bepaalde gebeurtenis plaatsvindt. Je geeft ze aan een andere partij (bv. het notificatiesysteem), die ze later **namens jouw app en met jouw rechten** uitvoert. Een gewone Intent werkt meteen.
 
@@ -723,6 +770,8 @@ Belangrijk: een service **start zelf geen nieuwe thread**; haar code draait op d
 <details>
 <summary>Hoe verloopt de communicatie tussen de worker thread en de main thread? Wat wordt er precies gedaan?</summary>
 
+![Handler, MessageQueue en Looper](./lessen/assets/handler.svg)
+
 Alleen de **main (UI) thread** mag de UI aanpassen. Lang werk op de main thread bevriest de app (**ANR**, Application Not Responding). Dus doet een **worker thread** het werk en geeft het resultaat terug via het asynchrone berichtenmechanisme met vier onderdelen:
 
 - **Message:** het pakketje (`what`, `arg1`, `arg2`, `obj`);
@@ -754,6 +803,15 @@ Kortere vormen op hetzelfde principe: `runOnUiThread { }`, `handler.post { }`, `
 <details>
 <summary>Variatie: bespreek de lifecycle van een Service.</summary>
 
+```mermaid
+flowchart LR
+    C[onCreate]:::app --> S[onStartCommand]:::ok --> D[onDestroy]:::let
+    C --> B[onBind]:::ok --> U[onUnbind]:::ok --> D
+    classDef app fill:#dbeafe,stroke:#2563eb,color:#111
+    classDef ok fill:#dcfce7,stroke:#16a34a,color:#111
+    classDef let fill:#ffedd5,stroke:#ea580c,color:#111
+```
+
 Gestart: `onCreate` (enkel de eerste keer), `onStartCommand` (bij **elke** `startService`), `onDestroy`. Gebonden: `onCreate`, `onBind` (geeft een `IBinder` terug), `onUnbind`, `onDestroy`. Er is altijd maar een instantie.
 
 </details>
@@ -769,6 +827,8 @@ De UI-toolkit is niet thread-safe: gelijktijdige wijzigingen geven onvoorspelbaa
 
 <details>
 <summary>Wat is het verschil tussen een coroutine en een thread?</summary>
+
+![Thread tegenover coroutine](./lessen/assets/coroutine.svg)
 
 | | Thread | Coroutine |
 | :-- | :-- | :-- |
@@ -817,6 +877,8 @@ lifecycleScope.launch {
 <details>
 <summary>Waarvoor staat MVVM? Bespreek de componenten.</summary>
 
+![MVVM](./lessen/assets/mvvm.svg)
+
 **Model - View - ViewModel**, een architectuur die verantwoordelijkheden scheidt:
 
 - **Model:** de gegevens en bedrijfslogica (repository, database, netwerk).
@@ -856,6 +918,16 @@ viewModel.teller.observe(this) { textView.text = it.toString() }
 
 <details>
 <summary>Wat is Room?</summary>
+
+```mermaid
+flowchart LR
+    A[App of ViewModel]:::app --> D[DAO<br/>bewerkingen]:::let --> DB[(SQLite)]:::ok
+    E[Entity<br/>tabel]:::ok --- DB
+    R[RoomDatabase]:::let -->|levert| D
+    classDef app fill:#dbeafe,stroke:#2563eb,color:#111
+    classDef ok fill:#dcfce7,stroke:#16a34a,color:#111
+    classDef let fill:#ffedd5,stroke:#ea580c,color:#111
+```
 
 De officiele **ORM-bibliotheek** (Object Relational Mapping) van Jetpack bovenop SQLite: je werkt met Kotlin-objecten in plaats van met ruwe SQL en cursors. Drie onderdelen:
 

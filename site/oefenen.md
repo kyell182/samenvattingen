@@ -1,6 +1,7 @@
 ---
 title: Oefenen
 aside: false
+lastUpdated: false
 ---
 
 # Oefenen

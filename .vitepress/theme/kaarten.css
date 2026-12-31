@@ -32,12 +32,20 @@
   background: linear-gradient(135deg, #4f46e5, #06b6d4);
   color: #fff;
   font-weight: 800;
-  text-transform: uppercase;
+  font-size: 0.9rem;
 }
 .vak-kaart strong { color: var(--vp-c-text-1); }
 .vak-tekst { flex: 1; color: var(--vp-c-text-2); font-size: 0.9rem; line-height: 1.5; }
-.vak-voortgang { font-size: 0.75rem; color: var(--vp-c-text-3); }
+.vak-voortgang { font-size: 0.75rem; color: var(--vp-c-text-2); font-variant-numeric: tabular-nums; }
 .vak-balk { display: block; height: 4px; margin-bottom: 6px; border-radius: 4px; background: var(--vp-c-divider); }
 .vak-balk span { display: block; height: 100%; border-radius: 4px; background: #10b981; }
 .kaart-enter-from, .kaart-leave-to { opacity: 0; transform: scale(0.95); }
 .kaart-leave-active { display: none; }
+
+/* Op een gsm staat het icoon naast de tekst, anders is de lijst van vakken eindeloos lang. */
+@media (max-width: 639px) {
+  .vak-kaart { display: grid; grid-template-columns: 40px 1fr; align-content: start; column-gap: 14px; row-gap: 2px; padding: 16px; }
+  .vak-kaart > :not(.vak-icoon) { grid-column: 2; }
+  .vak-icoon { grid-row: 1 / span 2; }
+  .vak-voortgang { margin-top: 8px; }
+}

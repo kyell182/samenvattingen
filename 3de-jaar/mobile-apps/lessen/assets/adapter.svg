@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 225" width="630" height="225" font-family="sans-serif">
+<defs><marker id="punt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker></defs>
+<rect width="630" height="225" fill="#fff"/>
+<rect x="10" y="60" width="130" height="70" rx="6" fill="#dcfce7" stroke="#111" stroke-width="1.5"/><text x="75.0" y="91.0" text-anchor="middle" fill="#111" font-size="13" font-weight="700">Data</text><text x="75.0" y="109.0" text-anchor="middle" fill="#111" font-size="13">1000 items</text>
+<rect x="220" y="60" width="150" height="70" rx="6" fill="#ffedd5" stroke="#111" stroke-width="1.5"/><text x="295.0" y="91.0" text-anchor="middle" fill="#111" font-size="13" font-weight="700">Adapter</text><text x="295.0" y="109.0" text-anchor="middle" fill="#111" font-size="13">vult de views</text>
+<rect x="450" y="20" width="170" height="160" rx="10" fill="#f1f5f9" stroke="#111" stroke-width="1.5"/>
+<text x="535" y="15" text-anchor="middle" fill="#111" font-size="13" font-weight="700">RecyclerView</text>
+<rect x="465" y="32" width="140" height="30" rx="6" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="535.0" y="52.0" text-anchor="middle" fill="#111" font-size="13" font-weight="700">item 41</text>
+<rect x="465" y="68" width="140" height="30" rx="6" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="535.0" y="88.0" text-anchor="middle" fill="#111" font-size="13" font-weight="700">item 42</text>
+<rect x="465" y="104" width="140" height="30" rx="6" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="535.0" y="124.0" text-anchor="middle" fill="#111" font-size="13" font-weight="700">item 43</text>
+<rect x="465" y="140" width="140" height="30" rx="6" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="535.0" y="160.0" text-anchor="middle" fill="#111" font-size="13" font-weight="700">item 44</text>
+<path d="M140 95H220" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#punt)"/>
+<path d="M370 95H450" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#punt)"/>
+<text x="180" y="85" text-anchor="middle" fill="#111" font-size="13">leest</text>
+<text x="410" y="85" text-anchor="middle" fill="#111" font-size="13">bindt</text>
+<path d="M450 165C380 215 300 190 295 132" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#punt)"/>
+<text x="300" y="212" text-anchor="middle" fill="#111" font-size="13">view uit beeld wordt hergebruikt</text>
+</svg>

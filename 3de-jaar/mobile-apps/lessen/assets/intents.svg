@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" width="640" height="230" font-family="sans-serif">
+<defs><marker id="punt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker></defs>
+<rect width="640" height="230" fill="#fff"/>
+<text x="80" y="22" text-anchor="middle" fill="#111" font-size="13" font-weight="700">Expliciet</text>
+<rect x="20" y="35" width="130" height="50" rx="6" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="85.0" y="65.0" text-anchor="middle" fill="#111" font-size="13" font-weight="700">Activity A</text>
+<rect x="470" y="35" width="150" height="50" rx="6" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="545.0" y="65.0" text-anchor="middle" fill="#111" font-size="13" font-weight="700">SecondActivity</text>
+<path d="M150 60H470" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#punt)"/>
+<text x="310" y="50" text-anchor="middle" fill="#111" font-size="13">Intent(this, SecondActivity::class.java)</text>
+<text x="80" y="122" text-anchor="middle" fill="#111" font-size="13" font-weight="700">Impliciet</text>
+<rect x="20" y="140" width="130" height="50" rx="6" fill="#dbeafe" stroke="#111" stroke-width="1.5"/><text x="85.0" y="170.0" text-anchor="middle" fill="#111" font-size="13" font-weight="700">Activity A</text>
+<rect x="250" y="140" width="140" height="50" rx="6" fill="#ffedd5" stroke="#111" stroke-width="1.5"/><text x="320.0" y="161.0" text-anchor="middle" fill="#111" font-size="13" font-weight="700">Android</text><text x="320.0" y="179.0" text-anchor="middle" fill="#111" font-size="13">intent filters</text>
+<rect x="470" y="115" width="150" height="40" rx="6" fill="#dcfce7" stroke="#111" stroke-width="1.5"/><text x="545.0" y="140.0" text-anchor="middle" fill="#111" font-size="13" font-weight="700">Telefoon-app</text>
+<rect x="470" y="175" width="150" height="40" rx="6" fill="#f1f5f9" stroke="#111" stroke-width="1.5"/><text x="545.0" y="200.0" text-anchor="middle" fill="#111" font-size="13" font-weight="700">andere app</text>
+<path d="M150 165H250" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#punt)"/>
+<text x="200" y="155" text-anchor="middle" fill="#111" font-size="13">ACTION_DIAL</text>
+<path d="M390 155L470 135" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#punt)"/>
+<path d="M390 175L470 195" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#punt)"/>
+</svg>

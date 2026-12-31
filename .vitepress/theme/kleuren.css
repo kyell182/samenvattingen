@@ -14,7 +14,13 @@
   --vp-c-bg: #0f1117;
   --vp-c-bg-alt: #0a0c11;
   --vp-c-bg-soft: #181b24;
+  /* Het donkere paars van de lichte modus haalt op de donkere achtergrond te weinig contrast. */
+  --vp-home-hero-name-background: linear-gradient(120deg, #a5b4fc 20%, #22d3ee);
 }
+
+::selection { background: var(--vp-c-brand-soft); }
+input { caret-color: var(--vp-c-brand-1); }
+:focus-visible { outline: 2px solid var(--vp-c-brand-2); outline-offset: 2px; }
 
 .vp-doc mjx-container[display='true'] { overflow-x: auto; overflow-y: hidden; }
 .vp-doc h2 { letter-spacing: -0.02em; }
@@ -30,5 +36,6 @@
   margin: 10px 0;
   background: var(--vp-c-bg-soft);
 }
-.vp-doc summary { cursor: pointer; font-weight: 600; }
+.vp-doc summary { cursor: pointer; margin: 0; font-weight: 600; }
+.vp-doc details[open] > summary { margin-bottom: 12px; }
 .mermaid { display: flex; justify-content: center; margin: 24px 0; overflow-x: auto; }

@@ -20,8 +20,15 @@ export function voegQuizKnoppenToe(inhoud, paginaLink) {
   };
   vragen.forEach((vraag, index) => maakKnoppen(vraag, sleutels[index], voortgang, werkBij));
   inhoud.addEventListener('voortgang-gewijzigd', werkBij);
-  inhoud.prepend(balk);
+  plaatsOnderTitel(inhoud, balk);
   werkBij();
+}
+
+// Onder de titel, zodat de pagina met haar naam begint en niet met een teller.
+function plaatsOnderTitel(inhoud, balk) {
+  const titel = inhoud.querySelector('h1');
+  if (titel) titel.after(balk);
+  else inhoud.prepend(balk);
 }
 
 function vraagTekst(vraag) {
