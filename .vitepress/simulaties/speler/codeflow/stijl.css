@@ -1,0 +1,46 @@
+  header, main { max-width: 82rem; }
+  .werk { grid-template-columns: minmax(0, 1fr); }
+  .kaart.zij { order: -1; position: static; }
+  @media (min-width: 58rem) {
+    .kaart.zij { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2rem; align-items: center; }
+    .kaart.zij > :not(#bediening) { grid-column: 1; }
+    .kaart.zij > #bediening { grid-column: 2; grid-row: 1 / span 3; }
+    .kaart.zij > #quiz { grid-column: 1 / -1; }
+    .werk > .kaart:not(.zij) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1rem; align-items: start; }
+  }
+  #lijst { display: none; }
+  #tekening { max-height: none; }
+  #extra { min-width: 0; }
+  .kleur-blauw { --baan: light-dark(#1d4ed8, #7dabff); }
+  .kleur-grijs { --baan: light-dark(#4b5563, #b7bfd0); }
+  .kleur-groen { --baan: light-dark(#15803d, #57d98b); }
+  .kleur-oranje { --baan: light-dark(#b45309, #ffab4a); }
+  #tekening text { text-anchor: middle; dominant-baseline: central; fill: var(--inkt); }
+  .baan rect { fill: color-mix(in srgb, var(--baan) 8%, transparent); }
+  #tekening .baan text { fill: var(--baan); font-size: 15px; font-weight: 700; }
+  .vak rect { fill: var(--paneel); stroke: var(--baan); stroke-width: 1.5; }
+  .vak.gedaan rect { fill: color-mix(in srgb, var(--baan) 16%, var(--paneel)); }
+  .vak.nu rect { fill: color-mix(in srgb, var(--baan) 30%, var(--paneel)); stroke-width: 3.5; filter: drop-shadow(0 0 10px var(--baan)); }
+  .vak.straks { opacity: .4; }
+  .vak.straks rect { stroke-dasharray: 6 5; }
+  .vak:not(.straks) { cursor: pointer; }
+  #tekening .naam { font-size: 15px; font-weight: 700; }
+  #tekening .bestand { font-size: 12px; fill: var(--zacht); }
+  .vink { fill: none; stroke: var(--baan); stroke-width: 2.5; stroke-linecap: round; }
+  .lijn { fill: none; stroke: var(--zacht); stroke-width: 2; }
+  .lijn.nu { stroke: var(--bericht); stroke-width: 3.5; }
+  .lijn.straks { stroke-dasharray: 5 6; opacity: .4; }
+  #pijlpunt path { fill: var(--zacht); }
+  .bericht rect { fill: var(--paneel); stroke: var(--bericht); }
+  #tekening .bericht text { font: 12px ui-monospace, monospace; }
+  .pakket { fill: var(--bericht); filter: drop-shadow(0 0 6px var(--bericht)); }
+  .codekop { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; padding: .6rem .8rem; border-radius: .7rem; background: color-mix(in srgb, var(--baan) 18%, transparent); }
+  .codekop span { color: var(--zacht); font: .85rem ui-monospace, monospace; }
+  .mee { margin: .6rem 0; max-width: none; }
+  .mee code { background: color-mix(in srgb, var(--bericht) 18%, transparent); border-radius: .35rem; padding: .1rem .4rem; overflow-wrap: anywhere; }
+  #extra ol { margin: .4rem 0; padding: .6rem 0 .6rem 3.4rem; background: var(--vlak); border-radius: .7rem; font-size: .8rem; line-height: 1.6; }
+  #extra li { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--zacht); padding-right: .6rem; }
+  #extra li code { color: var(--inkt); font-family: ui-monospace, Consolas, monospace; }
+  #extra li.hier { background: color-mix(in srgb, var(--bericht) 24%, transparent); box-shadow: inset 0 0 0 1px var(--bericht); color: var(--inkt); }
+  .woord { color: var(--accent); font-weight: 600; } #extra .tekst { color: var(--goed); } .commentaar { color: var(--zacht); font-style: italic; }
+  .meer, .leeg { color: var(--zacht); margin: 0; text-align: center; }

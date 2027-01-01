@@ -49,5 +49,5 @@ function leesPagina(md, bronMap, bestand) {
 
 function modelTitel(naam) {
   const model = fs.readFileSync(path.join(modellen, `${naam}.model.js`), 'utf8');
-  return model.match(/titel:\s*'([^']+)'/)?.[1] ?? naam;
+  return model.match(/\btitel"?:\s*["']([^"']+)["']/)?.[1] ?? naam;
 }

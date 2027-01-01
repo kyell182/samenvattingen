@@ -47,7 +47,7 @@ function controleerEigen(model, controleer) {
 async function bouw(bron, doel) {
   const code = fs.readFileSync(bron, 'utf8');
   const model = new Function(`${lees('gedeeld/symbolen.js')}\n${code}\nreturn MODEL;`)();
-  if (!['berichten', 'toestanden', 'signalen', 'rekenen'].includes(model.type)) fout(`onbekend type: ${model.type}`);
+  if (!['berichten', 'toestanden', 'signalen', 'rekenen', 'codeflow'].includes(model.type)) fout(`onbekend type: ${model.type}`);
   controleerAlgemeen(model);
   const { controleer } = await import(new URL(`../${model.type}/controle.mjs`, import.meta.url));
   controleer(model);
