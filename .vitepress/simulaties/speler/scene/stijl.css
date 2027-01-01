@@ -1,0 +1,52 @@
+  #tekening.pixel { shape-rendering: crispEdges; border-radius: .75rem; border: 4px solid #10131f; }
+  #tekening.pixel text { font: 800 14px ui-monospace, Consolas, monospace; text-anchor: middle; fill: #10131f; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+  #tekening.pixel text.plaattekst { stroke: none; font-size: 12px; }
+  #tekening.pixel text.detail { fill: #fff; stroke: #10131f; }
+  #tekening.pixel .lucht { fill: light-dark(#79c4ee, #1b2a52); }
+  #tekening.pixel .wolk { fill: light-dark(#ffffff, #33487a); }
+  #tekening.pixel .ster { fill: light-dark(transparent, #cfd8ff); }
+  #tekening.pixel .stad { fill: light-dark(#a9d3ea, #25365f); }
+  #tekening.pixel .muur { fill: light-dark(#f4d9ac, #4a4468); stroke: #10131f; stroke-width: 4; }
+  #tekening.pixel .dak { fill: light-dark(#d5553f, #8c3b52); }
+  #tekening.pixel .grond { fill: light-dark(#b9b3a6, #343a52); }
+  #tekening.pixel .rand { fill: light-dark(#f2c230, #b8912a); }
+  #tekening.pixel .voeg { fill: light-dark(#928c80, #4a5170); }
+  #tekening.pixel .kabel { stroke: #10131f; stroke-width: 10; fill: none; }
+  #tekening.pixel .kern { stroke: #8f98b5; stroke-width: 4; fill: none; }
+  #tekening.pixel .spoor { stroke: #ffd23f; stroke-width: 4; stroke-dasharray: 8 6; fill: none; }
+  #tekening.pixel .kruis { stroke: #ff3b3b; stroke-width: 9; fill: none; }
+  #tekening.pixel .plaat { stroke: #10131f; stroke-width: 3; fill: #c3cadb; }
+  #tekening.pixel .plaat.bezig { fill: #ffb627; } #tekening.pixel .plaat.klaar { fill: #63e27a; }
+  @media (prefers-reduced-motion: no-preference) {
+    #tekening.pixel .knipper { animation: knipper 1.6s steps(2, jump-none) infinite; }
+  }
+  @keyframes knipper { 50% { opacity: .2; } }
+  #tekening.rustig { border-radius: .75rem; }
+  #tekening.rustig text { text-anchor: middle; fill: var(--inkt); font: 500 12px system-ui, sans-serif; }
+  #tekening.rustig text.naam { font-size: 13px; font-weight: 600; }
+  #tekening.rustig text.kop { font-size: 19px; font-weight: 650; }
+  #tekening.rustig text.kop.fout { fill: var(--fout); } #tekening.rustig text.kop.goed { fill: var(--goed); }
+  #tekening.rustig text.detail, #tekening.rustig text.zonenaam { fill: var(--zacht); }
+  #tekening.rustig .blad { fill: light-dark(#f7f8fa, #141824); }
+  #tekening.rustig .zone { fill: light-dark(#ebeef3, #1d2332); stroke: light-dark(#d8dde6, #2c3447); }
+  #tekening.rustig .kabel { stroke: light-dark(#aab2bf, #465069); stroke-width: 4; fill: none; }
+  #tekening.rustig .kern { display: none; }
+  #tekening.rustig .spoor { stroke: light-dark(#2f6fd0, #6ea8ff); stroke-width: 4; fill: none; stroke-linecap: round; }
+  #tekening.rustig .schaduw { fill: #000; opacity: .12; }
+  #tekening.rustig .kast { fill: light-dark(#3d4453, #8b94a8); }
+  #tekening.rustig .voet { fill: light-dark(#b9c0cc, #c3cadb); }
+  #tekening.rustig .rand { fill: light-dark(#59617a, #6b7489); }
+  #tekening.rustig .antenne { stroke: light-dark(#3d4453, #8b94a8); stroke-width: 4; stroke-linecap: round; }
+  #tekening.rustig .gleuf { stroke: #cfd5e1; stroke-width: 2; opacity: .6; }
+  #tekening.rustig .led { fill: #4cd07d; }
+  #tekening.rustig .scherm.rust { fill: #7fa6d6; } #tekening.rustig .scherm.bezig { fill: #e3b35c; } #tekening.rustig .scherm.klaar { fill: #5fbd86; }
+  #tekening.rustig .glans { fill: #fff; opacity: .18; }
+  #tekening.rustig .brief { fill: #fff; stroke: light-dark(#2f6fd0, #6ea8ff); stroke-width: 2; }
+  #tekening.rustig .vouw { stroke: #2f6fd0; stroke-width: 2; fill: none; }
+  #tekening.rustig .plaat { fill: light-dark(#dde1e9, #2c3447); }
+  #tekening.rustig .plaat.bezig { fill: light-dark(#fbe9c6, #4d3c17); }
+  #tekening.rustig .plaat.klaar { fill: light-dark(#d3f0de, #1c4630); }
+  #tekening.rustig .kruis { stroke: var(--fout); stroke-width: 3; fill: var(--paneel); stroke-linecap: round; }
+  @media (prefers-reduced-motion: no-preference) {
+    #tekening.rustig .knipper { animation: knipper 1.6s steps(2, jump-none) infinite; }
+  }

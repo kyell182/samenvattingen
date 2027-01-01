@@ -44,10 +44,16 @@ function controleerEigen(model, controleer) {
   }
 }
 
+// Een type mag zijn tekenwerk opsplitsen in extra bestanden naast weergave.js.
+const hulpbestanden = (type) => ['pixels.js', 'decor.js', 'pixel.js', 'rustig.js']
+  .filter((naam) => fs.existsSync(new URL(`../${type}/${naam}`, import.meta.url)))
+  .map((naam) => lees(`${type}/${naam}`))
+  .join('');
+
 async function bouw(bron, doel) {
   const code = fs.readFileSync(bron, 'utf8');
   const model = new Function(`${lees('gedeeld/symbolen.js')}\n${code}\nreturn MODEL;`)();
-  if (!['berichten', 'toestanden', 'signalen', 'rekenen', 'codeflow'].includes(model.type)) fout(`onbekend type: ${model.type}`);
+  if (!['berichten', 'toestanden', 'signalen', 'rekenen', 'codeflow', 'scene'].includes(model.type)) fout(`onbekend type: ${model.type}`);
   controleerAlgemeen(model);
   const { controleer } = await import(new URL(`../${model.type}/controle.mjs`, import.meta.url));
   controleer(model);
@@ -58,7 +64,7 @@ async function bouw(bron, doel) {
     .replace('/*SYMBOLEN*/', () => lees('gedeeld/symbolen.js'))
     .replace('/*MODEL*/', () => code)
     .replace('/*ICONEN*/', () => lees('gedeeld/iconen.js'))
-    .replace('/*WEERGAVE*/', () => lees(`${model.type}/weergave.js`))
+    .replace('/*WEERGAVE*/', () => hulpbestanden(model.type) + lees(`${model.type}/weergave.js`))
     .replace('/*EIGEN*/', () => lees('gedeeld/eigen.js'));
   new Function(pagina.slice(pagina.indexOf('<script>') + 8, pagina.lastIndexOf('</script>')));
   fs.writeFileSync(doel, pagina);
