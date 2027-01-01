@@ -12,7 +12,7 @@ const bouwt = gebeurt('Productie', 'compose up --build', { toestand: { Productie
 const speelt = (versie, uitleg) => stuur('Speler', 'Productie', 'spelverzoek', versie, { toestand: { Speler: versie }, hint: 'Welke versie krijgt de speler?', uitleg });
 
 const MODEL = {
-  type: 'berichten',
+  type: 'scene',
   titel: 'Van push tot speler',
   intro: 'Volg je wijziging naar productie. Vereenvoudigd: de school proxy tussen speler en server is weggelaten.',
   theorie: [

@@ -7,7 +7,7 @@ const antwoord = (code, detail, toestand, uitleg) => stuur('Proxy', 'Client', co
 const door = (detail, extra) => stuur('Proxy', 'Backend', 'GET /', detail, { hint: 'De proxy opent een eigen verbinding naar de backend.', ...extra });
 
 const MODEL = {
-  type: 'berichten',
+  type: 'scene',
   titel: 'Wat doet een reverse proxy met een verzoek?',
   intro: 'Volg een verzoek via de proxy, ook als het misloopt, en speel het daarna zelf na.',
   bronnen: [{ naam: 'Traefik: routers', url: 'https://doc.traefik.io/traefik/routing/routers/' }],
@@ -16,7 +16,7 @@ const MODEL = {
     { kop: '404 of 502', tekst: '404 van de proxy: geen route past. 502: de route past, maar de backend geeft geen geldig antwoord.' },
     { kop: 'Afschermen', tekst: 'De backend hoort niet rechtstreeks bereikbaar te zijn.' },
   ],
-  partijen: [{ naam: 'Client', icoon: 'laptop', start: 'klaar' }, { naam: 'Proxy', icoon: 'router', start: 'luistert' }, { naam: 'Backend', icoon: 'server', start: 'poort 80' }],
+  partijen: [{ naam: 'Client', icoon: 'laptop', start: 'klaar' }, { naam: 'Proxy', figuur: 'server', icoon: 'router', start: 'luistert' }, { naam: 'Backend', icoon: 'server', start: 'poort 80' }],
   rust: ['klaar', 'luistert', 'poort 80'], doelen: ['pagina'],
   scenarios: [
     { naam: 'Juiste naam', doel: 'De gebruiker vraagt de helpdesk.', stappen: [

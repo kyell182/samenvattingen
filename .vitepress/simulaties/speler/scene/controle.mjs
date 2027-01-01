@@ -1,5 +1,5 @@
 const fout = (tekst) => { throw new Error(tekst); };
-const FIGUREN = ['laptop', 'router', 'server'];
+const FIGUREN = ['laptop', 'router', 'server', 'telefoon', 'database', 'wolk', 'gebruiker', 'chip', 'hub'];
 const STIJLEN = ['rustig', 'pixel'];
 
 function controleerStap(stap, namen, plekken, plek) {
@@ -19,9 +19,10 @@ function controleerScene({ plekken, kabels, routes, hoeken, stijl }) {
 }
 
 export function controleer({ partijen, scene, scenarios }) {
-  if (!scene) fout('type scene heeft een veld scene nodig');
-  controleerScene(scene);
-  const namen = partijen.map((p) => p.naam), plekken = Object.keys(scene.plekken);
+  const namen = partijen.map((p) => p.naam);
+  if (scene?.plekken) controleerScene(scene);
+  else if (!(partijen.length >= 2 && partijen.length <= 4)) fout('zonder plekken: twee tot vier partijen');
+  const plekken = scene?.plekken ? Object.keys(scene.plekken) : namen;
   if (namen.some((n) => !plekken.includes(n))) fout('elke partij heeft een plek nodig');
   for (const { naam, stappen } of scenarios) stappen.forEach((s, i) => controleerStap(s, namen, plekken, `${naam}, stap ${i + 1}`));
 }

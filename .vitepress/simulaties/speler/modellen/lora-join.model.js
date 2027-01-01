@@ -1,5 +1,5 @@
 const MODEL = {
- "type": "berichten",
+ "type": "scene",
  "titel": "LoRaWAN join: wie heeft welke sleutel?",
  "intro": "Volg de join en kijk welke sleutels waar staan.",
  "bronnen": [

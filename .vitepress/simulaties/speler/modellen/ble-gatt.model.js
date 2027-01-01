@@ -8,7 +8,7 @@ const vraag = (bericht, detail, uitleg) => stuur('Client', 'Server', bericht, de
 const antwoord = (bericht, detail, uitleg, extra) => stuur('Server', 'Client', bericht, detail, { hint: 'Op een vraag volgt eerst het antwoord.', uitleg, ...extra });
 
 const MODEL = {
-  type: 'berichten',
+  type: 'scene',
   titel: 'Data uitwisselen over BLE',
   intro: 'Een smartphone (client) praat met een sensor (server). Volg de berichten en speel ze daarna zelf na.',
   bronnen: [{ naam: 'Bluetooth SIG: introductie tot BLE', url: 'https://www.bluetooth.com/bluetooth-resources/intro-to-bluetooth-low-energy/' }],

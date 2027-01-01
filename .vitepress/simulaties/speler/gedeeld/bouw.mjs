@@ -45,7 +45,7 @@ function controleerEigen(model, controleer) {
 }
 
 // Een type mag zijn tekenwerk opsplitsen in extra bestanden naast weergave.js.
-const hulpbestanden = (type) => ['pixels.js', 'decor.js', 'pixel.js', 'rustig.js']
+const hulpbestanden = (type) => ['pixels.js', 'decor.js', 'pixel.js', 'rustig.js', 'indeling.js']
   .filter((naam) => fs.existsSync(new URL(`../${type}/${naam}`, import.meta.url)))
   .map((naam) => lees(`${type}/${naam}`))
   .join('');
