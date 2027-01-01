@@ -2,7 +2,7 @@
 const WEERGAVE = (() => {
 const titel = (s) => s.titel;
 const sleutel = (s) => s.regel;
-const vraag = (s) => `${s.titel}: welke regel klopt?`;
+const vraag = (s) => s.vraag ?? `${s.titel}: welke regel klopt?`;
 
 const regel = (stap) => (s, i) => {
   if (i >= stap) return `<div class="regel">${i + 1}. ${s.titel}</div>`;
