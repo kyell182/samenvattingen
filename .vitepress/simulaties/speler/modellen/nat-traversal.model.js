@@ -1,5 +1,5 @@
 const MODEL = {
- "type": "berichten",
+ "type": "scene",
  "titel": "NAT traversal: direct of via DERP",
  "intro": "Twee laptops achter NAT zoeken een rechtstreeks pad.",
  "bronnen": [
@@ -27,7 +27,8 @@ const MODEL = {
   {
    "naam": "Coordinatie",
    "icoon": "server",
-   "start": "klaar"
+   "start": "klaar",
+   "toonToestand": false
   },
   {
    "naam": "Laptop B",
@@ -96,7 +97,8 @@ const MODEL = {
      "detail": "maakt mapping in NAT A",
      "uitleg": "Dit pakket wordt bij B nog tegengehouden, maar de router van A verwacht nu antwoord van B.",
      "hint": "Wie moet er nu iets weten, en van wie?",
-     "verloren": true
+     "verloren": true,
+     "gat": "NAT A"
     },
     {
      "van": "Laptop B",
@@ -104,7 +106,8 @@ const MODEL = {
      "bericht": "UDP",
      "detail": "maakt mapping in NAT B",
      "uitleg": "Voor de router van A lijkt dit een antwoord, dus het mag binnen.",
-     "hint": "Wie moet er nu iets weten, en van wie?"
+     "hint": "Wie moet er nu iets weten, en van wie?",
+     "gat": "NAT B"
     },
     {
      "van": "Laptop A",
@@ -173,7 +176,8 @@ const MODEL = {
      "detail": "naar de STUN-poort van B",
      "uitleg": "De poort die B via STUN ontdekte, geldt niet voor A.",
      "hint": "Wie moet er nu iets weten, en van wie?",
-     "verloren": true
+     "verloren": true,
+     "gat": "NAT A"
     },
     {
      "van": "Laptop B",
@@ -182,7 +186,8 @@ const MODEL = {
      "detail": "vanaf een andere poort",
      "uitleg": "De router van A verwacht een andere poort en houdt dit tegen.",
      "hint": "Wie moet er nu iets weten, en van wie?",
-     "verloren": true
+     "verloren": true,
+     "gat": "NAT B"
     },
     {
      "van": "Laptop A",
@@ -190,7 +195,12 @@ const MODEL = {
      "bericht": "via DERP",
      "detail": "TCP 443, versleuteld",
      "uitleg": "Er is geen direct pad. DERP blijft en ontsleutelt niets.",
-     "hint": "Wie moet er nu iets weten, en van wie?"
+     "hint": "Wie moet er nu iets weten, en van wie?",
+     "via": [
+      "NAT A",
+      "DERP",
+      "NAT B"
+     ]
     }
    ]
   },
@@ -247,7 +257,8 @@ const MODEL = {
      "detail": "WireGuard",
      "uitleg": "De firewall blokkeert UDP, dus direct kan niet.",
      "hint": "Wie moet er nu iets weten, en van wie?",
-     "verloren": true
+     "verloren": true,
+     "stopt": "NAT A"
     },
     {
      "van": "Laptop A",
@@ -255,9 +266,179 @@ const MODEL = {
      "bericht": "via DERP",
      "detail": "TCP 443",
      "uitleg": "Poort 443 staat bijna overal open. Het werkt, maar langs een omweg.",
-     "hint": "Wie moet er nu iets weten, en van wie?"
+     "hint": "Wie moet er nu iets weten, en van wie?",
+     "via": [
+      "NAT A",
+      "DERP",
+      "NAT B"
+     ]
     }
    ]
   }
- ]
+ ],
+ "scene": {
+  "plekken": {
+   "Coordinatie": {
+    "x": 220,
+    "y": 112,
+    "sprite": "server"
+   },
+   "DERP": {
+    "x": 220,
+    "y": 196,
+    "sprite": "server"
+   },
+   "NAT A": {
+    "x": 108,
+    "y": 276,
+    "sprite": "router"
+   },
+   "NAT B": {
+    "x": 332,
+    "y": 276,
+    "sprite": "router"
+   },
+   "Laptop A": {
+    "x": 52,
+    "y": 342,
+    "sprite": "laptop"
+   },
+   "Laptop B": {
+    "x": 388,
+    "y": 342,
+    "sprite": "laptop"
+   }
+  },
+  "kabels": [
+   [
+    "Laptop A",
+    "NAT A"
+   ],
+   [
+    "Laptop B",
+    "NAT B"
+   ],
+   [
+    "NAT A",
+    "NAT B"
+   ],
+   [
+    "NAT A",
+    "Coordinatie"
+   ],
+   [
+    "NAT B",
+    "Coordinatie"
+   ],
+   [
+    "NAT A",
+    "DERP"
+   ],
+   [
+    "NAT B",
+    "DERP"
+   ]
+  ],
+  "routes": {
+   "Laptop A>Coordinatie": [
+    "NAT A"
+   ],
+   "Laptop B>Coordinatie": [
+    "NAT B"
+   ],
+   "Coordinatie>Laptop A": [
+    "NAT A"
+   ],
+   "Coordinatie>Laptop B": [
+    "NAT B"
+   ],
+   "Laptop A>Laptop B": [
+    "NAT A",
+    "NAT B"
+   ],
+   "Laptop B>Laptop A": [
+    "NAT B",
+    "NAT A"
+   ]
+  },
+  "hoeken": {
+   "Laptop A>NAT A": [
+    [
+     82,
+     342
+    ],
+    [
+     82,
+     276
+    ]
+   ],
+   "Laptop B>NAT B": [
+    [
+     358,
+     342
+    ],
+    [
+     358,
+     276
+    ]
+   ],
+   "NAT A>Coordinatie": [
+    [
+     96,
+     276
+    ],
+    [
+     96,
+     112
+    ]
+   ],
+   "NAT B>Coordinatie": [
+    [
+     344,
+     276
+    ],
+    [
+     344,
+     112
+    ]
+   ],
+   "NAT A>DERP": [
+    [
+     124,
+     276
+    ],
+    [
+     124,
+     196
+    ]
+   ],
+   "NAT B>DERP": [
+    [
+     316,
+     276
+    ],
+    [
+     316,
+     196
+    ]
+   ]
+  },
+  "zones": [
+   {
+    "x": 6,
+    "naam": "netwerk A"
+   },
+   {
+    "x": 284,
+    "naam": "netwerk B"
+   }
+  ],
+  "opschriften": [
+   {
+    "x": 220,
+    "y": 300,
+    "tekst": "internet"
+   }
+  ]
+ }
 };
