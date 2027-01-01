@@ -1,5 +1,5 @@
 const MODEL = {
- "type": "berichten",
+ "type": "scene",
  "titel": "USB-enumeratie: van insteken tot configured",
  "intro": "Volg wie wat doet als je een apparaat insteekt.",
  "bronnen": [
@@ -21,7 +21,7 @@ const MODEL = {
    "start": "wacht"
   },
   {
-   "naam": "Hub",
+   "naam": "Hub", "figuur": "hub",
    "icoon": "router",
    "start": "klaar"
   },

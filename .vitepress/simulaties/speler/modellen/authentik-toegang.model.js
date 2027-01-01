@@ -9,7 +9,7 @@ const binnen = (uitleg) => stuur('Authentik', 'Portaal', 'toegelaten', 'code', {
 const geweigerd = (uitleg) => stuur('Authentik', 'Gebruiker', 'geweigerd', 'geen toegang', { toestand: { Gebruiker: 'geweigerd' }, hint: 'De app krijgt niets te zien.', uitleg });
 
 const MODEL = {
-  type: 'berichten',
+  type: 'scene',
   titel: 'Wie mag in het portaal?',
   intro: 'De applicatie Portaal is gebonden aan de groep vdl-employees. Volg wie binnenraakt. Vereenvoudigd: de stappen van OIDC staan bij de flow zelf.',
   bronnen: [{ naam: 'Authentik: bindings', url: 'https://docs.goauthentik.io/add-secure-apps/bindings-overview/' }],
@@ -17,7 +17,7 @@ const MODEL = {
     { kop: 'Twee vragen', tekst: 'Authenticatie: wie ben je? Autorisatie: mag je in deze applicatie?' },
     { kop: 'Binding', tekst: 'Een groep geeft pas toegang met een binding. Zonder binding mag standaard elke aangemelde gebruiker erin.' },
   ],
-  partijen: [{ naam: 'Gebruiker', icoon: 'gebruiker', start: 'buiten' }, { naam: 'Authentik', icoon: 'database', start: 'klaar' }, { naam: 'Portaal', icoon: 'server', start: 'klaar' }],
+  partijen: [{ naam: 'Gebruiker', icoon: 'gebruiker', start: 'buiten' }, { naam: 'Authentik', figuur: 'server', icoon: 'database', start: 'klaar' }, { naam: 'Portaal', icoon: 'server', start: 'klaar' }],
   rust: ['buiten', 'klaar'], doelen: ['binnen'],
   scenarios: [
     { naam: 'Sam', doel: 'Sam zit in vdl-employees.', stappen: [open('Sam'), naarIdp, login,

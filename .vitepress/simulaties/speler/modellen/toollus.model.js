@@ -10,7 +10,7 @@ const toon = (detail, uitleg) => stuur('Backend', 'Speler', 'antwoord', detail, 
 const voert = (uitleg) => gebeurt('Backend', 'controleren en uitvoeren', uitleg);
 
 const MODEL = {
-  type: 'berichten',
+  type: 'scene',
   titel: 'De toollus: een vraag door je backend',
   intro: 'Volg hoe je backend het model tools laat gebruiken zonder de controle af te geven.',
   bronnen: [{ naam: 'Les 10: het resultaat gaat terug naar het gesprek', url: 'https://github.com/AlexanderDhoore/ai-operations/blob/main/10-give-your-game-assistant-tools.md#follow-the-result-back-into-the-conversation' }],

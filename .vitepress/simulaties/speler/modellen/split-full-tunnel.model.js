@@ -8,7 +8,7 @@ const intranet = stuur('Laptop', 'Gateway', 'intranet', 'in de tunnel', { hint: 
 const viaBedrijf = stuur('Laptop', 'Gateway', 'video', 'in de tunnel', { hint: 'Bij full tunnel gaat ook internet eerst naar het bedrijf.', uitleg: 'Ook gewoon internetverkeer gaat eerst naar het bedrijf.' });
 
 const MODEL = {
-  type: 'berichten',
+  type: 'scene',
   titel: 'Full tunnel of split tunnel',
   intro: 'Volg welke weg het verkeer van een laptop neemt, en wat er gebeurt als de uitgang van het bedrijf wegvalt.',
   bronnen: [{ naam: 'Wikipedia: split tunneling', url: 'https://en.wikipedia.org/wiki/Split_tunneling' }],

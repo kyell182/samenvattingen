@@ -3,7 +3,7 @@ const vraag = (bericht, detail, uitleg) => stuur('Browser', 'Server', bericht, d
 const antwoord = (bericht, detail, uitleg, extra) => stuur('Server', 'Browser', bericht, detail, { toestand: { Browser: 'toont' }, hint: 'Op elk verzoek komt een antwoord.', uitleg, ...extra });
 
 const MODEL = {
-  type: 'berichten',
+  type: 'scene',
   titel: 'Vragen en antwoorden met HTTP',
   intro: 'Volg wat de browser vraagt en wat de server antwoordt, en speel het daarna zelf na.',
   bronnen: [{ naam: 'MDN: overzicht van HTTP', url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview' }],

@@ -1,15 +1,16 @@
 // Berichten als scène: een pakketje loopt zichtbaar van toestel naar toestel.
 const WEERGAVE = (() => {
 const STIJLEN = { pixel: PIXELSTIJL, rustig: RUSTIGESTIJL };
-const stijlnaam = MODEL.scene.stijl ?? 'rustig';
+const stijlnaam = MODEL.scene?.stijl ?? 'rustig';
 const stijl = STIJLEN[stijlnaam];
-const plek = (naam) => MODEL.scene.plekken[naam];
+const scene = { routes: {}, hoeken: {}, ...(MODEL.scene?.plekken ? {} : INDELING.maak(MODEL)), ...MODEL.scene };
+const plek = (naam) => scene.plekken[naam];
 const titel = (s) => (s.bericht ? `${s.van} stuurt ${s.bericht}${s.verloren ? ', maar het gaat verloren' : ''}` : `${s.bij}: ${s.gebeurtenis}`);
 let puntenNu = [];
 
 // De haltes van een bericht. Gaat het verloren, dan stopt het onderweg.
 function route(s) {
-  const tussen = s.via ?? MODEL.scene.routes[`${s.van}>${s.naar}`] ?? [];
+  const tussen = s.via ?? scene.routes[`${s.van}>${s.naar}`] ?? [];
   const haltes = [s.van, ...tussen, s.naar];
   if (!s.verloren) return haltes;
   return haltes.slice(0, s.stopt ? haltes.indexOf(s.stopt) + 1 : -1);
@@ -17,7 +18,7 @@ function route(s) {
 
 // Kabels lopen haaks; de knikken tussen twee toestellen staan in het model.
 function punten(haltes) {
-  const { hoeken } = MODEL.scene;
+  const { hoeken } = scene;
   return haltes.flatMap((naam, i) => {
     if (!i) return [[plek(naam).x, plek(naam).y]];
     const vorige = haltes[i - 1];
@@ -27,9 +28,9 @@ function punten(haltes) {
 }
 
 // Losse woorden in de scène, zoals "internet".
-const opschriften = () => (MODEL.scene.opschriften ?? []).map((o) => `<text class="zonenaam" x="${o.x}" y="${o.y}">${o.tekst}</text>`).join('');
+const opschriften = () => (scene.opschriften ?? []).map((o) => `<text class="zonenaam" x="${o.x}" y="${o.y}">${o.tekst}</text>`).join('');
 
-const kabels = () => MODEL.scene.kabels.map((k) => stijl.kabelpad(punten(k)))
+const kabels = () => scene.kabels.map((k) => stijl.kabelpad(punten(k)))
   .map((d) => `<path class="kabel" d="${d}"/><path class="kern" d="${d}"/>`).join('');
 
 const soortVan = (toestand) => (MODEL.doelen.includes(toestand) ? 'klaar' : !toestand || MODEL.rust.includes(toestand) ? 'rust' : 'bezig');
@@ -58,15 +59,26 @@ function pakket(s) {
   return `<g data-pakket style="transform: translate(${x}px, ${y}px)">${stijl.pakket()}</g>${kruis}`;
 }
 
+// Zonder tussenhaltes strandt een verloren bericht halverwege de kabel.
+function baan(s) {
+  const haltes = route(s);
+  if (haltes.length > 1) return punten(haltes);
+  const [a, b] = punten([s.van, s.naar]);
+  return [a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]];
+}
+
+// Wie zelf iets doet, krijgt een ring: zo zie je over welk toestel het gaat.
+const nadruk = (s) => (s?.gebeurtenis ? `<circle class="nadruk" cx="${plek(s.bij).x}" cy="${plek(s.bij).y}" r="44"/>` : '');
+
 function teken(svg, extra, { stappen }, stap) {
   const gedaan = stappen.slice(0, stap), nu = gedaan.at(-1);
   const toestanden = Object.assign(Object.fromEntries(MODEL.partijen.map((p) => [p.naam, p.start])), ...gedaan.map((s) => s.toestand));
-  puntenNu = nu?.bericht ? punten(route(nu)) : [];
+  puntenNu = nu?.bericht ? baan(nu) : [];
   svg.classList.add(stijlnaam);
   svg.setAttribute('viewBox', '0 0 440 440');
   svg.setAttribute('aria-label', nu ? titel(nu) : MODEL.intro);
   const spoor = puntenNu.length ? `<path class="spoor" d="${stijl.kabelpad(puntenNu)}"/>` : '';
-  svg.innerHTML = stijl.achtergrond(MODEL.scene) + opschriften() + kabels() + spoor + Object.keys(MODEL.scene.plekken).map((n) => toestel(n, toestanden)).join('')
+  svg.innerHTML = stijl.achtergrond(scene) + opschriften() + kabels() + spoor + nadruk(nu) + Object.keys(scene.plekken).map((n) => toestel(n, toestanden)).join('')
     + gedaan.filter((s) => s.gat).map((s) => gat(s.gat)).join('') + pakket(nu) + kop(nu);
 }
 

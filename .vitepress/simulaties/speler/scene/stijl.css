@@ -23,7 +23,7 @@
   @keyframes knipper { 50% { opacity: .2; } }
   #tekening.rustig { border-radius: .75rem; }
   #tekening.rustig text { text-anchor: middle; fill: var(--inkt); font: 500 12px system-ui, sans-serif; }
-  #tekening.rustig text.naam { font-size: 13px; font-weight: 600; }
+  #tekening.rustig text.naam { font-size: 13px; font-weight: 600; paint-order: stroke; stroke: light-dark(#f7f8fa, #141824); stroke-width: 5px; stroke-linejoin: round; }
   #tekening.rustig text.kop { font-size: 19px; font-weight: 650; }
   #tekening.rustig text.kop.fout { fill: var(--fout); } #tekening.rustig text.kop.goed { fill: var(--goed); }
   #tekening.rustig text.detail, #tekening.rustig text.zonenaam { fill: var(--zacht); }
@@ -41,6 +41,8 @@
   #tekening.rustig .led { fill: #4cd07d; }
   #tekening.rustig .scherm.rust { fill: #7fa6d6; } #tekening.rustig .scherm.bezig { fill: #e3b35c; } #tekening.rustig .scherm.klaar { fill: #5fbd86; }
   #tekening.rustig .glans { fill: #fff; opacity: .18; }
+  #tekening.rustig .nadruk { fill: none; stroke: light-dark(#2f6fd0, #6ea8ff); stroke-width: 2.5; stroke-dasharray: 7 6; }
+  #tekening.pixel .nadruk { fill: none; stroke: #ffd23f; stroke-width: 5; stroke-dasharray: 10 8; }
   #tekening.rustig .brief { fill: #fff; stroke: light-dark(#2f6fd0, #6ea8ff); stroke-width: 2; }
   #tekening.rustig .vouw { stroke: #2f6fd0; stroke-width: 2; fill: none; }
   #tekening.rustig .plaat { fill: light-dark(#dde1e9, #2c3447); }

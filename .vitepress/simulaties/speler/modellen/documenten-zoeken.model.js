@@ -8,7 +8,7 @@ const sectie = (detail, uitleg) => stuur('Documenten', 'Model', 'sectie', detail
 const antwoord = (detail, toestand, uitleg) => stuur('Model', 'Speler', 'antwoord', detail, { toestand: { Speler: toestand }, hint: 'Wat mag het model nu zeggen?', uitleg });
 
 const MODEL = {
-  type: 'berichten',
+  type: 'scene',
   titel: 'Eerst zoeken, dan lezen',
   intro: 'Volg een vraag van de speler door de documentatie. Vereenvoudigd: je backend voert de tools uit tussen model en documenten.',
   theorie: [
