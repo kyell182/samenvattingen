@@ -22,6 +22,10 @@ Een versleutelde, geauthenticeerde tunnel over een netwerk dat je niet vertrouwt
 | belasting | laag | hoog |
 | centraal filteren | alleen intern | ook internet |
 
+**Probeer zelf.** Op de site volg je dit hieronder stap voor stap, en speel je het daarna zelf na.
+
+<SpelerSimulatie naam="split-full-tunnel" />
+
 ## 4. Tailscale
 
 | Begrip | Betekenis |

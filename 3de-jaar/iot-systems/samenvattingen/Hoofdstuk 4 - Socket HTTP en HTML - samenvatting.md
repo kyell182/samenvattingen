@@ -203,6 +203,10 @@ sequenceDiagram
 | Hoeveel | weinig | veel, ook **bestanden** |
 | Zichtbaar in adresbalk | ja | nee |
 
+**Probeer zelf.** Op de site volg je dit hieronder stap voor stap, en speel je het daarna zelf na.
+
+<SpelerSimulatie naam="http-aanvraag" />
+
 ## 5. HTML, CSS en JavaScript
 
 ```mermaid

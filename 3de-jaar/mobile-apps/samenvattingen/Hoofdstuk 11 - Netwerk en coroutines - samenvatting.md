@@ -168,6 +168,10 @@ suspend fun lees() = withContext(Dispatchers.IO) { bestand.readText() }
 
 Niet te kennen: 11.7.3.
 
+**Probeer zelf.** Op de site volg je dit hieronder stap voor stap, en speel je het daarna zelf na.
+
+<SpelerSimulatie naam="coroutine-netwerk" />
+
 ## Typische fouten
 
 - INTERNET vergeten.

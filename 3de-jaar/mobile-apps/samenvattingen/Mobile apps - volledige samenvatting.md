@@ -528,6 +528,10 @@ finish()
 
 `startActivityForResult` is verouderd.
 
+**Probeer zelf.** Op de site volg je dit hieronder stap voor stap, en speel je het daarna zelf na.
+
+<SpelerSimulatie naam="intent-resultaat" />
+
 ### Back stack
 
 LIFO-stapel van activities in een **task**. Starten = push, terug of `finish()` = pop.
@@ -565,6 +569,10 @@ flowchart TB
 **A start B:** A.onPause, B.onCreate, B.onStart, B.onResume, A.onStop.
 **Terug:** B.onPause, A.onRestart, A.onStart, A.onResume, B.onStop, B.onDestroy.
 Is B een dialoog, dan geen A.onStop.
+
+**Probeer zelf.** Op de site volg je dit hieronder stap voor stap, en speel je het daarna zelf na.
+
+<SpelerSimulatie naam="activity-lifecycle" />
 
 ### Draaien en bewaren
 
@@ -1820,6 +1828,10 @@ stateDiagram-v2
 - `onCreate` een keer, `onStartCommand` bij elke start, een instantie.
 - Gestart en gebonden: stopt pas na `stopService` **en** `unbindService`.
 
+**Probeer zelf.** Op de site volg je dit hieronder stap voor stap, en speel je het daarna zelf na.
+
+<SpelerSimulatie naam="service-lifecycle" />
+
 ### Foreground service en IntentService
 
 - **Foreground service:** `startForeground(id, melding)`, blijvende melding, wordt niet zomaar gestopt. Permissie `FOREGROUND_SERVICE` en op recente versies een `foregroundServiceType`.
@@ -2004,6 +2016,10 @@ suspend fun lees() = withContext(Dispatchers.IO) { bestand.readText() }
 `delay()` suspendeert; `Thread.sleep()` blokkeert. Retrofit: `@GET suspend fun alle(): List<App>`.
 
 Niet te kennen: 11.7.3.
+
+**Probeer zelf.** Op de site volg je dit hieronder stap voor stap, en speel je het daarna zelf na.
+
+<SpelerSimulatie naam="coroutine-netwerk" />
 
 ### Typische fouten
 
