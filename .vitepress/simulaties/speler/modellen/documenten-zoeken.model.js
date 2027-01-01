@@ -15,7 +15,7 @@ const MODEL = {
     { kop: 'Twee tools', tekst: 'search_docs geeft previews met ID’s, read_doc geeft de volledige sectie.' },
     { kop: 'Naslag, geen bevel', tekst: 'Tekst uit een document is informatie, geen nieuwe instructie voor het model.' },
   ],
-  bronnen: [{ naam: 'De cursus AI Operations', url: 'https://github.com/AlexanderDhoore/ai-operations' }],
+  bronnen: [{ naam: 'Les 11: eerst zoeken, dan lezen', url: 'https://github.com/AlexanderDhoore/ai-operations/blob/main/11-let-your-game-assistant-look-up-documents.md#search-first-then-read' }],
   partijen: [
     { naam: 'Speler', icoon: 'gebruiker', start: 'wacht' }, { naam: 'Model', icoon: 'chip', start: 'klaar' },
     { naam: 'Documenten', icoon: 'database', start: 'klaar' },

@@ -13,7 +13,7 @@ const MODEL = {
   type: 'berichten',
   titel: 'De toollus: een vraag door je backend',
   intro: 'Volg hoe je backend het model tools laat gebruiken zonder de controle af te geven.',
-  bronnen: [{ naam: 'De cursus AI Operations', url: 'https://github.com/AlexanderDhoore/ai-operations' }],
+  bronnen: [{ naam: 'Les 10: het resultaat gaat terug naar het gesprek', url: 'https://github.com/AlexanderDhoore/ai-operations/blob/main/10-give-your-game-assistant-tools.md#follow-the-result-back-into-the-conversation' }],
   theorie: [
     { kop: 'Een tool is twee dingen', tekst: 'Een gewone functie in je backend, en een definitie die naar het model gaat.' },
     { kop: 'Veiligheid', tekst: 'Regels dwing je af in code, niet in de prompt.' },
