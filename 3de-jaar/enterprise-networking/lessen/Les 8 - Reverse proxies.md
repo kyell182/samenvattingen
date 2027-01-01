@@ -340,6 +340,10 @@ Headers en logs vallen weg.
 
 </details>
 
+**Probeer zelf.** Op de site volg je dit hieronder stap voor stap, en speel je het daarna zelf na.
+
+<SpelerSimulatie naam="reverse-proxy" />
+
 ## 3. Traefik
 
 **Traefik** is de reverse proxy die de cursus gebruikt. Een verzoek doorloopt er altijd dezelfde keten:

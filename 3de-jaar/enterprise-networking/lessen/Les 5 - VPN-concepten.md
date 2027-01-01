@@ -670,6 +670,10 @@ Zo zie je waar de default route heen gaat.
 
 </details>
 
+**Probeer zelf.** Op de site volg je dit hieronder stap voor stap, en speel je het daarna zelf na.
+
+<SpelerSimulatie naam="split-full-tunnel" />
+
 ## 5. Adressen en routes
 
 Een werkende tunnel heeft ook een kloppend **adresplan** en kloppende routes nodig. Eerst de notatie: `192.168.1.0/24` is een **subnet**. De `/24` (de **prefix**lengte) zegt dat de eerste 24 bits het netwerk aanduiden, dus alle adressen van `192.168.1.0` tot `192.168.1.255` horen erbij.
