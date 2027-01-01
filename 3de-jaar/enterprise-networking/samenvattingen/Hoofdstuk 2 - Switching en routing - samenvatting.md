@@ -25,6 +25,10 @@ Meerdere fysieke links als **een** logische link: meer capaciteit en geen STP-bl
 
 Een **SVI** op een multilayer switch is de gateway van een VLAN. Met **HSRP** delen twee toestellen een virtueel IP: een is active, een standby. Laat HSRP-active en STP-root op hetzelfde toestel vallen.
 
+**Probeer zelf.** Op de site kan je dit hieronder zelf uitproberen.
+
+<StappenSpeler reeks="hsrp-failover" />
+
 ## 5. OSPF
 
 | Begrip | Betekenis |

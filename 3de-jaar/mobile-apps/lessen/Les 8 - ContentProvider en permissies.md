@@ -135,6 +135,10 @@ Ze wordt bij installatie toegekend.
 
 </details>
 
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="runtime-permissie" />
+
 ## 4. Data van een andere app lezen
 
 ![Data delen via een ContentProvider](./assets/contentprovider.svg)

@@ -793,6 +793,10 @@ lijst.adapter = Adapter(namen)
 - Klikken: listener zelf zetten; positie via `holder.bindingAdapterPosition`.
 - Na wijzigen: `notifyItemInserted`, `notifyItemRemoved`, `notifyItemChanged`, `notifyDataSetChanged`.
 
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="recyclerview" />
+
 #### ListView tegenover RecyclerView
 
 | | ListView | RecyclerView |
@@ -923,6 +927,10 @@ stateDiagram-v2
 - `onActivityCreated` is verouderd; gebruik `onViewCreated`.
 - Toestanden: running, paused, stopped, destroyed, zoals bij een activity en afhankelijk van die activity.
 
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="fragment-lifecycle" />
+
 ### Communicatie
 
 | Van | Naar | Hoe |
@@ -1024,6 +1032,10 @@ Systeembroadcasts: `ACTION_TIME_TICK`, `ACTION_BATTERY_LOW`, `ACTION_AIRPLANE_MO
 | Aflevering | asynchroon, tegelijk | een na een |
 | Volgorde | onbepaald | `android:priority`, hoger eerst |
 | Tegenhouden | nee | `abortBroadcast()` |
+
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="broadcast" />
 
 ### Receiver
 
@@ -1305,6 +1317,10 @@ try {
 
 - **Alles of niets:** pas na `setTransactionSuccessful` blijven de wijzigingen. Crasht het ervoor, dan draait `endTransaction` alles terug.
 
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="sqlite-transactie" />
+
 ### Higher-order toegepast
 
 ```kotlin
@@ -1392,6 +1408,10 @@ fun bel() = startActivity(Intent(Intent.ACTION_CALL, Uri.parse("tel:050123456"))
 - **Vragen of doen:** mag het, dan `bel()`, anders `launch`.
 
 Oude manier uit het boek: `requestPermissions` en `onRequestPermissionsResult` met requestCode.
+
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="runtime-permissie" />
 
 ### Content URI
 
@@ -1652,6 +1672,10 @@ MediaPlayer.create(this, R.raw.ping).start()      // uit res/raw
 - **Bedienen:** `start` en `pause`.
 - **Vrijgeven:** `release` geeft geheugen en hardware terug.
 - **Kort:** `MediaPlayer.create` doet klaarzetten in een stap.
+
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="mediaplayer" />
 
 ### Video
 
@@ -2021,6 +2045,10 @@ Niet te kennen: 11.7.3.
 
 <SpelerSimulatie naam="coroutine-netwerk" />
 
+**Volg de code.** Op de site loop je hieronder van functie naar functie door een vereenvoudigd voorbeeld.
+
+<SpelerSimulatie naam="android-netwerk" />
+
 ### Typische fouten
 
 - INTERNET vergeten.
@@ -2113,6 +2141,10 @@ private val vm: TellerVM by viewModels()
 - Overleeft configuratiewijzigingen; weg als de activity definitief weg is (`onCleared`).
 - Nooit zelf met de constructor maken; geen Activity of View in bewaren.
 - Parameters: `ViewModelProvider.Factory`.
+
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="viewmodel" />
 
 ### Lifecycles
 

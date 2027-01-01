@@ -19,6 +19,10 @@ Een route zegt waarheen, een policy of het mag. **ZTNA**: toegang per identiteit
 
 Deny by default geldt pas met een expliciete policy. Toelatingen tellen op; `*:*` maakt smalle regels waardeloos.
 
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="tailnet-policy" />
+
 ## 3. Identiteiten
 
 Laptops horen bij een **gebruiker**, servers krijgen een **tag**. Een **auth key** (one-off, reusable, ephemeral, pre-approved, tagged) is een geheim; verlopen verwijdert geen toestel.

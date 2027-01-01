@@ -194,6 +194,10 @@ Vervang je een fragment met `addToBackStack`, dan gaat de **view** weg (geheugen
 
 `onActivityCreated` is verouderd: gebruik `onViewCreated`.
 
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="fragment-lifecycle" />
+
 ## 5. Fragments laten samenwerken
 
 Een fragment mag niet rechtstreeks in een ander fragment grijpen: dan kan je ze niet meer apart gebruiken.

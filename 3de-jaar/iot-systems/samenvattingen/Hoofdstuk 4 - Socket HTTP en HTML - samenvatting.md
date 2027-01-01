@@ -105,6 +105,10 @@ sequenceDiagram
     Note over S: read() geeft EOF, dan close()
 ```
 
+**Probeer zelf.** Op de site kan je dit hieronder zelf uitproberen.
+
+<StappenSpeler reeks="tcp-verbinding" />
+
 ### Stappenplan UDP
 
 ```mermaid
@@ -381,6 +385,10 @@ sequenceDiagram
 <!-- -->
 
 > ⚠️ Een checkbox die **uit** staat, wordt **niet** meegestuurd. Daarom begint de code met `P2 = 0`.
+
+**Volg de code.** Op de site loop je hieronder van functie naar functie door een vereenvoudigd voorbeeld.
+
+<SpelerSimulatie naam="f7-webserver" />
 
 ## 7. Test jezelf
 

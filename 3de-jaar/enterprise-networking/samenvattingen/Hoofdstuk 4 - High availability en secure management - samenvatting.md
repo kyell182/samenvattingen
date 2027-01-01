@@ -35,6 +35,10 @@ flowchart TD
 
 Bewaar configuraties buiten het toestel, test het terugzetten, en voorzie bij elke wijziging een rollback.
 
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="rto-rpo" />
+
 ## Test jezelf
 
 <details><summary>1. Wat is het verschil tussen RTO en RPO?</summary>RTO gaat over hoe lang de dienst weg mag zijn, RPO over hoeveel gegevens verloren mogen gaan.</details>

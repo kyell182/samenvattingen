@@ -30,6 +30,10 @@ flowchart TD
 
 Lastig: hard NAT, CGNAT, geblokkeerd UDP. `tailscale ping`, `status` en `netcheck` tonen het pad.
 
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="nat-traversal" />
+
 ## 5. Zichtbaarheid
 
 Onderweg zie je adressen, tijd en volume, niet de inhoud. De VPN-beheerder ziet toestellen, gebruikers en policy. Een VPN maakt niet anoniem.

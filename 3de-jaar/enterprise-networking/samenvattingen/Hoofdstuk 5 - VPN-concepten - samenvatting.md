@@ -6,6 +6,10 @@ Uitgebreide uitleg staat in [les 5](../lessen/Les%205%20-%20VPN-concepten.md).
 
 Een versleutelde, geauthenticeerde tunnel over een netwerk dat je niet vertrouwt. Het originele pakket zit in een nieuw pakket (inkapseling).
 
+**Probeer zelf.** Op de site kan je dit hieronder zelf uitproberen.
+
+<StappenSpeler reeks="vpn-pakket" />
+
 ## 2. Soorten
 
 | Soort | Verbindt |

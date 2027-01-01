@@ -260,6 +260,10 @@ override fun onDestroy() {
 
 Een bestand in `res/raw` gaat nog korter: `MediaPlayer.create(this, R.raw.ping).start()`.
 
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="mediaplayer" />
+
 ### Video
 
 `VideoView` is een view die intern een MediaPlayer gebruikt.

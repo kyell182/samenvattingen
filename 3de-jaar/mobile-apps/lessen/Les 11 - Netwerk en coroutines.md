@@ -368,6 +368,10 @@ flowchart TB
 
 <SpelerSimulatie naam="coroutine-netwerk" />
 
+**Volg de code.** Op de site loop je hieronder van functie naar functie door een vereenvoudigd voorbeeld.
+
+<SpelerSimulatie naam="android-netwerk" />
+
 ## 8. Rekenvoorbeeld: na elkaar of tegelijk
 
 Drie verzoeken van elk 1 seconde:

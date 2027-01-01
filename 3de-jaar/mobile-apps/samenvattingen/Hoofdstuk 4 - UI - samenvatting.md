@@ -158,6 +158,10 @@ lijst.adapter = Adapter(namen)
 - Klikken: listener zelf zetten; positie via `holder.bindingAdapterPosition`.
 - Na wijzigen: `notifyItemInserted`, `notifyItemRemoved`, `notifyItemChanged`, `notifyDataSetChanged`.
 
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="recyclerview" />
+
 ### ListView tegenover RecyclerView
 
 | | ListView | RecyclerView |

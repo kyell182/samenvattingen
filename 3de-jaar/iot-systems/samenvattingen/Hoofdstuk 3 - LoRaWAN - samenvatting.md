@@ -250,6 +250,10 @@ flowchart TB
 - **MIC** = Message Integrity Code, controleert of het bericht niet gewijzigd is
 - **DevAddr** = adres van het device · **FCnt** = teller van berichten · **FPort** = poort van de applicatie
 
+**Probeer zelf.** Op de site kan je dit hieronder zelf uitproberen.
+
+<BerichtOntleden />
+
 ## 9. Klassen van devices
 
 **Wanneer luistert het device?** Rood = zenden, blauw = luisteren, grijs = beacon.
@@ -295,6 +299,10 @@ gantt
 | Voorbeeld | bodemsensor op batterij | klep op batterij, vaste momenten | straatlamp op netstroom |
 
 > 💡 **A** = *All* (de basis), **B** = *Beacon*, **C** = *Continu*.
+
+**Probeer zelf.** Op de site kan je dit hieronder zelf uitproberen.
+
+<KlassenSimulatie />
 
 ## 10. Beveiliging
 
@@ -347,6 +355,10 @@ sequenceDiagram
 ```
 
 > ⚠️ De **AppKey gaat nooit over het netwerk**. Beide kanten hebben hem al en berekenen er dezelfde sessiesleutels mee. AppEUI en DevEUI zijn elk **64 bit**.
+
+**Probeer zelf.** Op de site kan je dit hieronder zelf uitproberen.
+
+<SpelerSimulatie naam="lora-join" />
 
 ## 12. Praktijk: I-NUCLEO-LRWAN1 en TTN (extra info)
 

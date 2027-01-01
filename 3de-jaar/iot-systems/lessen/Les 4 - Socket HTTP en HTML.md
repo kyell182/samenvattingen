@@ -1034,6 +1034,10 @@ Uitgevinkte checkboxen worden niet verstuurd. Omdat P2 op 0 begint, gaan alle le
 
 </details>
 
+**Volg de code.** Op de site loop je hieronder van functie naar functie door een vereenvoudigd voorbeeld.
+
+<SpelerSimulatie naam="f7-webserver" />
+
 ### Test jezelf
 
 <details>

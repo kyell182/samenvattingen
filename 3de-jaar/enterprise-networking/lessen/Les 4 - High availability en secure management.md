@@ -737,6 +737,10 @@ Een doel moet waar te maken zijn. Dertig minuten RTO voor de core, zonder reserv
 
 Daarbovenop komt oefening: pas dan weet je of de procedure binnen de tijd past.
 
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="rto-rpo" />
+
 ### Hoe ernstig is het?
 
 | Niveau | Voorbeeld | Aanpak |

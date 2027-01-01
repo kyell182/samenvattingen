@@ -37,6 +37,10 @@ flowchart TD
 - Onderaan staat een onzichtbare `deny any`.
 - Ze moet op de juiste interface en richting **toegepast** zijn.
 
+**Probeer zelf.** Op de site kan je dit hieronder zelf uitproberen.
+
+<SpelerSimulatie naam="gastennetwerk-test" />
+
 ## 5. Testen en documenteren
 
 Test wat moet lukken **en** wat moet mislukken. Leg per test verwachting, resultaat en bewijs vast. Documenteer topologie, adresplan, matrix en open risico's.

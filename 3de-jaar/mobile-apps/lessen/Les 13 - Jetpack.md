@@ -120,6 +120,10 @@ Het ViewModel verdwijnt pas als de activity echt weg is; dan loopt `onCleared`.
 > [!WARNING]
 > Maak het nooit zelf met `TellerViewModel()`: dan krijg je bij elke herstart een nieuw object. En bewaar er nooit een Activity of View in: die zou niet opgeruimd kunnen worden.
 
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="viewmodel" />
+
 ### Een startwaarde meegeven
 
 Het systeem maakt het ViewModel. Wil je een parameter meegeven, dan leer je het systeem hoe met een **Factory**.

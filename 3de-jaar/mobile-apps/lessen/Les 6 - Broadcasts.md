@@ -89,6 +89,10 @@ Enkel een geordende broadcast kan onderbroken worden.
 
 </details>
 
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="broadcast" />
+
 ## 3. Ontvangen: dynamisch registreren
 
 Een receiver is een klasse met een methode `onReceive`.

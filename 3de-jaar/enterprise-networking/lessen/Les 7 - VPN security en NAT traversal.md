@@ -826,6 +826,10 @@ flowchart TD
 
 Eerst DERP en daarna direct is dus **normaal**. Pas als het verkeer blijvend via een relay loopt, is er iets te onderzoeken. Een direct pad kan later ook terugvallen op een relay, bijvoorbeeld als je van netwerk wisselt.
 
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="nat-traversal" />
+
 ### Meten
 
 ```text

@@ -1462,7 +1462,7 @@ sequenceDiagram
     Note over D: 5. berekent dezelfde sleutels
 ```
 
-<JoinStappen />
+<SpelerSimulatie naam="lora-join" />
 
 - **DevEUI**: unieke code van 64 bit voor het toestel.
 - **AppEUI** (in TTN: **JoinEUI**): code van 64 bit voor de applicatie.

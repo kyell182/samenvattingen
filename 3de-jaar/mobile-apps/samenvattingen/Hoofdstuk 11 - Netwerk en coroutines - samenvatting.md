@@ -172,6 +172,10 @@ Niet te kennen: 11.7.3.
 
 <SpelerSimulatie naam="coroutine-netwerk" />
 
+**Volg de code.** Op de site loop je hieronder van functie naar functie door een vereenvoudigd voorbeeld.
+
+<SpelerSimulatie naam="android-netwerk" />
+
 ## Typische fouten
 
 - INTERNET vergeten.
