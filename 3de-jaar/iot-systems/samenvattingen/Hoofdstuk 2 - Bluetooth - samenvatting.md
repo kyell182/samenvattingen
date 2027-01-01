@@ -181,6 +181,10 @@ flowchart TB
     classDef neu fill:#f1f5f9,stroke:#64748b,color:#111
 ```
 
+**Probeer zelf.** Op de site kan je dit hieronder zelf uitproberen.
+
+<StappenSpeler reeks="ble-verbinding" />
+
 ## 7. De BLE-protocolstack
 
 **Dit schema moet je uit het hoofd kunnen tekenen.**

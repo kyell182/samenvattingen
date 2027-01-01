@@ -25,6 +25,10 @@ Systeembroadcasts: `ACTION_TIME_TICK`, `ACTION_BATTERY_LOW`, `ACTION_AIRPLANE_MO
 | Volgorde | onbepaald | `android:priority`, hoger eerst |
 | Tegenhouden | nee | `abortBroadcast()` |
 
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="broadcast" />
+
 ## Receiver
 
 ```kotlin

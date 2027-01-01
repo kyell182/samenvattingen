@@ -108,6 +108,10 @@ stateDiagram-v2
 - `onActivityCreated` is verouderd; gebruik `onViewCreated`.
 - Toestanden: running, paused, stopped, destroyed, zoals bij een activity en afhankelijk van die activity.
 
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="fragment-lifecycle" />
+
 ## Communicatie
 
 | Van | Naar | Hoe |

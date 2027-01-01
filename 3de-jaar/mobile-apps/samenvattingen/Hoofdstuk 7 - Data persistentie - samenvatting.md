@@ -147,6 +147,10 @@ try {
 
 - **Alles of niets:** pas na `setTransactionSuccessful` blijven de wijzigingen. Crasht het ervoor, dan draait `endTransaction` alles terug.
 
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="sqlite-transactie" />
+
 ## Higher-order toegepast
 
 ```kotlin

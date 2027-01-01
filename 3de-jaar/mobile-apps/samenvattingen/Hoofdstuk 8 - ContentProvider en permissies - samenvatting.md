@@ -64,6 +64,10 @@ fun bel() = startActivity(Intent(Intent.ACTION_CALL, Uri.parse("tel:050123456"))
 
 Oude manier uit het boek: `requestPermissions` en `onRequestPermissionsResult` met requestCode.
 
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="runtime-permissie" />
+
 ## Content URI
 
 `content://be.vives.demo.provider/boek/3`

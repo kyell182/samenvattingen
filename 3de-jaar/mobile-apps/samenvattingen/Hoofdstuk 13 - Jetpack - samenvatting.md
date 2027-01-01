@@ -33,6 +33,10 @@ private val vm: TellerVM by viewModels()
 - Nooit zelf met de constructor maken; geen Activity of View in bewaren.
 - Parameters: `ViewModelProvider.Factory`.
 
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="viewmodel" />
+
 ## Lifecycles
 
 ```kotlin

@@ -324,6 +324,10 @@ binding.lijst.layoutManager = LinearLayoutManager(this)
 binding.lijst.adapter = FruitAdapter(fruit)
 ```
 
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="recyclerview" />
+
 ### LayoutManager kiest de schikking
 
 ```mermaid

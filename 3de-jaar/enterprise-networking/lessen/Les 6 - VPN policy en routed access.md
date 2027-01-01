@@ -761,6 +761,10 @@ Het sterretje betekent "alles"; `*:*` is elk doel op elke poort. Met deze regel 
 5. noteer de reden en voeg tests toe;
 6. verwijder de brede regel.
 
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="tailnet-policy" />
+
 ### Policytests
 
 In de sectie `tests` leg je vast wat de regels moeten beslissen.

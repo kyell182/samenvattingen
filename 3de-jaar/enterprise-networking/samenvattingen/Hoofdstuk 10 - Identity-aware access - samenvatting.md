@@ -27,6 +27,10 @@ flowchart TD
 
 Het pad `/outpost.goauthentik.io/` krijgt een eigen route, met voorrang en zonder forward auth.
 
+**Probeer zelf.** Op de site kan je dit hieronder zelf uitproberen.
+
+<StappenSpeler reeks="forward-auth" />
+
 ## 4. Beleid
 
 Single-application als doelgroep of MFA per app verschilt; domain-level als alles hetzelfde beleid heeft. **Step-up MFA** zit in de authorization flow.

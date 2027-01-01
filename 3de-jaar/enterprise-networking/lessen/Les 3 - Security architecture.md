@@ -925,6 +925,10 @@ In die regels is `172.16.50.0 0.0.0.255` het gastnetwerk. `0.0.0.255` is een **w
 
 Let op: deze eenvoudige lijst blokkeert ook een interne DNS-server en de eigen gateway (bijvoorbeeld een ping ernaar), want die vallen binnen `172.16`. Heeft een gast die nodig, dan komt de permit ervoor **boven** de deny.
 
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="firewall-regels" />
+
 ### Voorbeeld: alleen IT naar beheer
 
 ```text

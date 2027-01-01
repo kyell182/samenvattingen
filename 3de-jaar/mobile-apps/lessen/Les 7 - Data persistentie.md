@@ -349,6 +349,10 @@ Alles of niets.
 
 </details>
 
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="sqlite-transactie" />
+
 ## 6. Welke opslag kies je?
 
 ```mermaid

@@ -162,6 +162,10 @@ MediaPlayer.create(this, R.raw.ping).start()      // uit res/raw
 - **Vrijgeven:** `release` geeft geheugen en hardware terug.
 - **Kort:** `MediaPlayer.create` doet klaarzetten in een stap.
 
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="mediaplayer" />
+
 ## Video
 
 ```kotlin

@@ -32,6 +32,10 @@ flowchart TD
 
 De app controleert issuer, audience, handtekening, geldigheid, state en nonce. Redirect URI exact; client secret nooit in code of browser.
 
+**Probeer zelf.** Op de site kan je dit hieronder zelf uitproberen.
+
+<StappenSpeler reeks="oidc-login" />
+
 ## 6. Authentik
 
 **Application**: welke app en wie mag erin. **Provider**: protocol en technische instellingen.

@@ -535,7 +535,7 @@ Een router leest **van boven naar onder** en stopt bij de eerste regel die past.
 
 Probeer het uit. Kies wat er op de router staat en kijk welke testen slagen:
 
-<ZoneSimulatie />
+<SpelerSimulatie naam="gastennetwerk-test" />
 
 Een **captive portal** en **client isolation** regel je meestal niet met deze ACL, maar op de wifi-apparatuur of switch.
 

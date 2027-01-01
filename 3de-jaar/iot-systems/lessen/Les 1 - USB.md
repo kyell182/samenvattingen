@@ -1578,7 +1578,7 @@ Er zijn drie spelers. De **host** beslist alles, de **hub** bedient de poort (vo
 | 3. Kennismaken | 8 tot 10 | pakketgrootte, adres, descriptors |
 | 4. In gebruik nemen | 11 en 12 | welke driver en configuratie |
 
-<EnumeratieSimulatie />
+<SpelerSimulatie naam="usb-enumeratie" />
 
 Hetzelfde in een schema:
 

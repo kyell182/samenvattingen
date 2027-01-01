@@ -31,6 +31,10 @@ flowchart TD
 
 Regels: specifiek voor algemeen, standaard weigeren, elke regel met reden en eigenaar.
 
+**Probeer zelf.** Op de site kan je dit hieronder stap voor stap volgen en daarna zelf naspelen.
+
+<SpelerSimulatie naam="firewall-regels" />
+
 ## 4. Laag 2 en eindtoestellen
 
 Port security, DHCP snooping, Dynamic ARP Inspection, 802.1X en ongebruikte poorten uit.

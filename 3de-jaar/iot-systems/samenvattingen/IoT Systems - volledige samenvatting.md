@@ -160,6 +160,10 @@ flowchart TB
 
 > 💡 Ezelsbruggetje: D**+** = **meer** snelheid (Full/High), D**−** = **minder** snelheid (Low).
 
+**Probeer zelf.** Op de site kan je dit hieronder zelf uitproberen.
+
+<UsbTekenen />
+
 #### Toestanden op de lijn
 
 | Toestand | D+ | D− | Betekenis |
@@ -192,6 +196,10 @@ sequenceDiagram
 ```
 
 Antwoordt de hub niet, dan blijft het apparaat op FullSpeed.
+
+**Probeer zelf.** Op de site kan je dit hieronder zelf uitproberen.
+
+<UsbSnelheid />
 
 #### Voeding
 
@@ -583,6 +591,10 @@ flowchart LR
 
 Windows reset het apparaat na stap 8 vaak nog eens. Dat moet niet volgens de specificatie.
 
+**Probeer zelf.** Op de site kan je dit hieronder zelf uitproberen.
+
+<SpelerSimulatie naam="usb-enumeratie" />
+
 ### 12. Test jezelf
 
 <details><summary>1. Welke datalijn is hoog in rust bij een LowSpeed-apparaat?</summary>D−, door de pull-up van 1,5 kΩ in het apparaat.</details>
@@ -782,6 +794,10 @@ flowchart TB
     classDef srv fill:#dcfce7,stroke:#16a34a,color:#111
     classDef neu fill:#f1f5f9,stroke:#64748b,color:#111
 ```
+
+**Probeer zelf.** Op de site kan je dit hieronder zelf uitproberen.
+
+<StappenSpeler reeks="ble-verbinding" />
 
 ### 7. De BLE-protocolstack
 
@@ -1415,6 +1431,10 @@ flowchart TB
 - **MIC** = Message Integrity Code, controleert of het bericht niet gewijzigd is
 - **DevAddr** = adres van het device · **FCnt** = teller van berichten · **FPort** = poort van de applicatie
 
+**Probeer zelf.** Op de site kan je dit hieronder zelf uitproberen.
+
+<BerichtOntleden />
+
 ### 9. Klassen van devices
 
 **Wanneer luistert het device?** Rood = zenden, blauw = luisteren, grijs = beacon.
@@ -1460,6 +1480,10 @@ gantt
 | Voorbeeld | bodemsensor op batterij | klep op batterij, vaste momenten | straatlamp op netstroom |
 
 > 💡 **A** = *All* (de basis), **B** = *Beacon*, **C** = *Continu*.
+
+**Probeer zelf.** Op de site kan je dit hieronder zelf uitproberen.
+
+<KlassenSimulatie />
 
 ### 10. Beveiliging
 
@@ -1512,6 +1536,10 @@ sequenceDiagram
 ```
 
 > ⚠️ De **AppKey gaat nooit over het netwerk**. Beide kanten hebben hem al en berekenen er dezelfde sessiesleutels mee. AppEUI en DevEUI zijn elk **64 bit**. Dit schema geldt voor **1.0.x**, in **1.1** is de join gesofisticeerder.
+
+**Probeer zelf.** Op de site kan je dit hieronder zelf uitproberen.
+
+<SpelerSimulatie naam="lora-join" />
 
 ### 12. Praktijk: I-NUCLEO-LRWAN1 en TTN (extra info)
 
@@ -1690,6 +1718,10 @@ sequenceDiagram
     C->>S: close(): EOF
     Note over S: read() geeft EOF, dan close()
 ```
+
+**Probeer zelf.** Op de site kan je dit hieronder zelf uitproberen.
+
+<StappenSpeler reeks="tcp-verbinding" />
 
 #### Stappenplan UDP
 
@@ -1967,6 +1999,10 @@ sequenceDiagram
 <!-- -->
 
 > ⚠️ Een checkbox die **uit** staat, wordt **niet** meegestuurd. Daarom begint de code met `P2 = 0`.
+
+**Volg de code.** Op de site loop je hieronder van functie naar functie door een vereenvoudigd voorbeeld.
+
+<SpelerSimulatie naam="f7-webserver" />
 
 ### 7. Test jezelf
 

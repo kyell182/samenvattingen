@@ -149,6 +149,10 @@ flowchart TB
 
 > 💡 Ezelsbruggetje: D**+** = **meer** snelheid (Full/High), D**−** = **minder** snelheid (Low).
 
+**Probeer zelf.** Op de site kan je dit hieronder zelf uitproberen.
+
+<UsbTekenen />
+
 ### Toestanden op de lijn
 
 | Toestand | D+ | D− | Betekenis |
@@ -181,6 +185,10 @@ sequenceDiagram
 ```
 
 Antwoordt de hub niet, dan blijft het apparaat op FullSpeed.
+
+**Probeer zelf.** Op de site kan je dit hieronder zelf uitproberen.
+
+<UsbSnelheid />
 
 ### Voeding
 
@@ -571,6 +579,10 @@ flowchart LR
 > 💡 **Waarom eerst maar 8 bytes (stap 8)?** De host kent de pakketgrootte van EP0 nog niet, maar 8 bytes lukt altijd. `bMaxPacketSize0` is precies het **8e byte** van de device descriptor.
 
 Windows reset het apparaat na stap 8 vaak nog eens. Dat moet niet volgens de specificatie.
+
+**Probeer zelf.** Op de site kan je dit hieronder zelf uitproberen.
+
+<SpelerSimulatie naam="usb-enumeratie" />
 
 ## 12. Test jezelf
 
