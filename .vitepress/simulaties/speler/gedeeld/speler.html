@@ -235,7 +235,8 @@ function herstart(nieuwScenario = scenario, modus = proberen) {
 
 document.title = $('titel').textContent = MODEL.titel;
 $('intro').textContent = MODEL.intro;
-for (const { naam, url } of MODEL.bronnen) $('bronnen').insertAdjacentHTML('beforeend', `<a href="${url}" target="_blank" rel="noopener">${naam}</a> `);
+for (const { naam, url } of MODEL.bronnen ?? []) $('bronnen').insertAdjacentHTML('beforeend', `<a href="${url}" target="_blank" rel="noopener">${naam}</a> `);
+$('bronnen').hidden = !MODEL.bronnen?.length;
 $('theorie').innerHTML = MODEL.theorie.map((t) => `<h2>${t.kop}</h2><p>${t.tekst}</p>`).join('');
 zetEigenKlaar();
 $('scenarios').append(...MODEL.scenarios.map((s, i) => knop(s.naam, () => herstart(i))));

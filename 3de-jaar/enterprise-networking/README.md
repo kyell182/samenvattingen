@@ -2,6 +2,10 @@
 
 Netwerkontwerp voor bedrijven: zones, redundantie, VPN, reverse proxies en identiteit.
 
+## Simulaties
+
+<SimulatieOverzicht vak="3de-jaar/enterprise-networking" />
+
 ## Lessen
 
 - [Les 1 - Enterprise baseline en design](./lessen/Les%201%20-%20Enterprise%20baseline%20en%20design.md)

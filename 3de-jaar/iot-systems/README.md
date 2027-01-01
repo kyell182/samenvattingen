@@ -2,6 +2,10 @@
 
 USB, Bluetooth, LoRaWAN en netwerkprogrammering met sockets, HTTP en HTML.
 
+## Simulaties
+
+<SimulatieOverzicht vak="3de-jaar/iot-systems" />
+
 ## Lessen
 
 - [Les 1 - USB](./lessen/Les%201%20-%20USB.md)

@@ -38,6 +38,7 @@ export default withPwa(withMermaid({
   themeConfig: {
     nav: [
       ...jaren.map((jaar) => ({ text: jaar.titel, link: `/${jaar.map}/`, activeMatch: `/${jaar.map}/` })),
+      { text: 'Simulaties', link: '/simulaties' },
       { text: 'Oefenen', link: '/oefenen' },
     ],
     sidebar: maakZijbalk(wortel),
@@ -55,5 +56,6 @@ export default withPwa(withMermaid({
 function paginaPad(pad) {
   if (pad === 'site/start.md') return 'index.md';
   if (pad === 'site/oefenen.md') return 'oefenen.md';
+  if (pad === 'site/simulaties.md') return 'simulaties.md';
   return pad.replace(/README\.md$/, 'index.md');
 }
