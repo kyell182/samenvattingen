@@ -1,33 +1,48 @@
 // Toestanden met pijlen; het gelopen pad licht op en eigen waarden tonen wat er verandert.
 const WEERGAVE = (() => {
-const HALF_B = 60, HALF_H = 18;
+const HALF_B = 60;
+// Een vak met een tweede regel is hoger.
+const halfH = ({ sub }) => (sub ? 23 : 18);
 const vak = (id) => MODEL.toestanden.find((t) => t.id === id);
 const titel = (s) => vak(s.naar).naam ?? s.naar;
 
 // Het punt op de rand van een vak, in de richting van een ander punt.
 function opRand(van, doel) {
   const dx = doel.x - van.x, dy = doel.y - van.y;
-  const deel = Math.min(Math.abs((HALF_B + 2) / (dx || 1e-9)), Math.abs((HALF_H + 2) / (dy || 1e-9)));
+  const deel = Math.min(Math.abs((HALF_B + 2) / (dx || 1e-9)), Math.abs((halfH(van) + 2) / (dy || 1e-9)));
   return { x: van.x + dx * deel, y: van.y + dy * deel };
 }
 
-// boog: hoever de pijl omhoog (negatief) of omlaag buigt. verschuif: evenwijdig opzij, voor heen en terug.
-const pijl = (gelopen) => ([van, naar, { boog = 0, verschuif = 0, stippel = false } = {}]) => {
-  const a = vak(van), b = vak(naar);
+// via: knikpunten voor een pijl met hoeken. boog: een ronde bocht omhoog (negatief) of omlaag.
+// verschuif: evenwijdig opzij, voor heen en terug.
+function route(a, b, { boog = 0, verschuif = 0, via = [] }) {
+  const knikken = via.map(([x, y]) => ({ x, y }));
   const midden = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 + boog * 2 };
-  const begin = opRand(a, boog ? midden : b), eind = opRand(b, boog ? midden : a);
-  const bocht = boog ? `Q${midden.x} ${midden.y} ` : 'L';
-  const klasse = `pijl${stippel ? ' stippel' : ''}${gelopen.has(`${van}>${naar}`) ? ' gelopen' : ''}`;
-  return `<path class="${klasse}" data-pad="${van}>${naar}" d="M${begin.x} ${begin.y + verschuif}${bocht}${eind.x} ${eind.y + verschuif}"/>`;
+  const begin = opRand(a, knikken[0] ?? (boog ? midden : b));
+  const eind = opRand(b, knikken.at(-1) ?? (boog ? midden : a));
+  if (boog) return `M${begin.x} ${begin.y + verschuif}Q${midden.x} ${midden.y} ${eind.x} ${eind.y + verschuif}`;
+  return 'M' + [begin, ...knikken, eind].map((p) => `${p.x} ${p.y + verschuif}`).join('L');
+}
+
+const pijl = (gelopen) => ([van, naar, vorm = {}]) => {
+  const klasse = `pijl${vorm.stippel ? ' stippel' : ''}${gelopen.has(`${van}>${naar}`) ? ' gelopen' : ''}`;
+  return `<path class="${klasse}" data-pad="${van}>${naar}" d="${route(vak(van), vak(naar), vorm)}"/>`;
 };
 
-const knoop = (nu) => ({ id, x, y, soort = 'gewoon', naam = id, icoon: beeldje }) => `
-  <g data-id="${id}" class="soort-${soort}${id === nu ? ' nu' : ''}">
-    <rect x="${x - HALF_B}" y="${y - HALF_H}" width="${HALF_B * 2}" height="${HALF_H * 2}" rx="8"/><text x="${beeldje ? x + 10 : x}" y="${y}">${naam}</text>${beeldje ? icoon(beeldje, x - 38, y, 20) : ''}</g>`;
+function knoop(nu) {
+  return (t) => {
+    const { id, x, y, sub, soort = 'gewoon', naam = id, icoon: beeldje } = t;
+    const midden = beeldje ? x + 10 : x;
+    const regels = sub ? `<text x="${midden}" y="${y - 7}">${naam}</text><text class="sub" x="${midden}" y="${y + 10}">${sub}</text>`
+      : `<text x="${midden}" y="${y}">${naam}</text>`;
+    return `<g data-id="${id}" class="soort-${soort}${id === nu ? ' nu' : ''}">
+      <rect x="${x - HALF_B}" y="${y - halfH(t)}" width="${HALF_B * 2}" height="${halfH(t) * 2}" rx="8"/>${regels}${beeldje ? icoon(beeldje, x - 38, y, 20) : ''}</g>`;
+  };
+}
 
 const nummer = ([id, n]) => {
-  const { x, y } = vak(id);
-  return `<g class="volgnummer"><circle cx="${x - 56}" cy="${y - 16}" r="9"/><text x="${x - 56}" y="${y - 16}">${n}</text></g>`;
+  const t = vak(id), x = t.x - 56, y = t.y - halfH(t) + 2;
+  return `<g class="volgnummer"><circle cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y}">${n}</text></g>`;
 };
 
 const punt = (id, kleur) => `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11"
