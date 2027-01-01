@@ -998,6 +998,10 @@ Dat heet push.
 
 </details>
 
+**Probeer zelf.** Op de site volg je dit hieronder stap voor stap, en speel je het daarna zelf na.
+
+<SpelerSimulatie naam="ble-gatt" />
+
 ## 7. Beveiliging: de Security Manager
 
 **Waarom:** iedereen kan radiosignalen opvangen. De **Security Manager** regelt sleutels.

@@ -1283,6 +1283,10 @@ Lifecycle aantonen.
 
 </details>
 
+**Probeer zelf.** Op de site volg je dit hieronder stap voor stap, en speel je het daarna zelf na.
+
+<SpelerSimulatie naam="authentik-toegang" />
+
 ## 9. Beheer, audit en testen
 
 ### Auditlogs
