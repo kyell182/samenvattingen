@@ -20,7 +20,7 @@ const draaien = (bewaard) => [
   doet('Je draait het scherm', 'Android maakt daarvoor een nieuwe activity.'),
   ...WEG,
   bewaard ? { ...BEWAAR, uitleg: 'Je stopt de 3 punten in de Bundle.', waarden: { 'In de Bundle': '3' } }
-    : { ...BEWAAR, uitleg: 'Je bewaart zelf niets in de Bundle.' },
+    : { ...BEWAAR, uitleg: 'Android roept dit altijd op bij draaien, ook als jij niets toevoegt. Je code zet hier geen punten in de Bundle, dus ze gaan verloren.' },
   WEG_DOOR_DRAAIEN,
   { ...START[0], waarden: { 'Punten op het scherm': bewaard ? '3' : '0' },
     uitleg: bewaard ? 'Een nieuwe activity. Ze leest de 3 punten uit de Bundle.' : 'Een nieuwe activity: de variabele begint weer op 0.' },
@@ -76,7 +76,7 @@ const MODEL = {
       stappen: [doet('Je drukt op Home', 'Het startscherm komt ervoor.'), ...WEG, BEWAAR,
         doet('Je keert terug', 'De activity bestond nog.'),
         roept('onRestart', 'De bestaande activity komt terug.', { hint: 'Het object bestaat nog, dus geen onCreate.' }), ...START.slice(1)] },
-    { naam: 'Draaien, niets bewaard', doel: 'Het scherm draait en de app bewaart niets.', start: 'Running', stappen: draaien(false) },
-    { naam: 'Draaien, wel bewaard', doel: 'Het scherm draait en de app bewaart de punten in de Bundle.', start: 'Running', stappen: draaien(true) },
+    { naam: 'Draaien, punten niet bewaard', doel: 'Het scherm draait en je code zet de punten niet in de Bundle.', start: 'Running', stappen: draaien(false) },
+    { naam: 'Draaien, punten wel bewaard', doel: 'Het scherm draait en de app bewaart de punten in de Bundle.', start: 'Running', stappen: draaien(true) },
   ],
 };
