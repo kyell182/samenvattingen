@@ -2,6 +2,10 @@
 
 Android-apps met Kotlin: activities, UI, fragments, broadcasts, dataopslag, services, netwerk en Jetpack.
 
+## Simulaties
+
+<SimulatieOverzicht vak="3de-jaar/mobile-apps" />
+
 ## Voor het theorie-examen
 
 Gesloten boek, open vragen. Begin met de examenvragen; die zijn de kern.

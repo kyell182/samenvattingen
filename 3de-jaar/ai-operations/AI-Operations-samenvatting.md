@@ -4,6 +4,10 @@ Bron: [AlexanderDhoore/ai-operations](https://github.com/AlexanderDhoore/ai-oper
 
 > **Rode draad van het vak:** je moet begrijpen wat je bouwt. AI mag code schrijven, jij blijft verantwoordelijk voor het resultaat.
 
+## Simulaties
+
+<SimulatieOverzicht vak="3de-jaar/ai-operations" />
+
 ## Inhoud
 
 1. [Het grote plaatje](#1-het-grote-plaatje)
@@ -667,6 +671,8 @@ sequenceDiagram
     B-->>S: Antwoord tonen
 ```
 
+<SpelerSimulatie naam="toollus" />
+
 - `tool_call_id` koppelt elk resultaat aan de juiste aanvraag. Vraagt het model meerdere tools, dan krijgt elke aanvraag een eigen resultaat.
 - Een antwoord zonder tool calls beëindigt de lus.
 - De applicatie bepaalt de grenzen. De starter staat maximaal 4 modelrequests en 6 tool calls per vraag toe.
@@ -700,6 +706,8 @@ flowchart LR
     class S,R data
     class A,N ai
 ```
+
+<SpelerSimulatie naam="documenten-zoeken" />
 
 - **Waarom ook lezen?** De preview is ingekort. Een belangrijk deel van de regel kan ontbreken.
 - **Keyword search** is genoeg: splits Markdown op koppen, en geef titels en koppen meer gewicht. Nadeel: andere woorden met dezelfde betekenis worden gemist.
@@ -896,6 +904,8 @@ sequenceDiagram
     R-->>G: Status en logs
     S->>R: Speelt de nieuwe versie
 ```
+
+<SpelerSimulatie naam="cd-deploy" />
 
 **Dezelfde weg, met de bestanden erbij** (geel = het bestand dat die stap gebruikt):
 
@@ -1115,6 +1125,8 @@ flowchart TD
     class UI jij
     class API,INT,UNIT dev
 ```
+
+<SpelerSimulatie naam="welke-test" />
 
 **Eén voorbeeld door alle lagen:** een ongeldige actie moet geweigerd worden, en de state mag niet veranderen.
 
