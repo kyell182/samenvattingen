@@ -1,10 +1,11 @@
-  #tekening { max-height: max(20rem, calc(100vh - 24rem)); }
+  #tekening { max-height: max(32rem, calc(100vh - 24rem)); }
   #tekening text { fill: var(--inkt); font-size: 13px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
   #tekening g { --kleur: var(--accent); }
   #tekening .soort-op { --kleur: #15803d; } #tekening .soort-af { --kleur: #b45309; }
   #tekening .soort-einde { --kleur: #b91c1c; } #tekening .soort-zij { --kleur: #6d28d9; }
   #tekening rect { fill: var(--paneel); stroke: var(--kleur); stroke-width: 2; }
   #tekening .nu rect { fill: var(--kleur); stroke-width: 6; stroke-opacity: .45; }
+  #tekening .sub { font-size: 10px; font-weight: 400; }
   #tekening .nu text { fill: #fff; }
   #tekening g .icoon { stroke: var(--kleur); }
   #tekening .nu .icoon { stroke: #fff; }
