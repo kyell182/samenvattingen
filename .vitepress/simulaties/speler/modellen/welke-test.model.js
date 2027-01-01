@@ -14,7 +14,7 @@ const MODEL = {
   start: 'proberen',
   titel: 'Welke test vindt de fout?',
   intro: 'In elke situatie zit een fout in de code van een spel. Kies de goedkoopste test die ze vangt en wat die test moet nakijken.',
-  bronnen: [{ naam: 'AI Operations (cursus)', url: 'https://github.com/AlexanderDhoore/ai-operations' }],
+  bronnen: [{ naam: 'Les 14: de testpiramide', url: 'https://github.com/AlexanderDhoore/ai-operations/blob/main/14-test-your-backend.md#understand-the-test-pyramid' }],
   theorie: [
     { kop: 'Goedkoop eerst', tekst: 'Een unittest is sneller en wijst preciezer dan een browsertest. Ga pas een laag hoger als de fout in code zit die de lagere laag niet uitvoert.' },
     { kop: 'Controleer ook wat niet mag veranderen', tekst: 'Bij een geweigerde actie is het antwoord maar de helft: de toestand moet gelijk blijven. Een test die enkel het antwoord leest, kan groen zijn terwijl het bord toch is aangepast.' },
