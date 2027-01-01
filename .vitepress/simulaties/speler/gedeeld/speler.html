@@ -45,6 +45,7 @@
   #keuzes { display: grid; gap: .5rem; margin-top: .5rem; }
   #keuzes button { text-align: left; }
   #oordeel { font-weight: 600; min-height: 1.5rem; } #oordeel.goed { color: var(--goed); } #oordeel.fout { color: var(--fout); }
+  #keuzes button.fout { border-color: var(--fout); color: var(--fout); }
   #lijst { padding-left: 1.5rem; margin: .75rem 0 0; }
   #lijst button { border: 0; background: none; min-height: 0; padding: .15rem .35rem; text-align: left; }
   #lijst [aria-current] button { font-weight: 700; color: var(--accent); }
@@ -157,7 +158,7 @@ function keuzesVoor(i) {
 }
 
 function keuzeKnop({ sleutel, stap: keuze }) {
-  const el = knop(sleutel, () => antwoord(sleutel));
+  const el = knop(sleutel, () => antwoord(sleutel, el));
   el.dataset.sleutel = sleutel;
   if (keuze && WEERGAVE.knopInhoud) {
     el.innerHTML = WEERGAVE.knopInhoud(keuze);
@@ -173,12 +174,15 @@ function tekenQuiz() {
   $('keuzes').replaceChildren(...(volgende ? keuzesVoor(stap).map(keuzeKnop) : []));
 }
 
-function antwoord(sleutel) {
+function antwoord(sleutel, gekozen) {
   const juist = stappen()[stap];
   const klopt = sleutel === sleutelVan(juist);
   $('oordeel').className = klopt ? 'goed' : 'fout';
   $('oordeel').textContent = klopt ? 'Juist.' : `Niet dit. ${juist.hint || 'Kijk naar de huidige toestand: wat kan hierop volgen?'}`;
-  if (!klopt) return fouten++;
+  if (!klopt) {
+    gekozen.classList.add('fout');
+    return fouten++;
+  }
   ga(stap + 1);
   slaGegevenOver();
 }
@@ -253,5 +257,5 @@ addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') $('verder').click();
   if (e.key === 'ArrowLeft') $('terug').click();
 });
-herstart();
+herstart(0, MODEL.start === 'proberen');
 </script>

@@ -4,7 +4,9 @@
   .gegevens { display: flex; flex-wrap: wrap; gap: .5rem; }
   .gegevens span { border: 1px solid var(--rand); border-radius: 2rem; padding: .25rem .8rem; }
   .regel { border: 2px dashed var(--rand); border-radius: .75rem; padding: .6rem .9rem; min-height: 4.5rem; color: var(--zacht); }
-  .regel.gevuld { border-style: solid; color: var(--inkt); }
-  .regel.nu { border-color: var(--accent); background: light-dark(#eef0ff, #20254a); }
+  .regel.gevuld { border-style: solid; border-color: var(--goed); color: var(--inkt); }
+  .regel.nu { background: light-dark(#e7f6ec, #12301f); }
   .regel b { display: block; font-size: 1.25rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .gegevens span:has(pre) { border-radius: .75rem; flex-basis: 100%; min-width: 0; }
+  .gegevens pre { margin: 0; overflow-x: auto; font-size: .9rem; }
   .vergelijk div { height: .9rem; border-radius: 1rem; background: #d97706; min-width: 4px; }
