@@ -6,6 +6,7 @@ import { pwaKoppen, pwaOpties } from './pwa.mjs';
 import { basisPad, repoUrl, jaren, uitgeslotenPaginas } from './instellingen.mjs';
 import { maakZijbalk } from './navigatie/zijbalk.mjs';
 import { studieMarkdown } from './markdown/plugin.mjs';
+import { ankerNaam } from './markdown/anker.mjs';
 import { zoekOpties } from './zoeken.mjs';
 
 // Op Windows kan de stationsletter klein binnenkomen; dan vindt VitePress bij het bouwen zijn pagina's niet.
@@ -33,6 +34,7 @@ export default withPwa(withMermaid({
     html: true,
     math: true,
     lineNumbers: true,
+    anchor: { slugify: ankerNaam },
     config: (md) => studieMarkdown(md, wortel),
   },
   themeConfig: {

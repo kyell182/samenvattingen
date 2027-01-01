@@ -6,6 +6,7 @@ import { createMarkdownRenderer } from 'vitepress';
 import { jaren } from '../../instellingen.mjs';
 import { vakTitel } from '../../navigatie/vakTabel.mjs';
 import { zoekSimulaties } from './zoekSimulaties.mjs';
+import { ankerNaam } from '../../markdown/anker.mjs';
 
 const wortel = fileURLToPath(new URL('../../../', import.meta.url));
 const modellen = fileURLToPath(new URL('../speler/modellen/', import.meta.url));
@@ -13,7 +14,7 @@ const modellen = fileURLToPath(new URL('../speler/modellen/', import.meta.url));
 export default {
   watch: jaren.map((jaar) => `../../../${jaar.map}/**/*.md`),
   async load() {
-    const md = await createMarkdownRenderer(wortel);
+    const md = await createMarkdownRenderer(wortel, { anchor: { slugify: ankerNaam } });
     return jaren.flatMap((jaar) => vakMappen(jaar.map).map((vak) => leesVak(md, jaar.map, vak)))
       .filter((vak) => vak.items.length > 0);
   },
