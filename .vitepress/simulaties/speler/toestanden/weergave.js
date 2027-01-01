@@ -2,7 +2,7 @@
 const WEERGAVE = (() => {
 const HALF_B = 60, HALF_H = 18;
 const vak = (id) => MODEL.toestanden.find((t) => t.id === id);
-const titel = (s) => s.naar;
+const titel = (s) => vak(s.naar).naam ?? s.naar;
 
 // Het punt op de rand van een vak, in de richting van een ander punt.
 function opRand(van, doel) {

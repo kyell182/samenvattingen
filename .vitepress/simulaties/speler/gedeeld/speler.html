@@ -31,6 +31,15 @@
   .kaart { background: var(--paneel); border-radius: 1rem; box-shadow: var(--schaduw); padding: 1rem; min-width: 0; }
   #tekening { display: block; width: 100%; height: auto; max-height: max(24rem, calc(100vh - 15rem)); }
   #tekening .icoon { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  /* Op een smal scherm is de tekst in een tekening klein: dan kan de lezer ze vergroten en opzij schuiven. */
+  .tekenvak { overflow-x: auto; }
+  #groter { display: none; margin-bottom: .5rem; }
+  @media (max-width: 600px) {
+    #groter { display: inline-block; }
+    main, header { padding-inline: .6rem; }
+    .kaart { padding: .7rem; }
+    #tekening.groot { width: 175%; max-height: none; }
+  }
 /*STIJL*/
   .knoppen { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
   #keuzes { display: grid; gap: .5rem; margin-top: .5rem; }
@@ -55,7 +64,7 @@
   </div>
   <form id="eigen" class="balk" hidden><button class="hoofd">Bereken met deze waarden</button><span id="eigenMelding" role="alert"></span></form>
   <div class="werk">
-    <section class="kaart"><svg id="tekening" role="img"></svg><div id="extra"></div></section>
+    <section class="kaart"><button id="groter" aria-pressed="false">Tekening groter</button><div class="tekenvak"><svg id="tekening" role="img"></svg></div><div id="extra"></div></section>
     <section class="kaart zij">
       <p><b id="scenarioNaam"></b><br><small id="doel"></small></p>
       <small id="teller"></small>
@@ -190,6 +199,7 @@ function toon() {
   $('quiz').hidden = !proberen;
   $('bekijk').setAttribute('aria-pressed', !proberen);
   $('probeer').setAttribute('aria-pressed', proberen);
+  $('groter').hidden = getComputedStyle($('tekening')).display === 'none';
   $('eigen').hidden = !MODEL.eigen || scenario !== MODEL.scenarios.length - 1;
   [...$('scenarios').children].forEach((k, i) => k.setAttribute('aria-pressed', i === scenario));
 }
@@ -236,6 +246,7 @@ $('verder').onclick = () => { pauzeer(); ga(stap + 1); };
 $('speel').onclick = speel;
 $('tempo').onchange = () => speler && (pauzeer(), speel());
 $('opnieuw').onclick = () => herstart();
+$('groter').onclick = () => $('groter').setAttribute('aria-pressed', $('tekening').classList.toggle('groot'));
 addEventListener('keydown', (e) => {
   if (proberen || ['SELECT', 'INPUT'].includes(e.target.tagName)) return;
   if (e.key === 'ArrowRight') $('verder').click();
