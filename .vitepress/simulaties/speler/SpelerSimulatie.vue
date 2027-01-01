@@ -46,6 +46,7 @@ onBeforeUnmount(() => waarnemer?.disconnect());
 
 <style scoped>
 .speler { margin: 1.5rem 0; }
-iframe { display: block; width: 100%; border: 1px solid var(--vp-c-divider); border-radius: 12px; }
+/* content-box: de rand telt niet mee in de hoogte, anders verschijnt er een schuifbalk. */
+iframe { box-sizing: content-box; display: block; width: calc(100% - 2px); border: 1px solid var(--vp-c-divider); border-radius: 12px; }
 figcaption { font-size: .85rem; text-align: right; }
 </style>
