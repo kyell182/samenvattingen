@@ -15,6 +15,10 @@ flowchart TD
 
 **Host-based** routing is meestal eenvoudiger dan **path-based**, omdat de app dan geen subpad moet kennen.
 
+**Probeer zelf.** Op de site volg je dit hieronder stap voor stap, en speel je het daarna zelf na.
+
+<SpelerSimulatie naam="reverse-proxy" />
+
 ## 3. Traefik
 
 | Configuratie | Bevat |

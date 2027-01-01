@@ -390,6 +390,10 @@ sequenceDiagram
     S-->>C: Notify: server pusht zelf
 ```
 
+**Probeer zelf.** Op de site volg je dit hieronder stap voor stap, en speel je het daarna zelf na.
+
+<SpelerSimulatie naam="ble-gatt" />
+
 ### 7.6 SM (Security Manager)
 
 | Procedure | Wat gebeurt er? | Sleutel bewaard? |

@@ -150,6 +150,10 @@ stateDiagram-v2
 - `onCreate` een keer, `onStartCommand` bij elke start, een instantie.
 - Gestart en gebonden: stopt pas na `stopService` **en** `unbindService`.
 
+**Probeer zelf.** Op de site volg je dit hieronder stap voor stap, en speel je het daarna zelf na.
+
+<SpelerSimulatie naam="service-lifecycle" />
+
 ## Foreground service en IntentService
 
 - **Foreground service:** `startForeground(id, melding)`, blijvende melding, wordt niet zomaar gestopt. Permissie `FOREGROUND_SERVICE` en op recente versies een `foregroundServiceType`.

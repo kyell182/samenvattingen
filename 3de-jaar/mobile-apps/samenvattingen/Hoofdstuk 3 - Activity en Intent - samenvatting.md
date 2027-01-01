@@ -133,6 +133,10 @@ finish()
 
 `startActivityForResult` is verouderd.
 
+**Probeer zelf.** Op de site volg je dit hieronder stap voor stap, en speel je het daarna zelf na.
+
+<SpelerSimulatie naam="intent-resultaat" />
+
 ## Back stack
 
 LIFO-stapel van activities in een **task**. Starten = push, terug of `finish()` = pop.
@@ -170,6 +174,10 @@ flowchart TB
 **A start B:** A.onPause, B.onCreate, B.onStart, B.onResume, A.onStop.
 **Terug:** B.onPause, A.onRestart, A.onStart, A.onResume, B.onStop, B.onDestroy.
 Is B een dialoog, dan geen A.onStop.
+
+**Probeer zelf.** Op de site volg je dit hieronder stap voor stap, en speel je het daarna zelf na.
+
+<SpelerSimulatie naam="activity-lifecycle" />
 
 ## Draaien en bewaren
 

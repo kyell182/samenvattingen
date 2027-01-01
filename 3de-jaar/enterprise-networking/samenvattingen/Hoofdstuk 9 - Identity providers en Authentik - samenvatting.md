@@ -36,6 +36,10 @@ De app controleert issuer, audience, handtekening, geldigheid, state en nonce. R
 
 **Application**: welke app en wie mag erin. **Provider**: protocol en technische instellingen.
 
+**Probeer zelf.** Op de site volg je dit hieronder stap voor stap, en speel je het daarna zelf na.
+
+<SpelerSimulatie naam="authentik-toegang" />
+
 ## Test jezelf
 
 <details><summary>1. Waarom ontvangt een applicatie bij SSO je wachtwoord niet?</summary>Alleen de identity provider controleert het; de app krijgt een ondertekend resultaat.</details>

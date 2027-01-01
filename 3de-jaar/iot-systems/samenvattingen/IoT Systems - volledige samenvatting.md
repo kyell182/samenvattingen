@@ -992,6 +992,10 @@ sequenceDiagram
     S-->>C: Notify: server pusht zelf
 ```
 
+**Probeer zelf.** Op de site volg je dit hieronder stap voor stap, en speel je het daarna zelf na.
+
+<SpelerSimulatie naam="ble-gatt" />
+
 #### 7.6 SM (Security Manager)
 
 | Procedure | Wat gebeurt er? | Sleutel bewaard? |
@@ -1784,6 +1788,10 @@ sequenceDiagram
 | Data zit in | de **URL**: `/form?naam=Jan` | de **body** |
 | Hoeveel | weinig | veel, ook **bestanden** |
 | Zichtbaar in adresbalk | ja | nee |
+
+**Probeer zelf.** Op de site volg je dit hieronder stap voor stap, en speel je het daarna zelf na.
+
+<SpelerSimulatie naam="http-aanvraag" />
 
 ### 5. HTML, CSS en JavaScript
 
