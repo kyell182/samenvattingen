@@ -5,6 +5,8 @@ const SPRITES = {
   laptop: ['..kkkkkkkkkk..', '..ksssssssskk.', '..kswsssssskk.', '..ksssssssskk.', '..ksssssssskk.', '..kkkkkkkkkk..', '.kggggggggggk.', 'kgdgdgdgdgdggk', 'kggggddddggggk', 'kkkkkkkkkkkkkk'],
   router: ['..k........k..', '..k........k..', '..k........k..', 'kkkkkkkkkkkkkk', 'koooooooooooOk', 'koooooooooooOk', 'kOnOOnOOyOOOOk', 'kOOOOOOOOOOOOk', 'kkkkkkkkkkkkkk', '.kk........kk.'],
   server: ['kkkkkkkkkk', 'kggggggggk', 'kgnggddddk', 'kkkkkkkkkk', 'kggggggggk', 'kgyggddddk', 'kkkkkkkkkk', 'kggggggggk', 'kgnggddddk', 'kkkkkkkkkk'],
+  bestand: ['kkkkkk..', 'kwwwwkk.', 'kwwwwkgk', 'kwddddwk', 'kwwwwwwk', 'kwddddwk', 'kwwwwwwk', 'kwdddwwk', 'kwwwwwwk', 'kkkkkkkk'],
+  container: ['kkkkkkkkkkkkk', 'kbbbbbbbbbbbk', 'kbkbkbkbkbkbk', 'kbkbkbkbkbkbk', 'kbkbkbkbkbkbk', 'kbbbbbbbbbbbk', 'kkkkkkkkkkkkk'],
   pakket: ['kkkkkkkkkkk', 'kkwwwwwwwkk', 'kwkwwwwwkwk', 'kwwkwwwkwwk', 'kwwwkkkwwwk', 'kwwwwwwwwwk', 'kkkkkkkkkkk'],
 };
 const LETTERS = {

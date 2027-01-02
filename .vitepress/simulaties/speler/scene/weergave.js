@@ -56,7 +56,7 @@ function pakket(s) {
   if (!s?.bericht) return '';
   const [x, y] = puntenNu.at(-1);
   const kruis = s.verloren ? `<g class="kruis">${stijl.kruis(x, y)}</g>` : '';
-  return `<g data-pakket style="transform: translate(${x}px, ${y}px)">${stijl.pakket()}</g>${kruis}`;
+  return `<g data-pakket style="transform: translate(${x}px, ${y}px)">${stijl.pakket(s.soort)}</g>${kruis}`;
 }
 
 // Zonder tussenhaltes strandt een verloren bericht halverwege de kabel.

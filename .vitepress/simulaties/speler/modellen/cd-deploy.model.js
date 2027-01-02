@@ -1,13 +1,13 @@
 const stuur = (van, naar, bericht, detail, extra) => ({ van, naar, bericht, detail, ...extra });
 const gebeurt = (bij, gebeurtenis, extra) => ({ bij, gebeurtenis, ...extra });
 
-const pr = stuur('Jij', 'GitHub', 'pull request', 'je branch', { hint: 'Je werkt niet rechtstreeks op main.', uitleg: 'Je pusht een branch en opent een pull request.' });
+const pr = stuur('Jij', 'GitHub', 'pull request', 'je branch', { soort: 'bestand', hint: 'Je werkt niet rechtstreeks op main.', uitleg: 'Je pusht een branch en opent een pull request.' });
 const testPr = gebeurt('GitHub', 'test-job groen', { hint: 'Wat gebeurt er eerst met een pull request?', uitleg: 'De tests draaien op een verse cloud-VM van GitHub. De deploy wordt overgeslagen.' });
-const merge = stuur('Jij', 'GitHub', 'merge', 'naar main', { hint: 'Groen is nog niet live.', uitleg: 'Door te mergen start er een nieuwe run op main.' });
+const merge = stuur('Jij', 'GitHub', 'merge', 'naar main', { soort: 'bestand', hint: 'Groen is nog niet live.', uitleg: 'Door te mergen start er een nieuwe run op main.' });
 const testRood = (uitleg) => gebeurt('GitHub', 'test-job rood', { toestand: { GitHub: 'rood' }, hint: 'Wat als een test faalt?', uitleg });
 const testMain = gebeurt('GitHub', 'test-job groen', { hint: 'Main wordt opnieuw getest.', uitleg: 'Op main draaien dezelfde tests nog eens voor er gedeployd wordt.' });
 const haalt = stuur('Productie', 'GitHub', 'werkvraag', 'van de runner', { hint: 'Wie neemt het initiatief: GitHub of de server?', uitleg: 'De runner op de server maakt zelf de verbinding naar buiten. Er hoeft geen poort open.' });
-const job = stuur('GitHub', 'Productie', 'deploy-job', 'needs: test', { hint: 'De job mag pas na groene tests.', uitleg: 'GitHub geeft de deploy-job aan de runner.' });
+const job = stuur('GitHub', 'Productie', 'deploy-job', 'needs: test', { soort: 'container', hint: 'De job mag pas na groene tests.', uitleg: 'GitHub geeft de deploy-job aan de runner.' });
 const bouwt = gebeurt('Productie', 'compose up --build', { toestand: { Productie: 'nieuwe versie' }, hint: 'Wat doet de runner met de code?', uitleg: 'Checkout, images bouwen en starten met Docker Compose.' });
 const speelt = (versie, uitleg) => stuur('Speler', 'Productie', 'spelverzoek', versie, { toestand: { Speler: versie }, hint: 'Welke versie krijgt de speler?', uitleg });
 
