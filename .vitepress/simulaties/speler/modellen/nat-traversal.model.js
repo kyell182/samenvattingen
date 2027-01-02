@@ -15,7 +15,7 @@ const MODEL = {
   },
   {
    "kop": "Vereenvoudigd",
-   "tekst": "STUN en de peer relay zijn niet apart getekend."
+   "tekst": "STUN zit hier op de DERP-server. De STUN-vraag van B en de peer relay zijn niet getekend."
   }
  ],
  "partijen": [
@@ -34,6 +34,12 @@ const MODEL = {
    "naam": "Laptop B",
    "icoon": "laptop",
    "start": "zoekt"
+  },
+  {
+   "naam": "DERP",
+   "icoon": "server",
+   "start": "klaar",
+   "toonToestand": false
   }
  ],
  "rust": [
@@ -50,10 +56,28 @@ const MODEL = {
    "stappen": [
     {
      "van": "Laptop A",
+     "naar": "DERP",
+     "bericht": "STUN: wie ben ik?",
+     "detail": "UDP 3478",
+     "uitleg": "A kent alleen zijn lokale adres (192.168.x.x). NAT vervangt dat onderweg, en alleen iemand buiten het netwerk ziet door wat.",
+     "hint": "Wie moet er nu iets weten, en van wie?",
+     "extra": true
+    },
+    {
+     "van": "DERP",
+     "naar": "Laptop A",
+     "bericht": "203.0.113.5:41641",
+     "detail": "zo zie ik jou",
+     "uitleg": "Dit is het publieke adres en de poort die NAT A koos. Pas nu kan A aan B vertellen waar hij te bereiken is.",
+     "hint": "Wie moet er nu iets weten, en van wie?",
+     "extra": true
+    },
+    {
+     "van": "Laptop A",
      "naar": "Coordinatie",
      "bericht": "mijn adressen",
      "detail": "lokaal + publiek",
-     "uitleg": "A verzamelt kandidaten. Zijn publieke adres kent hij dankzij een STUN-server.",
+     "uitleg": "A stuurt zijn kandidaten: het lokale adres (voor wie in hetzelfde netwerk zit) en het publieke adres, dat hij via STUN kent.",
      "hint": "Wie moet er nu iets weten, en van wie?"
     },
     {
@@ -61,7 +85,7 @@ const MODEL = {
      "naar": "Coordinatie",
      "bericht": "mijn adressen",
      "detail": "lokaal + publiek",
-     "uitleg": "B doet hetzelfde.",
+     "uitleg": "B stuurt zijn kandidaten. De coordinatie bewaart ze, maar stuurt er geen verkeer mee.",
      "hint": "Wie moet er nu iets weten, en van wie?"
     },
     {
@@ -129,10 +153,28 @@ const MODEL = {
    "stappen": [
     {
      "van": "Laptop A",
+     "naar": "DERP",
+     "bericht": "STUN: wie ben ik?",
+     "detail": "UDP 3478",
+     "uitleg": "A kent alleen zijn lokale adres (192.168.x.x). NAT vervangt dat onderweg, en alleen iemand buiten het netwerk ziet door wat.",
+     "hint": "Wie moet er nu iets weten, en van wie?",
+     "extra": true
+    },
+    {
+     "van": "DERP",
+     "naar": "Laptop A",
+     "bericht": "203.0.113.5:41641",
+     "detail": "zo zie ik jou",
+     "uitleg": "Dit is het publieke adres en de poort die NAT A koos. Pas nu kan A aan B vertellen waar hij te bereiken is.",
+     "hint": "Wie moet er nu iets weten, en van wie?",
+     "extra": true
+    },
+    {
+     "van": "Laptop A",
      "naar": "Coordinatie",
      "bericht": "mijn adressen",
      "detail": "lokaal + publiek",
-     "uitleg": "A verzamelt kandidaten. Zijn publieke adres kent hij dankzij een STUN-server.",
+     "uitleg": "A stuurt zijn kandidaten: het lokale adres (voor wie in hetzelfde netwerk zit) en het publieke adres, dat hij via STUN kent.",
      "hint": "Wie moet er nu iets weten, en van wie?"
     },
     {
@@ -140,7 +182,7 @@ const MODEL = {
      "naar": "Coordinatie",
      "bericht": "mijn adressen",
      "detail": "lokaal + publiek",
-     "uitleg": "B doet hetzelfde.",
+     "uitleg": "B stuurt zijn kandidaten. De coordinatie bewaart ze, maar stuurt er geen verkeer mee.",
      "hint": "Wie moet er nu iets weten, en van wie?"
     },
     {
@@ -210,10 +252,21 @@ const MODEL = {
    "stappen": [
     {
      "van": "Laptop A",
+     "naar": "DERP",
+     "bericht": "STUN: wie ben ik?",
+     "detail": "UDP 3478",
+     "uitleg": "STUN werkt over UDP. Het netwerk van A blokkeert dat, dus A komt zijn publieke adres niet te weten.",
+     "hint": "Wie moet er nu iets weten, en van wie?",
+     "verloren": true,
+     "stopt": "NAT A",
+     "extra": true
+    },
+    {
+     "van": "Laptop A",
      "naar": "Coordinatie",
      "bericht": "mijn adressen",
-     "detail": "lokaal + publiek",
-     "uitleg": "A verzamelt kandidaten. Zijn publieke adres kent hij dankzij een STUN-server.",
+     "detail": "alleen lokaal",
+     "uitleg": "UDP is hier geblokkeerd, ook voor STUN. A kent daarom alleen zijn lokale adres.",
      "hint": "Wie moet er nu iets weten, en van wie?"
     },
     {
@@ -358,6 +411,12 @@ const MODEL = {
    ],
    "Laptop B>Laptop A": [
     "NAT B",
+    "NAT A"
+   ],
+   "Laptop A>DERP": [
+    "NAT A"
+   ],
+   "DERP>Laptop A": [
     "NAT A"
    ]
   },

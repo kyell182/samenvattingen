@@ -6,6 +6,12 @@ const kiest = (gebeurtenis, uitleg) => gebeurt('Proxy', gebeurtenis, { hint: 'De
 const antwoord = (code, detail, toestand, uitleg) => stuur('Proxy', 'Client', code, detail, { toestand: { Client: toestand }, hint: 'De client krijgt altijd antwoord van de proxy.', uitleg });
 const door = (detail, extra) => stuur('Proxy', 'Backend', 'GET /', detail, { hint: 'De proxy opent een eigen verbinding naar de backend.', ...extra });
 
+const tlsHint = 'Voor er een verzoek kan reizen, moet de verbinding versleuteld zijn.';
+const beveiligen = [
+  stuur('Client', 'Proxy', 'ClientHello', 'SNI: helpdesk', { extra: true, hint: tlsHint, uitleg: 'De client begint TLS en noemt de naam die hij zoekt (SNI), zodat de proxy het juiste certificaat kiest.' }),
+  stuur('Proxy', 'Client', 'certificaat', 'TLS', { extra: true, hint: tlsHint, uitleg: 'De client controleert of het certificaat bij de naam hoort en van een vertrouwde uitgever komt. TLS eindigt bij de proxy.' }),
+];
+
 const MODEL = {
   type: 'scene',
   titel: 'Wat doet een reverse proxy met een verzoek?',
@@ -14,12 +20,14 @@ const MODEL = {
   theorie: [
     { kop: 'Host-header', tekst: 'Alle namen wijzen naar de proxy. De Host-header zegt welke applicatie bedoeld is.' },
     { kop: '404 of 502', tekst: '404 van de proxy: geen route past. 502: de route past, maar de backend geeft geen geldig antwoord.' },
+    { kop: 'TLS', tekst: 'De proxy heeft het certificaat. Achter de proxy kan het verkeer gewoon HTTP zijn, op een intern netwerk. De handshake is vereenvoudigd.' },
     { kop: 'Afschermen', tekst: 'De backend hoort niet rechtstreeks bereikbaar te zijn.' },
   ],
   partijen: [{ naam: 'Client', icoon: 'laptop', start: 'klaar' }, { naam: 'Proxy', figuur: 'server', icoon: 'router', start: 'luistert' }, { naam: 'Backend', icoon: 'server', start: 'poort 80' }],
   rust: ['klaar', 'luistert', 'poort 80'], doelen: ['pagina'],
   scenarios: [
-    { naam: 'Juiste naam', doel: 'De gebruiker vraagt de helpdesk.', stappen: [
+    { naam: 'Juiste naam', doel: 'De gebruiker vraagt de helpdesk via HTTPS.', stappen: [
+      ...beveiligen,
       verzoek('helpdesk', 'DNS bracht de client bij de proxy. De naam zit in de Host-header.'),
       kiest('route gevonden', 'De regel voor helpdesk past.'),
       door('X-Forwarded-For', { uitleg: 'De proxy geeft het adres van de echte client mee.' }),
