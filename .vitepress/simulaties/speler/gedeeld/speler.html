@@ -61,6 +61,7 @@
 <main>
   <div class="balk">
     <div id="scenarios" class="knoppen" role="group" aria-label="Kies een scenario" style="margin:0"></div>
+    <button id="complexer" aria-pressed="false" hidden>Complexer</button>
     <div class="modus" role="group" aria-label="Modus"><button id="bekijk">Bekijken</button><button id="probeer">Zelf proberen</button></div>
   </div>
   <form id="eigen" class="balk" hidden><button class="hoofd">Bereken met deze waarden</button><span id="eigenMelding" role="alert"></span></form>
@@ -97,7 +98,10 @@ const $ = (id) => document.getElementById(id);
 const stil = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let scenario = 0, stap = 0, proberen = false, fouten = 0, speler = null;
 
-const stappen = () => MODEL.scenarios[scenario].stappen;
+// Stappen met `extra` zijn de verdieping: ze doen enkel mee in de complexere weergave.
+let complexer = false;
+const zichtbaar = (lijst) => lijst.filter((s) => complexer || !s.extra);
+const stappen = () => zichtbaar(MODEL.scenarios[scenario].stappen);
 /*ICONEN*/
 /*WEERGAVE*/
 /*EIGEN*/
@@ -106,7 +110,7 @@ const titelVan = (s) => s.titel || WEERGAVE.titel(s);
 
 // De tekening en het voorwerp ernaast volgen volledig uit het type en de huidige stap.
 function teken() {
-  WEERGAVE.teken($('tekening'), $('extra'), MODEL.scenarios[scenario], stap);
+  WEERGAVE.teken($('tekening'), $('extra'), { ...MODEL.scenarios[scenario], stappen: stappen() }, stap);
 }
 
 function animeer(duur) {
@@ -149,7 +153,7 @@ const sleutelVan = (s) => WEERGAVE.sleutel?.(s) ?? titelVan(s);
 function keuzesVoor(i) {
   const juist = stappen()[i];
   const eigen = juist.fouten?.map((tekst) => ({ sleutel: tekst }));
-  const andere = MODEL.scenarios.flatMap((s) => s.stappen)
+  const andere = MODEL.scenarios.flatMap((s) => zichtbaar(s.stappen))
     .filter((s) => !s.gegeven && sleutelVan(s) !== sleutelVan(juist))
     .map((s) => ({ sleutel: sleutelVan(s), stap: s }));
   const uniek = [...new Map(andere.map((k) => [k.sleutel, k])).values()];
@@ -251,6 +255,12 @@ $('verder').onclick = () => { pauzeer(); ga(stap + 1); };
 $('speel').onclick = speel;
 $('tempo').onchange = () => speler && (pauzeer(), speel());
 $('opnieuw').onclick = () => herstart();
+$('complexer').hidden = !MODEL.scenarios.some((s) => s.stappen.some((stapje) => stapje.extra));
+$('complexer').onclick = () => {
+  complexer = !complexer;
+  $('complexer').setAttribute('aria-pressed', complexer);
+  herstart();
+};
 $('groter').onclick = () => $('groter').setAttribute('aria-pressed', $('tekening').classList.toggle('groot'));
 addEventListener('keydown', (e) => {
   if (proberen || ['SELECT', 'INPUT'].includes(e.target.tagName)) return;
