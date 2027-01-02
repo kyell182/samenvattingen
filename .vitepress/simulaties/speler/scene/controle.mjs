@@ -2,7 +2,10 @@ const fout = (tekst) => { throw new Error(tekst); };
 const FIGUREN = ['laptop', 'router', 'server', 'telefoon', 'database', 'wolk', 'gebruiker', 'chip', 'hub'];
 const STIJLEN = ['rustig', 'pixel'];
 
+const SOORTEN = ['bestand', 'container'];
+
 function controleerStap(stap, namen, plekken, plek) {
+  if (stap.soort && !SOORTEN.includes(stap.soort)) fout(`${plek}: soort is ${SOORTEN.join(' of ')}`);
   if (!stap.bericht && !stap.gebeurtenis) fout(`${plek}: geef een bericht of een gebeurtenis`);
   const partijen = stap.bericht ? [stap.van, stap.naar] : [stap.bij];
   if ([...partijen, ...Object.keys(stap.toestand || {})].some((n) => !namen.includes(n))) fout(`${plek}: onbekende partij`);

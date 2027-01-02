@@ -42,6 +42,13 @@ const chip = (x, y, soort) => [-14, 0, 14].map((d) => `<path class="antenne" d="
 const hub = (x, y) => `<rect class="kast" x="${x - 32}" y="${y - 10}" width="64" height="22" rx="5"/>`
   + [-22, -8, 6, 20].map((d) => `<rect class="voet" x="${x + d - 4}" y="${y - 3}" width="10" height="7" rx="1"/>`).join('');
 
+// Wat er reist: een envelop voor een bericht, een blad voor bestanden, een blok voor een container.
+const VRACHT = {
+  bericht: '<rect class="brief" x="-15" y="-10" width="30" height="20" rx="4"/><path class="vouw" d="M-13 -8L0 2L13 -8"/>',
+  bestand: '<path class="brief" d="M-11 -15h15l8 8v22a2 2 0 0 1-2 2h-21a2 2 0 0 1-2-2v-28a2 2 0 0 1 2-2z"/><path class="vouw" d="M4 -15v8h8M-7 0h14M-7 6h14M-7 12h9"/>',
+  container: '<rect class="brief" x="-19" y="-12" width="38" height="24" rx="2"/><path class="vouw" d="M-12 -7v14M-6 -7v14M0 -7v14M6 -7v14M12 -7v14"/>',
+};
+
 const FIGUREN = { hub, laptop, router, server, telefoon, database, wolk, gebruiker, chip };
 const zone = (x, naam) => `<rect class="zone" x="${x}" y="236" width="150" height="192" rx="16"/><text class="zonenaam" x="${x + 75}" y="422">${naam}</text>`;
 const achtergrond = ({ zones = [] }) => '<rect class="blad" width="440" height="440"/>' + zones.map((z) => zone(z.x, z.naam)).join('');
@@ -53,7 +60,7 @@ return {
   naam: (tekst, x, y) => `<text class="naam" x="${x}" y="${y + 43}">${tekst}</text>`,
   toestand: (tekst, soort, x, y, breedte = Math.max(80, tekst.length * 7 + 18)) => `<rect class="plaat ${soort}" x="${x - breedte / 2}" y="${y + 50}" width="${breedte}" height="20" rx="10"/><text class="plaattekst ${soort}" x="${x}" y="${y + 64}">${tekst}</text>`,
   poort: (x, y) => `<rect class="plaat klaar" x="${x - 24}" y="${y - 52}" width="48" height="18" rx="9"/><text class="plaattekst klaar" x="${x}" y="${y - 39}">open</text>`,
-  pakket: () => '<rect class="brief" x="-15" y="-10" width="30" height="20" rx="4"/><path class="vouw" d="M-13 -8L0 2L13 -8"/>',
+  pakket: (soort = 'bericht') => VRACHT[soort],
   kruis: (x, y) => `<circle cx="${x}" cy="${y}" r="17"/><path d="M${x - 7} ${y - 7}l14 14m0-14l-14 14"/>`,
   kop: (tekst, soort, detail) => `<text class="kop ${soort}" x="220" y="34">${tekst}</text><text class="detail" x="220" y="56">${detail}</text>`,
 };
